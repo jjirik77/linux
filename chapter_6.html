@@ -14,7 +14,7 @@
   --ink:#101828;--ink2:#475467;--mut:#667085;--line:#e4e7ec;--bg:#f7f8fb;
   --safe:#0f766e;--safe-d:#115e59;--safe-l:#e8f6f3;--warm:#b42318;--warm-l:#fef3f2;--gold:#946200;--gold-l:#fff6dc;
   --term:#f8fafc;--hd:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --mono:Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",ui-monospace,SFMono-Regular,monospace;
 }
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
 body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;display:flex;overflow:hidden}
@@ -145,7 +145,7 @@ main{flex:1;display:flex;flex-direction:column;height:100%;background:#fff;outli
 .hint{font-size:13.5px;background:var(--gold-l);border-radius:10px;padding:7px 10px;color:#344054}
 .hint b{color:var(--gold)}
 .labgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
-.labgrid.solo{grid-template-columns:1fr}
+.labgrid.solo{grid-template-columns:1fr}.labgrid.wide{grid-template-columns:minmax(0,1fr) 360px}.labgrid.wide.solo{grid-template-columns:1fr}.wide .tout{font-size:12px}
 .term{display:flex;flex-direction:column;min-height:0;border:1.5px solid #d0d5dd;border-radius:16px;background:var(--term);overflow:hidden}
 .tbar{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line);background:#fff;font-size:12.5px;color:var(--mut);font-weight:600}
 .tbar .grow{font-family:var(--mono)}
@@ -205,6 +205,28 @@ main{flex:1;display:flex;flex-direction:column;height:100%;background:#fff;outli
 .linkbtn.armed{color:#b42318;font-weight:700}
 .miss{margin-top:8px;font-size:14px;background:var(--gold-l);border-radius:10px;padding:7px 10px;color:#344054}
 .fb pre{margin:6px 0 0;font:13px var(--mono);white-space:pre;overflow-x:auto}
+.keys{display:inline-flex;gap:4px;margin-right:6px}.btn.key{font:600 12px var(--mono);padding:4px 8px}
+.parts{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#344054}
+.parts li{display:flex;align-items:center;gap:6px}.parts .pk{width:18px;height:18px;border-radius:50%;border:1.5px solid #98a2b3;display:inline-grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.parts li.ok{color:var(--safe-d)}.parts li.ok .pk{background:var(--safe-d);border-color:var(--safe-d);color:#fff}
+.ptree{display:flex;flex-direction:column;gap:1px;font-size:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 38px 52px 24px 26px 46px;align-items:center;gap:5px;padding:0 6px;border-radius:6px;border:1.5px solid transparent;min-height:20px}
+.pr.hd{font:800 10.5px var(--hd);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);min-height:18px}
+.pr .pn{font:600 12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr .pn i{font-style:normal;color:#98a2b3;margin-right:3px}
+.pr .pp{font:12px var(--mono);text-align:right}.pr .pu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.pr .st{font:700 11px var(--mono);border-radius:6px;padding:1px 0;text-align:center}
+.st.r{background:#d1fadf;color:#05603a}.st.s{background:#eef2f6;color:#344054}.st.t{background:#fef0c7;color:#93370d}.st.z{background:#fee4e2;color:#912018}.st.d{background:#ebe9fe;color:#4a1fb8}
+.pr .ni{font:12.5px var(--mono);text-align:center;color:var(--ink2)}.pr .ni.on{font-weight:800;color:#93370d}
+.pr .cpu{position:relative;height:14px;background:#f2f4f7;border-radius:5px;overflow:hidden}.pr .cpu b{position:absolute;inset:0 auto 0 0;background:#fdb022}.pr .cpu em{position:relative;font:600 11px var(--mono);font-style:normal;padding-left:4px;color:#101828}
+.pr.new{border-color:#12b76a;background:#f6fef9}.pr.chg{border-color:#f79009;background:#fffcf5}.pr.foc .pn{text-decoration:underline;text-underline-offset:3px}
+.pr .tag,.schh .tag{font:700 10px var(--hd);background:#fff;border:1px solid #d0d5dd;border-radius:999px;padding:0 5px;margin-left:3px;color:#344054;text-decoration:none;display:inline-block}
+.ended{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12.5px;color:#912018}
+.jobsln{margin-top:6px;font-size:12.5px;color:#344054;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.sch{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:6px 8px}.schh{font-size:13px;margin-bottom:4px}
+.cl{display:flex;flex-direction:column;gap:1px;padding:4px 0;border-top:1px dashed var(--line);font-size:13px}.cl:first-of-type{border-top:0}.cl code{font-size:12.5px}.cl span{color:var(--safe-d);font-weight:600}.cl.none{color:var(--ink2)}
+.cronf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cronf .field span{font:700 10.5px var(--hd);text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.plegend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;color:var(--ink2);margin-top:4px}.plegend b{font-family:var(--mono)}
+h1:focus:not(:focus-visible){outline:none}.top h1:focus-visible{outline-offset:3px}
 
 </style>
 </head>
@@ -227,6 +249,7 @@ main{flex:1;display:flex;flex-direction:column;height:100%;background:#fff;outli
 /* Linux+ Labs shell simulator: a small virtual system that follows real Linux permission rules.
    Output follows GNU coreutils / bash wording. Commands it does not model say so instead of faking output. */
 const Shell = (() => {
+const PLUG = { init: [], cmd: [], after: [] };
 const OLD = 'Dec 18 09:14', NEW = 'Dec 20 10:02';
 const KNOWN = 'vi vim nano less more head tail grep find awk sed sort uniq wc cut tr ln cp mv file which man tar ps top kill systemctl journalctl ip ss ping dnf yum apt rpm dpkg mount umount lsblk df du free passwd useradd usermod userdel groupadd chcon restorecon ls -Z'.split(' ');
 
@@ -263,14 +286,15 @@ class Sys {
     this.fs = {}; this.add('/', { t: 'd', m: 0o755 });
     for (const [p, f] of Object.entries(spec.files || {})) this.add(p, f);
     this.cwd = spec.cwd || this.home(this.user);
-    this.focus = spec.focus || null;
+    this.focus = spec.focus || null; this.help = spec.help || null; this.mode = null; this.notices = [];
+    for (const f of PLUG.init) f(this, spec);
   }
   home(u) { return u === 'root' ? '/root' : '/home/' + u; }
   node(t, f) {
     const type = f.t || 'f';
     return { type, mode: f.m ?? (type === 'd' ? 0o755 : 0o644), owner: f.o || 'root', group: f.g || f.o || 'root',
       acl: f.acl ? JSON.parse(JSON.stringify(f.acl)) : null, attr: f.a || '', content: f.c || '',
-      size: type === 'd' ? 4096 : (f.s ?? (f.c || '').length), run: f.run || null, date: f.date || OLD };
+      size: type === 'd' ? 4096 : (f.s ?? (f.c || '').length), run: f.run || null, proc: f.proc || null, date: f.date || OLD };
   }
   add(p, f) {
     const parts = p.split('/').filter(Boolean); let cur = '';
@@ -363,9 +387,19 @@ function parsePerm(s) { if (/^[0-7]$/.test(s)) return +s; if (!/^[rwx-]{0,3}$/.t
 
 /* run one command line; returns {out:[lines], err:bool, ev} */
 function exec(sys, line) {
-  const res = { out: [], errs: [], err: false, ev: { line, cmd: '', argv: [], user: sys.user, paths: [] } };
+  const res = { out: [], errs: [], infos: [], err: false, ev: { line, cmd: '', argv: [], user: sys.user, paths: [] } };
   const say = s => res.out.push(s), fail = s => { res.errs.push(res.out.length); res.out.push(s); res.err = true; };
-  if (/[;|&]/.test(line.replace(/'[^']*'|"[^"]*"/g, ''))) { fail('This lab runs one command per line. Run each command on its own line.'); return res; }
+  const CTL = { '\x03': 'C', '\x1a': 'Z', '\x04': 'D' }[line];
+  if (CTL) res.ev.ctl = CTL;
+  if (sys.mode) { sys.mode.input(line, say, fail, res); finish(sys, res); return res; }
+  if (CTL) { if (CTL === 'D') say('logout (this lab keeps the terminal open)'); finish(sys, res); return res; }
+  const bare = line.replace(/'[^']*'|"[^"]*"/g, '');
+  let bg = false, pipes = [];
+  if (/&\s*$/.test(bare) && !/&&\s*$/.test(bare)) { bg = true; line = line.replace(/&\s*$/, ''); }
+  if (/\|/.test(bare) && !/\|\|/.test(bare) && PLUG.cmd.length) { const segs = line.split('|'); line = segs[0]; pipes = segs.slice(1).map(x => x.trim()); }
+  if (/[;&|]/.test(line.replace(/'[^']*'|"[^"]*"/g, ''))) { fail('This lab runs one command per line. Run each command on its own line.'); return res; }
+  for (const pc of pipes) { const pt = tokenize(pc) || []; if (!/^(grep|head|tail|wc|sort|less|more)$/.test(pt[0] || '')) { fail(`This lab can pipe output into grep, head, tail, sort, wc or less, not ${pt[0] || 'nothing'}.`); return res; } }
+  res.ev.bg = bg; res.ev.pipes = pipes; sys.pipes = pipes;
   let t = tokenize(line.replace(/\$(HOME|USER|PWD)\b|\$\{(HOME|USER|PWD)\}/g, (m, a, b) => ({ HOME: sys.home(sys.user), USER: sys.user, PWD: sys.cwd }[a || b])).trim());
   if (t === null) { fail('bash: unexpected EOF while looking for matching quote'); return res; }
   if (!t.length) return res;
@@ -384,7 +418,9 @@ function exec(sys, line) {
   const cmd = t[0], a = t.slice(1);
   res.ev.cmd = cmd; res.ev.argv = a; res.ev.user = user; res.ev.sudo = user !== sys.user;
   const me = sys.user; sys.user = user;
-  try { run(sys, cmd, a, say, fail, res); } finally { if (sys.user === user) sys.user = me; }
+  sys.bg = bg;
+  try { run(sys, cmd, a, say, fail, res); } finally { if (sys.user === user) sys.user = me; sys.bg = false; sys.pipes = []; }
+  if (pipes.length && !res.err) res.out = pipeOut(res.out, pipes);
   if (redir && !res.err) {
     const p = sys.path(redir.file), n = sys.fs[p];
     const body = res.out.join('\n'); res.out = [];
@@ -394,7 +430,19 @@ function exec(sys, line) {
     else if (n ? !(sys.reach(p) && sys.can(p, 2)) : !(sys.fs[sys.parent(p)] && sys.can(sys.parent(p), 2) && sys.can(sys.parent(p), 1))) fail(`bash: ${redir.file}: ${sys.fs[sys.parent(p)] ? 'Permission denied' : 'No such file or directory'}`);
     else { if (!n) sys.create(p, false); const f = sys.fs[p]; f.content = redir.app ? (f.content ? f.content + '\n' : '') + body : body; f.size = f.content.length + 1; f.date = NEW; sys.focus = p; res.ev.paths.push(p); }
   }
+  finish(sys, res);
   return res;
+}
+function finish(sys, res) { for (const f of PLUG.after) f(sys, res); if (sys.notices.length) { sys.notices.forEach(n => res.out.push(n)); sys.notices = []; } }
+function pipeOut(lines, pipes) {
+  for (const pc of pipes) {
+    const t = tokenize(pc) || [], c = t[0], [f, rest] = flags(t.slice(1));
+    if (c === 'grep') { const pat = rest[0] || ''; let re; try { re = new RegExp(pat, f.has('i') ? 'i' : ''); } catch (e) { re = { test: x => x.includes(pat) }; } const keep = lines.filter(l => re.test(l) !== f.has('v')); lines = f.has('c') ? [String(keep.length)] : keep; }
+    else if (c === 'head' || c === 'tail') { const nf = t.find(x => /^-\d+$/.test(x)), ni = t.indexOf('-n'), n = nf ? +nf.slice(1) : ni >= 0 ? +t[ni + 1] : 10; lines = c === 'head' ? lines.slice(0, n) : lines.slice(-n); }
+    else if (c === 'wc') lines = [f.has('l') ? String(lines.length) : `${String(lines.length).padStart(7)} ${String(lines.join(' ').split(/\s+/).filter(Boolean).length).padStart(7)} ${String(lines.join('\n').length + 1).padStart(7)}`];
+    else if (c === 'sort') { const ki = t.indexOf('-k'), k = ki >= 0 ? +t[ki + 1] - 1 : -1, key = l => k >= 0 ? (l.trim().split(/\s+/)[k] || '') : l; lines = [...lines].sort((x, y) => f.has('n') ? parseFloat(key(x)) - parseFloat(key(y)) : key(x).localeCompare(key(y))); if (f.has('r')) lines.reverse(); }
+  }
+  return lines;
 }
 
 function flags(a) { const f = new Set(), rest = []; for (const x of a) { if (/^-[A-Za-z]+$/.test(x)) for (const c of x.slice(1)) f.add(c); else if (/^--\w/.test(x)) f.add(x); else rest.push(x); } return [f, rest]; }
@@ -404,11 +452,13 @@ function run(sys, cmd, a, say, fail, res) {
   const missing = (c, x) => fail(`${c}: cannot access '${x}': ${F(P(x)) ? 'Permission denied' : 'No such file or directory'}`);
   const own = p => sys.user === 'root' || F(p).owner === sys.user;
   const note = p => { if (!res.ev.paths.includes(p)) res.ev.paths.push(p); sys.focus = p; };
+  const ctx = { say, fail, res, P, F, note };
+  for (const f of PLUG.cmd) if (f(sys, cmd, a, ctx) !== undefined) return;
   switch (cmd) {
     case 'pwd': say(sys.cwd); return;
     case 'whoami': say(sys.user); return;
     case 'clear': res.clear = true; return;
-    case 'help': say('Commands in this lab: ls [-l -a -d], cd, pwd, cat, touch, mkdir, rm, echo, chmod, chown, chgrp,');
+    case 'help': if (sys.help) { sys.help.forEach(say); return; } say('Commands in this lab: ls [-l -a -d], cd, pwd, cat, touch, mkdir, rm, echo, chmod, chown, chgrp,');
       say('umask, stat, id, groups, whoami, su, exit, sudo, getfacl, setfacl, lsattr, chattr, ./script, history, clear'); return;
     case 'cd': {
       const p = P(a[0] || '~'), n = F(p);
@@ -618,7 +668,7 @@ function run(sys, cmd, a, say, fail, res) {
   fail(`bash: ${cmd}: command not found`);
 }
 
-return { Sys, exec, modeStr, rwx, oct, tokenize, applyMode };
+return { Sys, exec, modeStr, rwx, oct, tokenize, applyMode, flags, PLUG, OLD, NEW };
 })();
 if (typeof module !== 'undefined') module.exports = Shell;
 
@@ -1062,7 +1112,7 @@ function rMission(m) {
       <ul class="objs">${L.objectives.map(o => `<li>${objTag(o.id)}<span>${o.text}</span></li>`).join('')}</ul>
     </div>
     <div class="card" style="overflow:auto;display:flex;flex-direction:column">
-      <h2>Warm-up</h2><p class="small muted" style="margin:0">Three questions from earlier chapters. Not graded: answer each once, then read why.</p>
+      <h2>Warm-up</h2><p class="small muted" style="margin:0">From earlier chapters. Not graded: answer once, then read why.</p>
       ${L.warmup.map((w, i) => `<div class="wq"><p>${i + 1}. ${w.q} <span class="pill" style="background:#f2f4f7;color:#475467">${w.from}</span></p>${mcHTML('w' + i, w, S.warm[i] != null ? [S.warm[i]] : [], { once: true })}</div>`).join('')}
       <div class="nav2" style="margin-top:auto;padding-top:8px"><button class="btn primary" data-sec="learn">Start Learn →</button></div>
     </div></div></div>`;
@@ -1083,40 +1133,44 @@ function rLearn(m) {
 }
 
 /* ---------- terminal ---------- */
-function prompt(sys) { const h = sys.home(sys.user), c = sys.cwd === h ? '~' : sys.cwd.startsWith(h + '/') ? '~' + sys.cwd.slice(h.length) : sys.cwd; return `${sys.user}@lab:${c}${sys.user === 'root' ? '#' : '$'}`; }
+function prompt(sys) { if (sys.mode) return sys.mode.prompt; const h = sys.home(sys.user), c = sys.cwd === h ? '~' : sys.cwd.startsWith(h + '/') ? '~' + sys.cwd.slice(h.length) : sys.cwd; return `${sys.user}@lab:${c}${sys.user === 'root' ? '#' : '$'}`; }
 function newLab(spec) { return { sys: new Shell.Sys(spec()), spec, log: [{ c: 'sys', t: 'Type commands below. Type help to list the commands this lab supports.' }], hist: [], hi: 0, prev: null, last: '' }; }
 function termHTML(lab, extraBtns = '') {
   return `<div class="term"><div class="tbar"><span class="grow" id="tpath">${esc(prompt(lab.sys))}</span><button class="btn sm" data-act="repeat">Repeat last output</button>${extraBtns}<button class="btn sm" data-act="reset">Reset lab</button></div>
     <div class="tout" id="tout" role="log" aria-live="polite" aria-label="Terminal output"></div>
-    <form class="tin" id="tform"><label for="tcmd" id="tps">${esc(prompt(lab.sys))}</label><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tps"></form></div>`;
+    <form class="tin" id="tform"><label for="tcmd" id="tps">${esc(prompt(lab.sys))}</label><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tps">${L.keys ? `<span class="keys" role="group" aria-label="Control keys">${['C', 'Z', 'D'].map(k => `<button type="button" class="btn sm key" data-ctl="${k}" title="Send Ctrl+${k}">Ctrl+${k}</button>`).join('')}</span>` : ''}</form></div>`;
 }
 function paintLog(lab, full) { const o = $('#tout'); if (!o) return; let from = o.childElementCount; if (full || from > lab.log.length) { o.innerHTML = ''; from = 0; } lab.log.slice(from).forEach(l => { const d = document.createElement('div'); d.className = l.c || ''; d.textContent = l.t; o.appendChild(d); }); o.scrollTop = o.scrollHeight; }
 function mountTerm(lab, onEv, onReset) {
   paintLog(lab, true);
+  const to = $('#tout'); if (to) { const m = document.createElement('span'); m.textContent = 'x'.repeat(50); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; to.appendChild(m); const cw = m.getBoundingClientRect().width / 50; m.remove(); const cs = getComputedStyle(to); if (cw) lab.sys.cols = Math.max(60, Math.floor((to.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / cw)); }
   const inp = $('#tcmd');
-  $('#tform').onsubmit = e => {
-    e.preventDefault(); const line = inp.value; inp.value = '';
-    const ps = prompt(lab.sys);
-    lab.log.push({ c: 'ps', t: `${ps} ${line}` });
+  const runLine = line => {
+    const ps = prompt(lab.sys), ctl = { '\x03': '^C', '\x1a': '^Z', '\x04': '^D' }[line], wasMode = !!lab.sys.mode;
+    lab.log.push({ c: 'ps', t: ctl === '^D' && ps === 'at>' ? 'at> <EOT>' : ctl ? `${ps}${ps ? ' ' : ''}${inp.value}${ctl}` : `${ps}${ps ? ' ' : ''}${line}` }); if (ctl) inp.value = '';
     if (line.trim()) { lab.hist.push(line); lab.hi = lab.hist.length; }
     const before = snapshot(lab.sys);
     const r = Shell.exec(lab.sys, line);
     if (r.clear) lab.log = [];
-    else r.out.forEach((t, i) => lab.log.push({ c: r.errs.includes(i) ? 'er' : '', t }));
+    else r.out.forEach((t, i) => lab.log.push({ c: r.errs.includes(i) ? 'er' : (r.infos || []).includes(i) ? 'sys' : '', t }));
     let full = !!r.clear; if (lab.log.length > 500) { lab.log = lab.log.slice(-400); full = true; }
     lab.last = r.out.join('\n') || '(no output)';
     lab.prev = before;
     paintLog(lab, full); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys);
-    if (line.trim()) onEv(r.ev, r);
+    if (line.trim() || ctl || wasMode) onEv(r.ev, r);
   };
+  $('#tform').onsubmit = e => { e.preventDefault(); const line = inp.value; inp.value = ''; runLine(line); };
+  const ctlKey = k => { runLine({ C: '\x03', Z: '\x1a', D: '\x04' }[k]); inp.focus(); };
+  $$('[data-ctl]').forEach(b => b.onclick = () => ctlKey(b.dataset.ctl));
   inp.onkeydown = e => {
+    if (L.keys && e.ctrlKey && !e.metaKey && !e.altKey && /^[czd]$/i.test(e.key) && inp.selectionStart === inp.selectionEnd) { e.preventDefault(); ctlKey(e.key.toUpperCase()); return; }
     if (e.key === 'ArrowUp' && lab.hist.length) { lab.hi = Math.max(0, lab.hi - 1); inp.value = lab.hist[lab.hi]; e.preventDefault(); }
     if (e.key === 'ArrowDown') { lab.hi = Math.min(lab.hist.length, lab.hi + 1); inp.value = lab.hist[lab.hi] || ''; e.preventDefault(); }
   };
   $('[data-act=repeat]').onclick = () => say(lab.last || 'No output yet.');
   $('[data-act=reset]').onclick = () => { if (onReset) onReset(); };
 }
-function snapshot(sys) { const p = sys.focus, n = p && sys.fs[p]; return n ? { p, n: JSON.parse(JSON.stringify(n)) } : null; }
+function snapshot(sys) { if (L.snap) return L.snap(sys); const p = sys.focus, n = p && sys.fs[p]; return n ? { p, n: JSON.parse(JSON.stringify(n)) } : null; }
 function vizHTML(lab) { return L.viz ? L.viz(lab.sys, lab.prev) : ''; }
 
 /* ---------- hints ---------- */
@@ -1135,7 +1189,7 @@ function rTry(m) {
   m.innerHTML = header('Try it', `<span class="muted small">${L.tasks.filter(x => S.tasks[x.id]).length} of ${L.tasks.length} tasks done</span>`) +
   `<div class="stage" style="--cg:${L.color}">
     <div class="task" id="taskcard">${taskInner(t, i, ok)}</div>
-    <div class="labgrid"><div style="display:flex;min-height:0">${termHTML(TRY)}</div><div class="viz" id="viz" role="region" aria-label="Inspector">${vizHTML(TRY)}</div></div></div>`;
+    <div class="labgrid ${L.wideTerm ? 'wide' : ''}"><div style="display:flex;min-height:0">${termHTML(TRY)}</div><div class="viz" id="viz" role="region" aria-label="Inspector">${vizHTML(TRY)}</div></div></div>`;
   $('.labgrid > div').firstElementChild.style.flex = '1';
   mountTerm(TRY, (ev) => {
     const cur = L.tasks[Math.min(S.ti, L.tasks.length - 1)];
@@ -1163,21 +1217,26 @@ function taskInner(t, i, ok) {
 const FIX = {};
 function rFix(m) {
   const i = Math.min(S.fi, L.fixes.length - 1), f = L.fixes[i];
-  if (!FIX[f.id]) FIX[f.id] = Object.assign(newLab(f.spec), { inspect: false });
+  if (!FIX[f.id]) FIX[f.id] = Object.assign(newLab(f.spec), { inspect: !!L.fixInspect });
   const lab = FIX[f.id], ok = S.fix[f.id];
-  m.innerHTML = header('Fix it', `<div class="steps">${L.fixes.map((x, k) => `<button class="step ${S.fix[x.id] ? 'ok' : ''}" data-fi="${k}" ${k === i ? 'aria-current="true"' : ''}><b>${S.fix[x.id] ? '✓' : k + 1}</b>${x.short}${x.mission ? ' 🎫' : ''}</button>`).join('')}</div>`) +
+  m.innerHTML = header('Fix it', `<div class="steps">${L.fixes.map((x, k) => `<button class="step ${S.fix[x.id] ? 'ok' : ''}" data-fi="${k}" ${k === i ? 'aria-current="true"' : ''}><b aria-hidden="true">${S.fix[x.id] ? '✓' : k + 1}</b>${x.short}${x.mission ? ' <span aria-hidden="true">🎫</span>' : ''}${S.fix[x.id] ? '<span class="vh"> (closed)</span>' : ''}</button>`).join('')}</div>`) +
   `<div class="stage" style="--cg:${L.color}">
     <div class="task"><div class="tbody"><span class="lvl">Ticket ${esc(f.ticket)}${f.mission ? ' · Your Mission ticket' : ''}</span> ${objTag(f.obj)}
       <p class="t">${f.title}</p><p style="margin:4px 0 0;font-size:14.5px;color:#344054">${f.story}</p>
+      ${f.parts ? `<ul class="parts" id="fparts">${partsHTML(f, lab.sys)}</ul>` : ''}<div id="fmiss" aria-live="polite"></div>
       <div id="fixok">${ok ? fixDone(f, i) : ''}</div></div>${hintHTML('f' + f.id, f.hints)}</div>
-    <div class="labgrid ${lab.inspect ? '' : 'solo'}"><div style="display:flex;min-height:0">${termHTML(lab, `<button class="btn sm" data-act="inspect" aria-pressed="${lab.inspect}">${lab.inspect ? 'Hide inspector' : 'Show inspector'}</button>`)}</div>${lab.inspect ? `<div class="viz" id="viz">${vizHTML(lab)}</div>` : ''}</div></div>`;
+    <div class="labgrid ${lab.inspect ? '' : 'solo'} ${L.wideTerm ? 'wide' : ''}"><div style="display:flex;min-height:0">${termHTML(lab, `<button class="btn sm" data-act="inspect" aria-pressed="${lab.inspect}">${lab.inspect ? 'Hide inspector' : 'Show inspector'}</button>`)}</div>${lab.inspect ? `<div class="viz" id="viz" role="region" aria-label="Inspector">${vizHTML(lab)}</div>` : ''}</div></div>`;
   $('.labgrid > div').firstElementChild.style.flex = '1';
-  mountTerm(lab, () => {
+  mountTerm(lab, (ev) => {
     if (lab.inspect) $('#viz').innerHTML = vizHTML(lab);
-    if (!S.fix[f.id] && f.check(lab.sys)) { S.fix[f.id] = true; save(); drawNav(); $('#fixok').innerHTML = fixDone(f, i); $$('.step')[i].classList.add('ok'); $$('.step')[i].querySelector('b').textContent = '✓'; say('Ticket closed. ' + f.done); }
+    if (f.parts) $('#fparts').innerHTML = partsHTML(f, lab.sys);
+    const fm = $('#fmiss'); fm.innerHTML = '';
+    if (!S.fix[f.id] && f.miss && !f.check(lab.sys, ev)) { const msg = f.miss(lab.sys, ev); if (msg) fm.innerHTML = `<div class="miss">${msg}</div>`; }
+    if (!S.fix[f.id] && f.check(lab.sys, ev)) { S.fix[f.id] = true; save(); drawNav(); $('#fixok').innerHTML = fixDone(f, i); $$('.step')[i].classList.add('ok'); $$('.step')[i].querySelector('b').textContent = '✓'; say('Ticket closed. ' + f.done); }
   }, () => { FIX[f.id] = Object.assign(newLab(f.spec), { inspect: lab.inspect }); FIX[f.id].log.push({ c: 'ok', t: '✓ Ticket reset. The system is back to its broken starting state.' }); render(); toast('Ticket reset to the broken state'); say('Ticket reset.'); $('#tcmd').focus(); });
   $('[data-act=inspect]').onclick = () => { lab.inspect = !lab.inspect; render(); $('[data-act=inspect]').focus(); };
 }
+function partsHTML(f, sys) { return f.parts.map(p => { const ok = p.ok(sys); return `<li class="${ok ? 'ok' : ''}"><span class="pk" aria-hidden="true">${ok ? '✓' : ''}</span>${p.t}<span class="vh">${ok ? ' (done)' : ' (not done yet)'}</span></li>`; }).join(''); }
 function fixDone(f, i) {
   const next = L.fixes.findIndex(x => !S.fix[x.id]);
   return `<div class="passbar" style="margin-top:8px"><span>✓ Ticket closed. ${f.done}</span> ${next >= 0 ? `<button class="btn sm primary" data-fi="${next}" style="margin-left:auto">Next ticket →</button>` : `<button class="btn sm primary" data-sec="check" style="margin-left:auto">Go to Check →</button>`}</div>`;
