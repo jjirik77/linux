@@ -1,620 +1,1343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linux Permissions Masterclass | CompTIA Linux+ Ch. 6</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6: Permissions · Linux+ Labs</title>
+<meta name="description" content="Interactive CompTIA Linux+ (XK0-006) lab: Chapter 6: Permissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Linux+ Labs lesson engine: shared look (matches the hub and the career set, v6) */
+:root{
+  color-scheme:light;
+  --ink:#101828;--ink2:#475467;--mut:#667085;--line:#e4e7ec;--bg:#f7f8fb;
+  --safe:#0f766e;--safe-d:#115e59;--safe-l:#e8f6f3;--warm:#b42318;--warm-l:#fef3f2;--gold:#946200;--gold-l:#fff6dc;
+  --term:#f8fafc;--hd:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;display:flex;overflow:hidden}
+h1,h2,h3{font-family:var(--hd);letter-spacing:-.012em;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:#1d4ed8}
+code,kbd{font-family:var(--mono);font-size:.92em;background:#f2f4f7;border-radius:6px;padding:1px 5px}
+:focus-visible{outline:3px solid #b45309;outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.emo{line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.tile{position:relative;flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--g) 34%,#fff),color-mix(in srgb,var(--g) 12%,#fff))}
+.tile.big{width:46px;height:46px;border-radius:14px;font-size:24px}
+.tdone{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--safe);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
+/* sidebar */
+nav{width:252px;flex:none;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px 12px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;margin:0 4px 12px}
+.brand b{display:block;font:800 16.5px/1.15 var(--hd)}.brand small{display:block;color:var(--mut);font-size:12px}
+.mods{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.mod{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:12px;font-size:14.5px;font-weight:700;width:100%;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.mod:hover{background:#eef0f5}
+.mod.cur{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06),0 0 0 1px var(--line)}
+.mod small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.chprog{margin:14px 4px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.chprog b.h{display:block;font:800 12.5px var(--hd);color:var(--ink);margin-bottom:6px}
+.chprog ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.chprog li{display:flex;gap:8px;align-items:center}.chprog li i{width:16px;height:16px;border-radius:50%;border:2px solid #d0d5dd;flex:none;font-style:normal;font-size:9px;display:grid;place-items:center;color:#fff;font-weight:800}
+.chprog li.ok i{background:var(--safe);border-color:var(--safe)}
+.chprog .done{margin-top:8px;font-weight:800;color:var(--safe)}
+.navfoot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:14px 4px 0}
+.navfoot a{font-size:13px;color:var(--ink);text-decoration:none;font-weight:700}
+.navfoot p{margin:0;font-size:11.5px;color:var(--mut)}
+.linkbtn{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:12.5px;text-align:left}
 
-        .mono { font-family: 'JetBrains Mono', monospace; }
+/* main */
+main{flex:1;display:flex;flex-direction:column;height:100%;background:#fff;outline:none}
+.top{display:flex;align-items:center;gap:14px;padding:16px 26px 10px}
+.top h1{font-size:25px;font-weight:800;line-height:1.1;flex:1}
+.top .eyebrow{display:block;font:800 11px var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.stage{flex:1;min-height:0;padding:4px 26px 18px;display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px 18px}
+.card h2{font-size:18px;margin-bottom:6px}.card h3{font-size:15px;margin-bottom:6px}
+.soft{background:var(--bg);border-color:transparent}
+.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.btn:hover{border-color:#98a2b3}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.btn.primary:hover{background:#26324a}
+.btn:disabled{background:#eaecf0;border-color:#eaecf0;color:#98a2b3;cursor:not-allowed}
+.btn.sm{padding:5px 12px;font-size:13px;min-height:32px;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:4px;font:700 11.5px var(--hd);padding:2px 8px;border-radius:999px;background:#dceafb;color:#1e40af;white-space:nowrap}
+.muted{color:var(--mut)}.small{font-size:13px}
+.note{background:var(--gold-l);border-radius:14px;padding:10px 14px;font-size:14px;color:#344054}
+.fb{border-radius:12px;padding:9px 12px;font-size:14px;margin-top:8px}
+.fb.ok{background:var(--safe-l);color:#134e4a}.fb.no{background:var(--warm-l);color:#7a271a}
+.fb b{font-family:var(--hd)}
 
-        .tab-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 22px;
-            border-radius: 8px;
-            font-size: 13.5px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            color: #64748b;
-        }
+/* mission */
+.mgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.ticket{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:linear-gradient(160deg,color-mix(in srgb,var(--cg) 12%,#fff),#fff 50%);display:flex;flex-direction:column;gap:10px}
+.tkhead{display:flex;gap:12px;align-items:center}.tkhead small{display:block;font:800 11px var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.tkhead h2{font-size:21px}
+.ticket p{margin:0;color:#344054;font-size:15px}
+.objs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.objs li{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.objs li .pill{margin-top:2px;flex:none}
+.wq{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.wq:last-of-type{border-bottom:0}
+.wq p{margin:0;font-weight:600;font-size:14.5px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;cursor:pointer;font-size:14px;min-height:38px}
+.wq .opts{gap:5px}.wq .opt{min-height:34px;padding:5px 10px}
+.opt:hover:not(:disabled){border-color:#98a2b3}
+.opt .mk{width:22px;height:22px;border-radius:50%;border:2px solid #d0d5dd;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800}
+.opt.multi .mk{border-radius:6px}
+.opt[aria-pressed=true],.opt[aria-checked=true]{border-color:var(--ink)}
+.opt[aria-pressed=true] .mk,.opt[aria-checked=true] .mk{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.right{border-color:var(--safe);background:var(--safe-l)}.opt.right .mk{background:var(--safe);border-color:var(--safe);color:#fff}
+.opt.wrong{border-color:#f04438;background:var(--warm-l)}.opt.wrong .mk{background:#d92d20;border-color:#d92d20;color:#fff}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt .why{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.opt code{background:rgba(16,24,40,.06)}
 
-        .tab-btn.active {
-            background-color: #2563eb;
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-        }
+/* learn */
+.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}.dots{list-style:none;padding:0}
+.step{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
+.step b{width:22px;height:22px;border-radius:50%;background:#eaecf0;display:grid;place-items:center;font:800 11.5px var(--hd);color:var(--ink2)}
+.step.ok b{background:var(--safe);color:#fff}
+.step[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lcol{min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:2px}
+.concept p{margin:0 0 8px;font-size:15px;color:#344054}.concept p:last-child{margin:0}
+.concept ul{margin:0;padding-left:18px;font-size:14.5px;color:#344054}
+.worked{border-left:4px solid var(--cg);background:var(--bg);border-radius:0 14px 14px 0;padding:10px 14px}
+.worked h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+.worked pre{margin:4px 0;font:13.5px/1.6 var(--mono);white-space:pre;overflow-x:auto}
+.worked p{margin:4px 0 0;font-size:14px;color:#344054}
+.nav2{display:flex;gap:8px;justify-content:flex-end;align-items:center}
 
-        .tab-btn:not(.active):hover {
-            background-color: #f1f5f9;
-            color: #1e293b;
-        }
+/* diagrams */
+.lsx{font:15px/1 var(--mono);display:flex;flex-wrap:nowrap;gap:4px;align-items:flex-end}
+.lsx span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lsx b{padding:6px 5px;border-radius:7px;background:var(--c,#f2f4f7);font-weight:700}
+.lsx small{font:700 10.5px var(--hd);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ptab{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.ptab th{text-align:left;font:700 11.5px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+.ptab td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptab tr:last-child td{border-bottom:0}
+.bits{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;font-size:13.5px;align-items:center}
+.bits .h{font:700 11.5px var(--hd);text-transform:uppercase;color:var(--mut);text-align:center}
+.bits .rl{font-weight:700;padding-right:6px;font-size:13px}
+.bit{border-radius:9px;padding:4px 0;text-align:center;font:700 14px var(--mono);background:#f2f4f7;color:#475467;border:2px solid transparent}
+.bit.on{background:#d3f4ea;color:#065f46}
+.bit.chg{border-color:#f59e0b}
+.mathbox{font:14.5px/1.65 var(--mono);background:var(--bg);border-radius:12px;padding:10px 14px;white-space:pre-wrap}
 
-        .content-card {
-            background: white;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            width: 100%;
-            max-width: 940px;
-            padding: 32px 38px;
-            margin: auto;
-        }
+/* lab: try it and fix it */
+.task{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:12px 16px;background:linear-gradient(160deg,color-mix(in srgb,var(--cg) 10%,#fff),#fff 50%)}
+.task .tbody{flex:1}
+.task .lvl{font:800 11px var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.task p.t{margin:2px 0 0;font-size:15.5px;font-weight:600}
+.task .cmdx{display:inline-block;margin-top:6px;font:15px var(--mono);background:#fff;border:1px dashed #98a2b3;border-radius:8px;padding:3px 9px}
+.dots{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid #d0d5dd;background:#fff;font:800 11px var(--hd);color:var(--ink2);cursor:pointer;display:grid;place-items:center}
+.dot.ok{background:var(--safe);border-color:var(--safe);color:#fff}
+.dot[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.hintbox{width:300px;flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-end}.hintbox .hint{align-self:stretch}
+.hint{font-size:13.5px;background:var(--gold-l);border-radius:10px;padding:7px 10px;color:#344054}
+.hint b{color:var(--gold)}
+.labgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.labgrid.solo{grid-template-columns:1fr}
+.term{display:flex;flex-direction:column;min-height:0;border:1.5px solid #d0d5dd;border-radius:16px;background:var(--term);overflow:hidden}
+.tbar{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line);background:#fff;font-size:12.5px;color:var(--mut);font-weight:600}
+.tbar .grow{font-family:var(--mono)}
+.tout{flex:1;min-height:0;overflow:auto;padding:10px 14px 4px;font:14px/1.55 var(--mono);color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.tout .ps{color:var(--safe-d);font-weight:700}.tout .er{color:var(--warm)}.tout .sys{color:var(--mut);font-style:italic}
+.tin{display:flex;align-items:center;gap:8px;padding:4px 14px 10px;font:14px var(--mono)}
+.tin label{color:var(--safe-d);font-weight:700;white-space:nowrap}
+.tin input{flex:1;border:0;background:transparent;font:14px var(--mono);padding:6px 0;outline:none}
+.tin:focus-within{box-shadow:inset 0 -2px 0 var(--safe)}
+.viz{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.viz .card{padding:12px 14px}
+.vpath{font:700 14px var(--mono);word-break:break-all}
+.lsline{font:13px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg);border-radius:10px;padding:7px 10px;margin:6px 0}
+.vtxt{font-size:13.5px;color:#344054;margin:8px 0 0}
+.sp{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sp span{font:700 12px var(--hd);padding:3px 9px;border-radius:999px;background:#f2f4f7;color:#475467}
+.sp span.on{background:#e6e0fb;color:#4c1d95}
+.passbar>span{flex:1}.passbar code{background:rgba(255,255,255,.7)}.passbar{display:flex;align-items:center;gap:10px;background:var(--safe-l);color:#134e4a;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px}
 
-        .bit-btn {
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #f8fafc;
-        }
+/* check */
+.qwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.qcard{display:flex;flex-direction:column;gap:10px;overflow:auto;align-self:start;max-height:100%}.qside{align-self:start}
+.qcard .qtxt{font:700 18px/1.35 var(--hd)}
+.qside{display:flex;flex-direction:column;gap:10px}
+.cmdin{display:flex;gap:8px;align-items:center;border:1.5px solid #d0d5dd;border-radius:12px;padding:8px 12px;background:var(--term);font:15px var(--mono)}
+.cmdin input{flex:1;border:0;background:transparent;font:15px var(--mono);outline:none}.cmdin:focus-within{border-color:var(--safe);box-shadow:0 0 0 3px #b45309}
+.score{font:800 44px/1 var(--hd)}
+.objrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.objrow:last-child{border-bottom:0}
+.meter{width:90px;height:8px;border-radius:4px;background:#eaecf0;overflow:hidden;flex:none}.meter i{display:block;height:100%;background:var(--safe)}
 
-        .bit-btn.active {
-            background-color: #2563eb;
-            color: white;
-            border-color: #2563eb;
-            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
-        }
+/* reference */
+.tabs{display:flex;gap:2px;background:#f2f4f7;padding:3px;border-radius:12px;align-self:flex-start}
+.tabs button{border:0;background:none;padding:6px 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.rbody{flex:1;min-height:0;overflow:auto}
+.cmdtab{width:100%;border-collapse:collapse;font-size:14px}
+.cmdtab td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmdtab td:first-child{font-family:var(--mono);font-size:13.5px;white-space:nowrap;width:1%}
+.cmdtab tr.grp td{font:800 12px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding-top:14px;border-bottom:2px solid var(--line)}
+.traps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.traps .card p{margin:0;font-size:14px;color:#344054}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.field input,.field textarea{border:1.5px solid #d0d5dd;border-radius:10px;padding:8px 10px;font-weight:400;font-size:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+.pop{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#printArea{display:none}
+@media print{body{display:block;overflow:visible}nav,main{display:none!important}#printArea{display:block}#printArea h1{font-size:22px}#printArea table{width:100%;border-collapse:collapse}#printArea td,#printArea th{border:1px solid #ccc;padding:6px;text-align:left;font-size:12px}}
+@media (max-width:900px){body{display:block;overflow:auto}nav{width:auto}main{height:auto}.mgrid,.lgrid,.labgrid,.qwrap,.rec,.traps{grid-template-columns:1fr}.task{flex-direction:column}.hintbox{width:auto}.term{min-height:420px}}
+.ptab.compact td,.ptab.compact th{padding:3px 6px}
+.viz .vtxt{font-size:13px}
+.miss{margin-top:8px;font-size:14px;background:var(--gold-l);border-radius:10px;padding:7px 10px;color:#344054}
+.fb pre{margin:6px 0 0;font:13px var(--mono);white-space:pre;overflow-x:auto}
 
-        .mastery-circle {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 8px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            margin: 0 auto;
-        }
-
-        .view-container {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 20px;
-        }
-
-        .terminal {
-            background-color: #0f172a;
-            color: #f8fafc;
-            border-radius: 8px;
-            padding: 14px 16px;
-            font-size: 12px;
-        }
-
-        .sub-tab {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 4px 10px;
-            border-radius: 6px;
-            transition: all 0.2s;
-            color: #64748b;
-        }
-
-        .sub-tab.active {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        .sub-tab:hover:not(.active) {
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-    </style>
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Lesson sections">
+  <div class="brand"><span class="tile big" style="--g:#db2777" aria-hidden="true"><span class="emo">🔐</span></span><div><b>Permissions</b><small>Chapter 6 · Linux+ Labs</small></div></div>
+  <ol class="mods" id="mods"></ol>
+  <div class="chprog" id="chprog"></div>
+  <div class="navfoot">
+    <a href="index.html">← All Linux+ labs</a>
+    <button class="linkbtn" id="resetAll" type="button">Start this chapter over</button>
+    <p>Education Pathway National Center (EPNC) · CC BY-NC-SA 4.0</p></div>
+</nav>
+<main id="main" tabindex="-1"></main>
+<div id="sr" class="vh" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea"></div>
+<script>
+/* Linux+ Labs shell simulator: a small virtual system that follows real Linux permission rules.
+   Output follows GNU coreutils / bash wording. Commands it does not model say so instead of faking output. */
+const Shell = (() => {
+const OLD = 'Dec 18 09:14', NEW = 'Dec 20 10:02';
+const KNOWN = 'vi vim nano less more head tail grep find awk sed sort uniq wc cut tr ln cp mv file which man tar ps top kill systemctl journalctl ip ss ping dnf yum apt rpm dpkg mount umount lsblk df du free passwd useradd usermod userdel groupadd chcon restorecon ls -Z'.split(' ');
 
-    <!-- Top Bar -->
-    <header class="px-8 py-3.5 flex justify-between items-center bg-white border-b border-slate-200">
-        <div class="flex items-center gap-2.5 text-blue-600 font-extrabold">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-            <span class="text-lg tracking-tight">Linux Permissions Master</span>
-            <span class="text-[11px] font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded ml-1">CompTIA Linux+ Ch. 6</span>
-        </div>
-        <div class="flex items-center gap-3 text-xs text-slate-500">
-            <span class="mono">Exam XK0-005 Prep</span>
-        </div>
-    </header>
+function modeStr(n) {
+  const m = n.mode, r = (b, c) => (m & b) ? c : '-';
+  let s = (n.type === 'd' ? 'd' : '-') + r(0o400, 'r') + r(0o200, 'w');
+  s += (m & 0o4000) ? ((m & 0o100) ? 's' : 'S') : r(0o100, 'x');
+  s += r(0o40, 'r') + r(0o20, 'w') + ((m & 0o2000) ? ((m & 0o10) ? 's' : 'S') : r(0o10, 'x'));
+  s += r(0o4, 'r') + r(0o2, 'w') + ((m & 0o1000) ? ((m & 0o1) ? 't' : 'T') : r(0o1, 'x'));
+  return s + (n.acl ? '+' : '');
+}
+const rwx = p => (p & 4 ? 'r' : '-') + (p & 2 ? 'w' : '-') + (p & 1 ? 'x' : '-');
+const oct = (m, w = 4) => (m & 0o7777).toString(8).padStart(w, '0');
 
-    <!-- Nav Pills -->
-    <div class="flex justify-center pt-6 pb-2">
-        <div class="bg-white p-1.5 rounded-xl border border-slate-200 flex gap-1 shadow-sm">
-            <button onclick="showView('start')" id="btn-start" class="tab-btn active">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                Start
-            </button>
-            <button onclick="showView('learn')" id="btn-learn" class="tab-btn">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                1. Learn
-            </button>
-            <button onclick="showView('explore')" id="btn-explore" class="tab-btn">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.068-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
-                2. Explore
-            </button>
-            <button onclick="showView('practice')" id="btn-practice" class="tab-btn">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                3. Practice
-            </button>
-        </div>
-    </div>
+function tokenize(line) {
+  const out = []; let cur = '', q = null, has = false;
+  for (const ch of line) {
+    if (q) { if (ch === q) q = null; else cur += ch; continue; }
+    if (ch === '"' || ch === "'") { q = ch; has = true; continue; }
+    if (/\s/.test(ch)) { if (cur || has) out.push(cur); cur = ''; has = false; continue; }
+    cur += ch;
+  }
+  if (q) return null;
+  if (cur || has) out.push(cur);
+  return out;
+}
 
-    <!-- Content Card Area -->
-    <div class="view-container">
-        
-        <!-- START VIEW -->
-        <div id="view-start" class="content-card text-center space-y-7">
-            <div class="space-y-3">
-                <h2 class="text-3xl font-extrabold text-slate-900">Master Linux Permissions & Ownership</h2>
-                <p class="text-slate-500 max-w-xl mx-auto text-xs sm:text-sm leading-relaxed">
-                    A comprehensive interactive module covering standard rwx bits, octal calculation, umask defaults, special bits, file attributes, and ACLs for CompTIA Linux+ Chapter 6.
-                </p>
-            </div>
+class Sys {
+  constructor(spec) {
+    this.users = Object.assign({ root: { uid: 0, groups: ['root'] } }, spec.users || {});
+    this.gids = Object.assign({ root: 0, wheel: 10 }, spec.gids || {});
+    this.login = spec.user || 'student'; this.user = this.login; this.stack = [];
+    this.umask = spec.umask ?? 0o002; this.seq = 0; this.umaskAt = -1;
+    this.fs = {}; this.add('/', { t: 'd', m: 0o755 });
+    for (const [p, f] of Object.entries(spec.files || {})) this.add(p, f);
+    this.cwd = spec.cwd || this.home(this.user);
+    this.focus = spec.focus || null;
+  }
+  home(u) { return u === 'root' ? '/root' : '/home/' + u; }
+  node(t, f) {
+    const type = f.t || 'f';
+    return { type, mode: f.m ?? (type === 'd' ? 0o755 : 0o644), owner: f.o || 'root', group: f.g || f.o || 'root',
+      acl: f.acl ? JSON.parse(JSON.stringify(f.acl)) : null, attr: f.a || '', content: f.c || '',
+      size: type === 'd' ? 4096 : (f.s ?? (f.c || '').length), run: f.run || null, date: f.date || OLD };
+  }
+  add(p, f) {
+    const parts = p.split('/').filter(Boolean); let cur = '';
+    for (let i = 0; i < parts.length - 1; i++) { cur += '/' + parts[i]; if (!this.fs[cur]) this.fs[cur] = this.node(null, { t: 'd', m: 0o755 }); }
+    this.fs['/' + parts.join('/')] = this.node(null, f);
+  }
+  groupsOf(u) { return (this.users[u] || {}).groups || []; }
+  uid(u) { return (this.users[u] || {}).uid ?? 1000; }
+  gid(g) { return this.gids[g] ?? 1000; }
+  path(p) {
+    if (p == null || p === '') return this.cwd;
+    if (p === '~' || p.startsWith('~/')) p = this.home(this.user) + p.slice(1);
+    if (!p.startsWith('/')) p = (this.cwd === '/' ? '' : this.cwd) + '/' + p;
+    const out = [];
+    for (const s of p.split('/')) { if (!s || s === '.') continue; if (s === '..') out.pop(); else out.push(s); }
+    return '/' + out.join('/');
+  }
+  parent(p) { const i = p.lastIndexOf('/'); return i <= 0 ? '/' : p.slice(0, i); }
+  base(p) { return p === '/' ? '/' : p.split('/').pop(); }
+  kids(p) { const pre = p === '/' ? '/' : p + '/'; return Object.keys(this.fs).filter(k => k !== p && k.startsWith(pre) && !k.slice(pre.length).includes('/')).sort((a, b) => this.base(a).replace(/^\./, '').localeCompare(this.base(b).replace(/^\./, ''))); }
+  /* permission check: bit 4 read, 2 write, 1 execute */
+  can(p, bit, u = this.user) {
+    const n = this.fs[p]; if (!n) return false;
+    if (u === 'root') return bit !== 1 || n.type === 'd' || !!(n.mode & 0o111);
+    const m = n.mode, gs = this.groupsOf(u), acl = n.acl, mask = acl ? acl.mask : 7;
+    if (n.owner === u) return !!((m >> 6) & bit);
+    if (acl && acl.users[u] != null) return !!(acl.users[u] & mask & bit);
+    let inGroup = false, ok = false;
+    if (gs.includes(n.group)) { inGroup = true; if ((acl ? acl.group & mask : (m >> 3) & 7) & bit) ok = true; }
+    if (acl) for (const [g, pm] of Object.entries(acl.groups)) if (gs.includes(g)) { inGroup = true; if (pm & mask & bit) ok = true; }
+    if (inGroup) return ok;
+    return !!(m & bit);
+  }
+  reach(p, u = this.user) { let cur = ''; const parts = p.split('/').filter(Boolean); for (let i = 0; i < parts.length - 1; i++) { cur += '/' + parts[i]; if (!this.can(cur, 1, u)) return false; } return true; }
+  lsLine(n, name, w) {
+    return [modeStr(n).padEnd(w.m), String(n.type === 'd' ? 2 : 1).padStart(w.l), n.owner.padEnd(w.o), n.group.padEnd(w.g), String(n.size).padStart(w.s), n.date, name].join(' ');
+  }
+  lsBlock(entries) {
+    const w = { m: 10, l: 1, o: 1, g: 1, s: 1 };
+    for (const [n] of entries) { w.m = Math.max(w.m, modeStr(n).length); w.o = Math.max(w.o, n.owner.length); w.g = Math.max(w.g, n.group.length); w.s = Math.max(w.s, String(n.size).length); }
+    return entries.map(([n, name]) => this.lsLine(n, name, w));
+  }
+  newMode(isDir, parent) {
+    let m = (isDir ? 0o777 : 0o666) & ~this.umask;
+    if (isDir && parent && (parent.mode & 0o2000)) m |= 0o2000;
+    return m;
+  }
+  create(p, isDir) {
+    const par = this.fs[this.parent(p)];
+    this.fs[p] = this.node(null, { t: isDir ? 'd' : 'f', m: this.newMode(isDir, par), o: this.user, g: par && (par.mode & 0o2000) ? par.group : this.groupsOf(this.user)[0] || this.user, date: NEW });
+    this.fs[p].born = ++this.seq; this.focus = p;
+  }
+  aclRecalc(n) { const a = n.acl; let m = a.group; for (const v of Object.values(a.users)) m |= v; for (const v of Object.values(a.groups)) m |= v; a.mask = m; n.mode = (n.mode & ~0o70) | (m << 3); }
+}
 
-            <div class="grid md:grid-cols-3 gap-5 text-left px-2">
-                <div class="space-y-1.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
-                    <div class="flex items-center gap-2 font-bold text-slate-800 text-xs">
-                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        UGO & Octal Modes
-                    </div>
-                    <p class="text-[11px] text-slate-500 leading-normal">Owner, Group, Other tiers; binary read (4), write (2), and execute (1) arithmetic.</p>
-                </div>
-                <div class="space-y-1.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
-                    <div class="flex items-center gap-2 font-bold text-slate-800 text-xs">
-                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0012 3c1.72 0 3.347.433 4.775 1.202m0 0L17 5m-1.833 4.667L12 15m0 0l-1.833-2.333M12 15V3"></path></svg>
-                        Default umask & Ownership
-                    </div>
-                    <p class="text-[11px] text-slate-500 leading-normal">Base masks (files 666 / dirs 777), umask deduction math, <code class="mono text-blue-600">chown</code>, and <code class="mono text-blue-600">chgrp</code>.</p>
-                </div>
-                <div class="space-y-1.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
-                    <div class="flex items-center gap-2 font-bold text-slate-800 text-xs">
-                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                        Special Bits & ACLs
-                    </div>
-                    <p class="text-[11px] text-slate-500 leading-normal">SUID/SGID/Sticky, <code class="mono text-blue-600">chattr +i/+a</code>, and POSIX Access Control Lists (<code class="mono text-blue-600">setfacl</code>).</p>
-                </div>
-            </div>
+/* chmod mode parsing: octal or symbolic (u g o a, + - =, r w x X s t) */
+function applyMode(spec, n, umask) {
+  if (/^[0-7]{1,5}$/.test(spec)) {
+    const v = parseInt(spec, 8);
+    if (n.type === 'd' && spec.length <= 4) return (v & 0o1777) | ((v | n.mode) & 0o6000);
+    return v & 0o7777;
+  }
+  let m = n.mode;
+  for (const cl of spec.split(',')) {
+    const mm = cl.match(/^([ugoa]*)((?:[-+=][rwxXst]*)+)$/); if (!mm) return null;
+    const who = mm[1] || '', ops = mm[2].match(/[-+=][rwxXst]*/g);
+    const W = who.includes('a') || !who ? 'ugo' : who;
+    for (const op of ops) {
+      const o = op[0], ps = op.slice(1); let add = 0;
+      for (const c of ps) {
+        if (c === 'r') { if (W.includes('u')) add |= 0o400; if (W.includes('g')) add |= 0o40; if (W.includes('o')) add |= 0o4; }
+        if (c === 'w') { if (W.includes('u')) add |= 0o200; if (W.includes('g')) add |= 0o20; if (W.includes('o')) add |= 0o2; }
+        if (c === 'x' || (c === 'X' && (n.type === 'd' || (m & 0o111)))) { if (W.includes('u')) add |= 0o100; if (W.includes('g')) add |= 0o10; if (W.includes('o')) add |= 0o1; }
+        if (c === 's') { if (W.includes('u')) add |= 0o4000; if (W.includes('g')) add |= 0o2000; }
+        if (c === 't' && (W.includes('o') || !who || who.includes('a'))) add |= 0o1000;
+      }
+      if (!who) add &= ~umask | 0o7000;
+      if (o === '+') m |= add;
+      else if (o === '-') m &= ~add;
+      else {
+        let clr = 0; if (W.includes('u')) clr |= 0o4700; if (W.includes('g')) clr |= 0o2070; if (W.includes('o')) clr |= 0o1007;
+        if (n.type === 'd') clr &= ~0o6000;
+        m = (m & ~clr) | add;
+      }
+    }
+  }
+  return m;
+}
+function parsePerm(s) { if (/^[0-7]$/.test(s)) return +s; if (!/^[rwx-]{0,3}$/.test(s)) return null; return (s.includes('r') ? 4 : 0) | (s.includes('w') ? 2 : 0) | (s.includes('x') ? 1 : 0); }
 
-            <button onclick="showView('learn')" class="bg-blue-600 text-white px-7 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 mx-auto hover:bg-blue-700 transition shadow-md shadow-blue-200">
-                Get Started
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </button>
-        </div>
+/* run one command line; returns {out:[lines], err:bool, ev} */
+function exec(sys, line) {
+  const res = { out: [], errs: [], err: false, ev: { line, cmd: '', argv: [], user: sys.user, paths: [] } };
+  const say = s => res.out.push(s), fail = s => { res.errs.push(res.out.length); res.out.push(s); res.err = true; };
+  if (/[;|&]/.test(line.replace(/'[^']*'|"[^"]*"/g, ''))) { fail('This lab runs one command per line. Run each command on its own line.'); return res; }
+  let t = tokenize(line.replace(/\$(HOME|USER|PWD)\b|\$\{(HOME|USER|PWD)\}/g, (m, a, b) => ({ HOME: sys.home(sys.user), USER: sys.user, PWD: sys.cwd }[a || b])).trim());
+  if (t === null) { fail('bash: unexpected EOF while looking for matching quote'); return res; }
+  if (!t.length) return res;
+  t = t.map(x => x === '~' || x.startsWith('~/') ? sys.home(sys.user) + x.slice(1) : x);
+  let redir = null, ri = t.findIndex(x => x === '>' || x === '>>');
+  if (ri < 0) { const k = t.findIndex(x => /^>>?\S/.test(x)); if (k >= 0) { const g = t[k].match(/^(>>?)(.*)$/); t.splice(k, 1, g[1], g[2]); ri = k; } }
+  if (ri >= 0) { redir = { app: t[ri] === '>>', file: t[ri + 1] }; t = t.slice(0, ri); if (!redir.file) { fail("bash: syntax error near unexpected token `newline'"); return res; } }
+  let user = sys.user;
+  if (t[0] === 'sudo') {
+    if (!sys.groupsOf(sys.user).some(g => g === 'wheel' || g === 'sudo') && sys.user !== 'root') { fail(`${sys.user} is not in the sudoers file.`); return res; }
+    t = t.slice(1); user = 'root';
+    if (t[0] === '-u') { user = t[1]; t = t.slice(2); if (!sys.users[user]) { fail(`sudo: unknown user ${user}`); return res; } }
+    if (t[0] === '-i' || (t[0] === 'su' && t.length <= 2 && (!t[1] || t[1] === '-'))) { sys.stack.push([sys.user, sys.cwd]); sys.user = 'root'; sys.cwd = '/root'; res.ev.cmd = 'sudo -i'; return res; }
+    if (!t.length) { fail('usage: sudo command'); return res; }
+  }
+  const cmd = t[0], a = t.slice(1);
+  res.ev.cmd = cmd; res.ev.argv = a; res.ev.user = user; res.ev.sudo = user !== sys.user;
+  const me = sys.user; sys.user = user;
+  try { run(sys, cmd, a, say, fail, res); } finally { if (sys.user === user) sys.user = me; }
+  if (redir && !res.err) {
+    const p = sys.path(redir.file), n = sys.fs[p];
+    const body = res.out.join('\n'); res.out = [];
+    if (n && n.type === 'd') fail(`bash: ${redir.file}: Is a directory`);
+    else if (n && n.attr.includes('i')) fail(`bash: ${redir.file}: Operation not permitted`);
+    else if (n && n.attr.includes('a') && !redir.app) fail(`bash: ${redir.file}: Operation not permitted`);
+    else if (n ? !(sys.reach(p) && sys.can(p, 2)) : !(sys.fs[sys.parent(p)] && sys.can(sys.parent(p), 2) && sys.can(sys.parent(p), 1))) fail(`bash: ${redir.file}: ${sys.fs[sys.parent(p)] ? 'Permission denied' : 'No such file or directory'}`);
+    else { if (!n) sys.create(p, false); const f = sys.fs[p]; f.content = redir.app ? (f.content ? f.content + '\n' : '') + body : body; f.size = f.content.length + 1; f.date = NEW; sys.focus = p; res.ev.paths.push(p); }
+  }
+  return res;
+}
 
-        <!-- LEARN VIEW -->
-        <div id="view-learn" class="content-card hidden space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h2 class="text-lg font-bold flex items-center gap-2">
-                    <span class="text-blue-600">01.</span> Learn: Core Topics
-                </h2>
-                <!-- 4 Sub Tabs for Chapter 6 Topics -->
-                <div class="flex gap-1.5">
-                    <button onclick="showSubLearn('standard')" id="sub-standard" class="sub-tab active">Standard & Groups</button>
-                    <button onclick="showSubLearn('special')" id="sub-special" class="sub-tab">Special Bits</button>
-                    <button onclick="showSubLearn('umask')" id="sub-umask" class="sub-tab">umask Defaults</button>
-                    <button onclick="showSubLearn('acls')" id="sub-acls" class="sub-tab">Ownership & ACLs</button>
-                </div>
-            </div>
+function flags(a) { const f = new Set(), rest = []; for (const x of a) { if (/^-[A-Za-z]+$/.test(x)) for (const c of x.slice(1)) f.add(c); else if (/^--\w/.test(x)) f.add(x); else rest.push(x); } return [f, rest]; }
 
-            <!-- Sub 1: Standard & Groups -->
-            <div id="learn-standard" class="space-y-4">
-                <div class="grid grid-cols-2 gap-5">
-                    <div class="space-y-3">
-                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100 text-xs space-y-1.5">
-                            <h4 class="font-bold text-[11px] uppercase text-slate-400">The 3 Permission Tiers</h4>
-                            <div><span class="font-bold text-slate-700">Owner (u):</span> User account that owns the node.</div>
-                            <div><span class="font-bold text-slate-700">Group (g):</span> All users in the assigned group.</div>
-                            <div><span class="font-bold text-slate-700">Others (o):</span> Everyone else with a shell on the system.</div>
-                        </div>
-                        <div class="p-3 bg-blue-50/70 rounded-lg border border-blue-100 text-xs">
-                            <span class="font-bold text-blue-900">File vs. Directory:</span>
-                            <p class="text-slate-600 mt-0.5"><span class="mono text-blue-700 font-semibold">x</span> on a file runs it. On a directory, <span class="mono text-blue-700 font-semibold">x</span> allows entering (<code class="mono">cd</code>) or accessing files within it!</p>
-                        </div>
-                    </div>
-                    <div class="terminal mono leading-relaxed">
-                        <div class="text-slate-500 mb-1"># ls -l snapshot</div>
-                        <div class="text-emerald-400 font-bold">-rwxr-xr--</div>
-                        <div class="mt-3 space-y-1 text-slate-400 text-[10.5px]">
-                            <div><span class="text-slate-200 font-bold">rwx (7)</span> : Owner has Read (4) + Write (2) + Exec (1)</div>
-                            <div><span class="text-slate-200 font-bold">r-x (5)</span> : Group has Read (4) + Exec (1)</div>
-                            <div><span class="text-slate-200 font-bold">r-- (4)</span> : Others have Read (4) only</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sub 2: Special Bits -->
-            <div id="learn-special" class="hidden space-y-3">
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="p-3 bg-blue-50/70 border border-blue-100 rounded-lg">
-                        <div class="flex justify-between items-center mb-1">
-                            <h4 class="font-bold text-xs text-blue-800">SUID (4000)</h4>
-                            <span class="mono text-[10px] bg-blue-100 text-blue-700 px-1 rounded">u+s</span>
-                        </div>
-                        <p class="text-[11px] text-slate-600">Executes with <strong>owner</strong> permissions (e.g. <code class="mono">/usr/bin/passwd</code>). Shown as <span class="mono font-bold text-blue-700">'s'</span> in User slot.</p>
-                    </div>
-                    <div class="p-3 bg-indigo-50/70 border border-indigo-100 rounded-lg">
-                        <div class="flex justify-between items-center mb-1">
-                            <h4 class="font-bold text-xs text-indigo-800">SGID (2000)</h4>
-                            <span class="mono text-[10px] bg-indigo-100 text-indigo-700 px-1 rounded">g+s</span>
-                        </div>
-                        <p class="text-[11px] text-slate-600">New files in directory inherit <strong>parent group</strong>. Shown as <span class="mono font-bold text-indigo-700">'s'</span> in Group slot.</p>
-                    </div>
-                    <div class="p-3 bg-pink-50/70 border border-pink-100 rounded-lg">
-                        <div class="flex justify-between items-center mb-1">
-                            <h4 class="font-bold text-xs text-pink-800">Sticky Bit (1000)</h4>
-                            <span class="mono text-[10px] bg-pink-100 text-pink-700 px-1 rounded">+t</span>
-                        </div>
-                        <p class="text-[11px] text-slate-600">Only <strong>file owner or root</strong> can delete (used on <code class="mono">/tmp</code>). Shown as <span class="mono font-bold text-pink-700">'t'</span> in Others slot.</p>
-                    </div>
-                </div>
-                <div class="terminal mono text-xs flex justify-between items-center py-2.5 px-4">
-                    <span class="text-slate-400">Exam Note:</span>
-                    <span>Capital <strong class="text-amber-400">S</strong> or <strong class="text-amber-400">T</strong> = Missing underlying <code class="text-slate-200">x</code> bit (error / non-executable)!</span>
-                    <span class="text-emerald-400 font-bold">-rwsr-xr-x</span>
-                </div>
-            </div>
-
-            <!-- Sub 3: umask Defaults -->
-            <div id="learn-umask" class="hidden space-y-3">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2 text-xs">
-                        <h4 class="font-bold text-slate-800 text-[11px] uppercase tracking-wide">The Base Permission Rule</h4>
-                        <div class="space-y-1 text-slate-600">
-                            <div>• <strong>New Files base:</strong> <span class="mono font-bold text-slate-900">666</span> (<span class="mono">rw-rw-rw-</span>, no execution)</div>
-                            <div>• <strong>New Directories base:</strong> <span class="mono font-bold text-slate-900">777</span> (<span class="mono">rwxrwxrwx</span>)</div>
-                        </div>
-                        <p class="text-[11px] text-slate-500 pt-1">The system <strong>subtracts</strong> the current <code class="mono font-bold text-blue-600">umask</code> to determine effective mode.</p>
-                    </div>
-                    <div class="terminal mono text-[11.5px] space-y-1.5">
-                        <div class="text-slate-400"># Standard Default: umask 022</div>
-                        <div>Files: 666 - 022 = <span class="text-emerald-400 font-bold">644 (-rw-r--r--)</span></div>
-                        <div>Dirs:  777 - 022 = <span class="text-emerald-400 font-bold">755 (drwxr-xr-x)</span></div>
-                        <div class="text-slate-400 pt-1"># Secure Default: umask 027</div>
-                        <div>Files: 666 - 027 = <span class="text-sky-400 font-bold">640 (-rw-r-----)</span></div>
-                        <div>Dirs:  777 - 027 = <span class="text-sky-400 font-bold">750 (drwxr-x---)</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sub 4: Ownership & ACLs -->
-            <div id="learn-acls" class="hidden space-y-3">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2 text-xs">
-                        <h4 class="font-bold text-slate-800 text-[11px] uppercase tracking-wide">Ownership & Attributes</h4>
-                        <div class="space-y-1 text-slate-600 text-[11.5px]">
-                            <div>• <code class="mono font-bold text-blue-700">chown user:group file</code> : Change owner & group (<code class="mono">-R</code> recursive)</div>
-                            <div>• <code class="mono font-bold text-blue-700">chgrp group file</code> : Change group ownership only</div>
-                            <div>• <code class="mono font-bold text-purple-700">chattr +i file</code> : <strong>Immutable</strong> (cannot delete or edit even as root!)</div>
-                            <div>• <code class="mono font-bold text-purple-700">chattr +a file</code> : <strong>Append-only</strong> (ideal for audit logs)</div>
-                        </div>
-                    </div>
-                    <div class="terminal mono text-[11px] space-y-1.5">
-                        <div class="text-slate-400"># POSIX Access Control Lists (ACLs)</div>
-                        <div class="text-slate-300">$ getfacl document.pdf</div>
-                        <div class="text-emerald-400"># Grant maria read-write access:</div>
-                        <div class="text-white">$ setfacl -m u:maria:rw document.pdf</div>
-                        <div class="text-slate-400">Notice the '+' symbol: <span class="text-amber-300">-rw-rw-r--+</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-between items-center pt-2 border-t border-slate-100">
-                <span class="text-[11px] text-slate-400">Select tabs above to explore Chapter 6 topics</span>
-                <button onclick="showView('explore')" class="text-blue-600 font-bold text-xs flex items-center gap-1 hover:underline">
-                    Proceed to Lab <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- EXPLORE VIEW -->
-        <div id="view-explore" class="content-card hidden space-y-5">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h2 class="text-lg font-bold flex items-center gap-2">
-                    <span class="text-blue-600">02.</span> Configuration & umask Lab
-                </h2>
-                <!-- Lab Mode Selector -->
-                <div class="flex bg-slate-100 p-1 rounded-lg gap-1 text-xs">
-                    <button onclick="setLabMode('chmod')" id="lab-btn-chmod" class="px-3 py-1 rounded font-semibold bg-white text-blue-700 shadow-sm transition">chmod Bitmask</button>
-                    <button onclick="setLabMode('umask')" id="lab-btn-umask" class="px-3 py-1 rounded font-semibold text-slate-600 hover:text-slate-900 transition">umask Simulator</button>
-                </div>
-            </div>
-
-            <!-- CHMOD MODE -->
-            <div id="lab-chmod-container" class="space-y-5">
-                <div class="grid grid-cols-3 gap-5">
-                    <div class="text-center space-y-2.5">
-                        <div class="text-[10px] uppercase font-black tracking-widest text-slate-400">Owner (u)</div>
-                        <div class="flex justify-center gap-1.5">
-                            <button id="u-r" onclick="toggleBit('u','r')" class="bit-btn">R</button>
-                            <button id="u-w" onclick="toggleBit('u','w')" class="bit-btn">W</button>
-                            <button id="u-x" onclick="toggleBit('u','x')" class="bit-btn">X</button>
-                        </div>
-                        <div id="u-val" class="text-2xl font-black mono text-slate-700">0</div>
-                    </div>
-                    <div class="text-center space-y-2.5">
-                        <div class="text-[10px] uppercase font-black tracking-widest text-slate-400">Group (g)</div>
-                        <div class="flex justify-center gap-1.5">
-                            <button id="g-r" onclick="toggleBit('g','r')" class="bit-btn">R</button>
-                            <button id="g-w" onclick="toggleBit('g','w')" class="bit-btn">W</button>
-                            <button id="g-x" onclick="toggleBit('g','x')" class="bit-btn">X</button>
-                        </div>
-                        <div id="g-val" class="text-2xl font-black mono text-slate-700">0</div>
-                    </div>
-                    <div class="text-center space-y-2.5">
-                        <div class="text-[10px] uppercase font-black tracking-widest text-slate-400">Others (o)</div>
-                        <div class="flex justify-center gap-1.5">
-                            <button id="o-r" onclick="toggleBit('o','r')" class="bit-btn">R</button>
-                            <button id="o-w" onclick="toggleBit('o','w')" class="bit-btn">W</button>
-                            <button id="o-x" onclick="toggleBit('o','x')" class="bit-btn">X</button>
-                        </div>
-                        <div id="o-val" class="text-2xl font-black mono text-slate-700">0</div>
-                    </div>
-                </div>
-
-                <div class="bg-blue-50/80 p-4 rounded-xl border border-blue-100 flex items-center justify-between">
-                    <div class="space-y-0.5">
-                        <div class="text-[10px] uppercase font-bold text-blue-500">Generated Command</div>
-                        <div class="mono text-xl font-bold text-slate-800">chmod <span id="octal-final" class="text-blue-600">000</span> node.log</div>
-                    </div>
-                    <div class="text-right">
-                        <div class="text-[10px] uppercase font-bold text-slate-400">Mode String</div>
-                        <div id="string-preview" class="mono text-xl text-slate-600 tracking-widest font-semibold">---------</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- UMASK SIMULATOR MODE -->
-            <div id="lab-umask-container" class="hidden space-y-4">
-                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs flex justify-between items-center">
-                    <div>
-                        <span class="font-bold text-slate-700">Select Preset umask:</span>
-                        <div class="flex gap-2 mt-1">
-                            <button onclick="setUmask('022')" class="px-2.5 py-1 bg-white border border-slate-300 rounded font-mono font-bold text-blue-600 hover:bg-blue-50">022 (Standard)</button>
-                            <button onclick="setUmask('027')" class="px-2.5 py-1 bg-white border border-slate-300 rounded font-mono font-bold text-blue-600 hover:bg-blue-50">027 (Strict Group)</button>
-                            <button onclick="setUmask('077')" class="px-2.5 py-1 bg-white border border-slate-300 rounded font-mono font-bold text-blue-600 hover:bg-blue-50">077 (Private)</button>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <div class="text-[10px] uppercase font-bold text-slate-400">Active umask</div>
-                        <div id="active-umask-val" class="mono text-2xl font-black text-blue-600">022</div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-4 bg-white border border-slate-200 rounded-lg space-y-2">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-bold text-slate-700">New Regular File</span>
-                            <span class="mono text-[11px] text-slate-400">Base: 666</span>
-                        </div>
-                        <div class="mono text-2xl font-black text-slate-800" id="umask-file-octal">644</div>
-                        <div class="mono text-xs text-emerald-600 font-bold" id="umask-file-str">-rw-r--r--</div>
-                    </div>
-                    <div class="p-4 bg-white border border-slate-200 rounded-lg space-y-2">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-bold text-slate-700">New Directory</span>
-                            <span class="mono text-[11px] text-slate-400">Base: 777</span>
-                        </div>
-                        <div class="mono text-2xl font-black text-slate-800" id="umask-dir-octal">755</div>
-                        <div class="mono text-xs text-emerald-600 font-bold" id="umask-dir-str">drwxr-xr-x</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- PRACTICE VIEW -->
-        <div id="view-practice" class="content-card hidden">
-            <div id="quiz-screen" class="space-y-6">
-                <div class="flex justify-between items-center text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                    <span id="quiz-step">Sequence: 01 / 06</span>
-                    <span id="quiz-score" class="text-blue-600">Integrity: 100%</span>
-                </div>
-                <h4 id="quiz-q" class="text-lg font-bold text-slate-900 leading-snug">Validation sequence loading...</h4>
-                <div id="quiz-opts" class="grid gap-2.5"></div>
-            </div>
-
-            <div id="result-screen" class="hidden text-center space-y-6 py-2">
-                <div class="mastery-circle">
-                    <span id="final-percent" class="text-3xl font-black text-blue-600">0%</span>
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Mastery</span>
-                </div>
-                <div class="space-y-1.5">
-                    <h2 class="text-2xl font-bold text-slate-900">Validation Complete</h2>
-                    <p class="text-xs text-slate-500">CompTIA Linux+ Chapter 6 concepts verified.</p>
-                </div>
-                <button onclick="showView('start')" class="text-blue-600 font-bold text-xs hover:underline uppercase tracking-widest">Return to Dashboard</button>
-            </div>
-        </div>
-
-    </div>
-
-    <footer class="bg-white border-t border-slate-200 py-4 px-8 flex justify-between items-center text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-        <span>&copy; 2024 Linux Education Node &bull; CompTIA Linux+ Certification Alignment</span>
-        <span>XK0-005 Module 06</span>
-    </footer>
-
-    <script>
-        const views = ['start', 'learn', 'explore', 'practice'];
-        
-        function showView(name) {
-            views.forEach(v => {
-                document.getElementById(`view-${v}`).classList.add('hidden');
-                document.getElementById(`btn-${v}`).classList.remove('active');
-            });
-            document.getElementById(`view-${name}`).classList.remove('hidden');
-            document.getElementById(`btn-${name}`).classList.add('active');
-            
-            if(name === 'practice') resetQuiz();
+function run(sys, cmd, a, say, fail, res) {
+  const P = x => sys.path(x), F = p => sys.fs[p];
+  const missing = (c, x) => fail(`${c}: cannot access '${x}': ${F(P(x)) ? 'Permission denied' : 'No such file or directory'}`);
+  const own = p => sys.user === 'root' || F(p).owner === sys.user;
+  const note = p => { if (!res.ev.paths.includes(p)) res.ev.paths.push(p); sys.focus = p; };
+  switch (cmd) {
+    case 'pwd': say(sys.cwd); return;
+    case 'whoami': say(sys.user); return;
+    case 'clear': res.clear = true; return;
+    case 'help': say('Commands in this lab: ls [-l -a -d], cd, pwd, cat, touch, mkdir, rm, echo, chmod, chown, chgrp,');
+      say('umask, stat, id, groups, whoami, su, exit, sudo, getfacl, setfacl, lsattr, chattr, ./script, history, clear'); return;
+    case 'cd': {
+      const p = P(a[0] || '~'), n = F(p);
+      if (!n) return fail(`bash: cd: ${a[0]}: No such file or directory`);
+      if (n.type !== 'd') return fail(`bash: cd: ${a[0]}: Not a directory`);
+      if (!sys.reach(p) || !sys.can(p, 1)) return fail(`bash: cd: ${a[0]}: Permission denied`);
+      sys.cwd = p; note(p); return;
+    }
+    case 'ls': {
+      const [f, rest] = flags(a); const args = rest.length ? rest : ['.'];
+      const files = [], dirs = [];
+      for (const x of args) { const p = P(x), n = F(p); if (!n || !sys.reach(p)) { missing('ls', x); continue; } note(p); (n.type === 'd' && !f.has('d') ? dirs : files).push([p, x]); }
+      if (files.length) { if (f.has('l')) sys.lsBlock(files.map(([p, x]) => [F(p), x])).forEach(say); else say(files.map(x => x[1]).join('  ')); }
+      dirs.forEach(([p, x], i) => {
+        if (args.length > 1) { if (files.length || i) say(''); say(x + ':'); }
+        if (!sys.can(p, 4)) return fail(`ls: cannot open directory '${x}': Permission denied`);
+        if (f.has('l') && !sys.can(p, 1)) { const ks = sys.kids(p).filter(k => f.has('a') || !sys.base(k).startsWith('.')); ks.forEach(k => fail(`ls: cannot access '${x.replace(/\/$/, '')}/${sys.base(k)}': Permission denied`)); say('total 0'); ks.forEach(k => say(`${F(k).type === 'd' ? 'd' : '-'}????????? ? ? ? ?            ? ${sys.base(k)}`)); return; }
+        let ks = sys.kids(p).filter(k => f.has('a') || !sys.base(k).startsWith('.')).map(k => [F(k), sys.base(k)]);
+        if (f.has('a')) ks = [[F(p), '.'], [F(sys.parent(p)), '..'], ...ks];
+        if (f.has('l')) { say('total ' + ks.reduce((s, [n]) => s + (n.type === 'd' ? 4 : n.size ? 4 * Math.ceil(n.size / 4096) : 0), 0)); sys.lsBlock(ks).forEach(say); }
+        else if (ks.length) say(ks.map(k => k[1]).join('  '));
+      });
+      return;
+    }
+    case 'cat': for (const x of a) { const p = P(x), n = F(p); if (!n) { fail(`cat: ${x}: No such file or directory`); continue; } if (n.type === 'd') { fail(`cat: ${x}: Is a directory`); continue; } if (!sys.reach(p) || !sys.can(p, 4)) { fail(`cat: ${x}: Permission denied`); continue; } note(p); if (n.content) n.content.split('\n').forEach(say); } return;
+    case 'echo': say(a.join(' ')); return;
+    case 'touch': case 'mkdir': {
+      const [f, rest] = flags(a); if (!rest.length) return fail(`${cmd}: missing operand`);
+      for (const x of rest) {
+        const p = P(x), par = sys.parent(p);
+        if (F(p)) { if (cmd === 'mkdir' && !f.has('p')) fail(`mkdir: cannot create directory '${x}': File exists`); else note(p); continue; }
+        if (!F(par)) { if (cmd === 'mkdir' && f.has('p')) { const parts = p.split('/').filter(Boolean); let c = ''; for (const s of parts) { c += '/' + s; if (!F(c)) { if (!sys.can(sys.parent(c), 2)) return fail(`mkdir: cannot create directory '${x}': Permission denied`); sys.create(c, true); } } note(p); continue; } fail(cmd === 'touch' ? `touch: cannot touch '${x}': No such file or directory` : `mkdir: cannot create directory '${x}': No such file or directory`); continue; }
+        if (!sys.reach(p) || !sys.can(par, 2) || !sys.can(par, 1)) { fail(cmd === 'touch' ? `touch: cannot touch '${x}': Permission denied` : `mkdir: cannot create directory '${x}': Permission denied`); continue; }
+        sys.create(p, cmd === 'mkdir'); note(p);
+      }
+      return;
+    }
+    case 'rm': case 'rmdir': {
+      const [f, rest] = flags(a); if (!rest.length) return fail(`${cmd}: missing operand`);
+      for (const x of rest) {
+        const p = P(x), n = F(p), par = sys.parent(p), pn = F(par);
+        if (!n) { if (!f.has('f')) fail(cmd === 'rm' ? `rm: cannot remove '${x}': No such file or directory` : `rmdir: failed to remove '${x}': No such file or directory`); continue; }
+        if (cmd === 'rm' && n.type === 'd' && !f.has('r') && !f.has('R')) { fail(`rm: cannot remove '${x}': Is a directory`); continue; }
+        if (cmd === 'rmdir' && sys.kids(p).length) { fail(`rmdir: failed to remove '${x}': Directory not empty`); continue; }
+        if (n.attr.includes('i') || n.attr.includes('a')) { fail(`${cmd === 'rm' ? 'rm: cannot remove' : 'rmdir: failed to remove'} '${x}': Operation not permitted`); continue; }
+        if (!sys.reach(p) || !sys.can(par, 2) || !sys.can(par, 1)) { fail(`${cmd === 'rm' ? 'rm: cannot remove' : 'rmdir: failed to remove'} '${x}': Permission denied`); continue; }
+        if ((pn.mode & 0o1000) && sys.user !== 'root' && n.owner !== sys.user && pn.owner !== sys.user) { fail(`${cmd === 'rm' ? 'rm: cannot remove' : 'rmdir: failed to remove'} '${x}': Operation not permitted`); continue; }
+        for (const k of Object.keys(sys.fs)) if (k === p || k.startsWith(p + '/')) delete sys.fs[k];
+        note(par); res.ev.removed = p;
+      }
+      return;
+    }
+    case 'chmod': {
+      const rec = a[0] === '-R', raw = rec ? a.slice(1) : a, spec = raw[0], files = raw.slice(1), f = new Set(rec ? ['R'] : []);
+      if (!spec) return fail("chmod: missing operand");
+      if (!files.length) return fail(`chmod: missing operand after '${spec}'`);
+      for (const x of files) {
+        const p = P(x), n = F(p);
+        if (!n || !sys.reach(p)) { missing('chmod', x); continue; }
+        const targets = f.has('R') ? Object.keys(sys.fs).filter(k => k === p || k.startsWith(p + '/')) : [p];
+        for (const q of targets) {
+          const m = F(q);
+          if (!own(q) || m.attr.includes('i')) { fail(`chmod: changing permissions of '${q === p ? x : q}': Operation not permitted`); continue; }
+          const nm = applyMode(spec, m, sys.umask);
+          if (nm === null) { fail(`chmod: invalid mode: '${spec}'`); say("Try 'chmod --help' for more information."); return; }
+          if (m.acl) { const g = (nm >> 3) & 7; m.acl.mask = g; }
+          m.mode = nm;
         }
-
-        function showSubLearn(subName) {
-            ['standard', 'special', 'umask', 'acls'].forEach(s => {
-                const el = document.getElementById(`learn-${s}`);
-                const btn = document.getElementById(`sub-${s}`);
-                if (el) el.classList.add('hidden');
-                if (btn) btn.classList.remove('active');
-            });
-            
-            document.getElementById(`learn-${subName}`).classList.remove('hidden');
-            document.getElementById(`sub-${subName}`).classList.add('active');
+        note(p);
+      }
+      return;
+    }
+    case 'chown': case 'chgrp': {
+      const [f, rest] = flags(a); const spec = rest[0], files = rest.slice(1);
+      if (!spec || !files.length) return fail(`${cmd}: missing operand`);
+      let u = null, g = null;
+      if (cmd === 'chgrp') g = spec;
+      else { const m = spec.split(/[:.]/); u = m[0] || null; if (/[:.]/.test(spec)) g = m[1] || (u ? sys.groupsOf(u)[0] : null); }
+      if (u && !sys.users[u]) return fail(`chown: invalid user: '${spec}'`);
+      if (g && sys.gids[g] == null) return fail(cmd === 'chgrp' ? `chgrp: invalid group: '${g}'` : `chown: invalid group: '${spec}'`);
+      for (const x of files) {
+        const p = P(x), n = F(p);
+        if (!n || !sys.reach(p)) { missing(cmd, x); continue; }
+        const targets = f.has('R') ? Object.keys(sys.fs).filter(k => k === p || k.startsWith(p + '/')) : [p];
+        for (const q of targets) {
+          const m = F(q);
+          const okUser = sys.user === 'root', okGrp = okUser || (m.owner === sys.user && !u && sys.groupsOf(sys.user).includes(g));
+          if (!(u ? okUser : okGrp) || m.attr.includes('i')) { fail(`${cmd}: changing ${u ? 'ownership' : 'group'} of '${q === p ? x : q}': Operation not permitted`); continue; }
+          if (u) m.owner = u; if (g) m.group = g;
+          if (m.type === 'f') { m.mode &= ~0o4000; if (m.mode & 0o10) m.mode &= ~0o2000; }
         }
-
-        function setLabMode(mode) {
-            const chmodCont = document.getElementById('lab-chmod-container');
-            const umaskCont = document.getElementById('lab-umask-container');
-            const chmodBtn = document.getElementById('lab-btn-chmod');
-            const umaskBtn = document.getElementById('lab-btn-umask');
-
-            if (mode === 'chmod') {
-                chmodCont.classList.remove('hidden');
-                umaskCont.classList.add('hidden');
-                chmodBtn.className = "px-3 py-1 rounded font-semibold bg-white text-blue-700 shadow-sm transition";
-                umaskBtn.className = "px-3 py-1 rounded font-semibold text-slate-600 hover:text-slate-900 transition";
-            } else {
-                chmodCont.classList.add('hidden');
-                umaskCont.classList.remove('hidden');
-                umaskBtn.className = "px-3 py-1 rounded font-semibold bg-white text-blue-700 shadow-sm transition";
-                chmodBtn.className = "px-3 py-1 rounded font-semibold text-slate-600 hover:text-slate-900 transition";
-                setUmask('022');
-            }
+        note(p);
+      }
+      return;
+    }
+    case 'umask': {
+      if (a[0] === '-S' || a[0] === '-p' && false) { const k = ~sys.umask & 0o777; say(`u=${rwx(k >> 6).replace(/-/g, '')},g=${rwx((k >> 3) & 7).replace(/-/g, '')},o=${rwx(k & 7).replace(/-/g, '')}`); return; }
+      if (!a.length) { say(oct(sys.umask)); return; }
+      if (/^([ugo]=[rwx]*)(,[ugo]=[rwx]*)*$/.test(a[0])) { let k = ~sys.umask & 0o777; for (const c of a[0].split(',')) { const sh = { u: 6, g: 3, o: 0 }[c[0]], v = (c.includes('r') ? 4 : 0) | (c.includes('w') ? 2 : 0) | (c.includes('x') ? 1 : 0); k = (k & ~(7 << sh)) | (v << sh); } sys.umask = ~k & 0o777; sys.umaskAt = sys.seq; res.ev.umask = sys.umask; return; }
+      if (/[=+-]/.test(a[0])) return fail('umask: this form is not supported in this lab. Use octal (umask 027) or u=,g=,o= (umask u=rwx,g=rx,o=).');
+      if (!/^[0-7]{1,4}$/.test(a[0])) return fail(`bash: umask: ${a[0]}: octal number out of range`);
+      sys.umask = parseInt(a[0], 8) & 0o777; sys.umaskAt = sys.seq; res.ev.umask = sys.umask; return;
+    }
+    case 'id': case 'groups': {
+      const u = a[0] || sys.user; if (!sys.users[u]) return fail(`${cmd}: '${u}': no such user`);
+      const gs = sys.groupsOf(u);
+      if (cmd === 'groups') { say((a[0] ? u + ' : ' : '') + gs.join(' ')); return; }
+      say(`uid=${sys.uid(u)}(${u}) gid=${sys.gid(gs[0])}(${gs[0]}) groups=${gs.map(g => `${sys.gid(g)}(${g})`).join(',')}`); return;
+    }
+    case 'su': {
+      const u = a.filter(x => x !== '-' && x !== '-l')[0] || 'root';
+      if (!sys.users[u]) return fail(`su: user ${u} does not exist or the user entry does not contain all the required fields`);
+      if (sys.user !== 'root') say('Password: (this lab skips passwords)');
+      sys.stack.push([sys.user, sys.cwd]); sys.user = u; if (a.includes('-') || a.includes('-l')) sys.cwd = sys.home(u);
+      res.ev.switched = u; res.keepUser = true; return;
+    }
+    case 'exit': case 'logout': {
+      if (!sys.stack.length) return say('logout (there is nothing to exit in this lab)');
+      const [u, c] = sys.stack.pop(); sys.user = u; sys.cwd = c; res.keepUser = true; return;
+    }
+    case 'stat': {
+      const fm = a[0] === '-c' ? a[1] : (a[0] || '').startsWith('--format=') ? a[0].slice(9) : null;
+      const files = fm != null ? a.slice(a[0] === '-c' ? 2 : 1) : a;
+      if (!files.length) return fail('stat: missing operand');
+      for (const x of files) {
+        const p = P(x), n = F(p); if (!n || !sys.reach(p)) { fail(`stat: cannot statx '${x}': ${n ? 'Permission denied' : 'No such file or directory'}`); continue; }
+        note(p);
+        if (fm != null) { say(fm.replace(/%([aAUGnugF])/g, (_, c) => ({ a: (n.mode & 0o7777).toString(8), A: modeStr({ ...n, acl: null }), U: n.owner, G: n.group, n: x, u: sys.uid(n.owner), g: sys.gid(n.group), F: n.type === 'd' ? 'directory' : n.size ? 'regular file' : 'regular empty file' }[c]))); continue; }
+        say(`  File: ${x}`);
+        say(`  Size: ${String(n.size).padEnd(10)}\tBlocks: ${String(n.type === 'd' ? 8 : n.size ? 8 * Math.ceil(n.size / 4096) : 0).padEnd(10)} IO Block: 4096   ${n.type === 'd' ? 'directory' : n.size ? 'regular file' : 'regular empty file'}`);
+        say(`Access: (${oct(n.mode)}/${modeStr({ ...n, acl: null })})  Uid: (${String(sys.uid(n.owner)).padStart(5)}/${n.owner.padStart(8)})   Gid: (${String(sys.gid(n.group)).padStart(5)}/${n.group.padStart(8)})`);
+      }
+      return;
+    }
+    case 'getfacl': {
+      const files = a.filter(x => !x.startsWith('-')); if (!files.length) return fail('Usage: getfacl [-aceEsRLPtpndvh] file ...');
+      files.forEach((x, i) => {
+        const p = P(x), n = F(p); if (!n || !sys.reach(p)) return fail(`getfacl: ${x}: ${n ? 'Permission denied' : 'No such file or directory'}`);
+        note(p); if (x.startsWith('/') && !i) say("getfacl: Removing leading '/' from absolute path names");
+        if (i) say('');
+        say(`# file: ${x.replace(/^\/+/, '')}`); say(`# owner: ${n.owner}`); say(`# group: ${n.group}`);
+        const fl = ((n.mode & 0o4000) ? 's' : '-') + ((n.mode & 0o2000) ? 's' : '-') + ((n.mode & 0o1000) ? 't' : '-'); if (fl !== '---') say(`# flags: ${fl}`);
+        say(`user::${rwx((n.mode >> 6) & 7)}`);
+        if (n.acl) for (const [u, pm] of Object.entries(n.acl.users)) say(`user:${u}:${rwx(pm)}` + ((pm & ~n.acl.mask) ? `\t\t#effective:${rwx(pm & n.acl.mask)}` : ''));
+        const g = n.acl ? n.acl.group : (n.mode >> 3) & 7; say(`group::${rwx(g)}` + (n.acl && (g & ~n.acl.mask) ? `\t\t\t#effective:${rwx(g & n.acl.mask)}` : ''));
+        if (n.acl) { for (const [gg, pm] of Object.entries(n.acl.groups)) say(`group:${gg}:${rwx(pm)}` + ((pm & ~n.acl.mask) ? `\t\t#effective:${rwx(pm & n.acl.mask)}` : '')); say(`mask::${rwx(n.acl.mask)}`); }
+        say(`other::${rwx(n.mode & 7)}`); say('');
+      });
+      return;
+    }
+    case 'setfacl': {
+      let op = null, spec = null; const files = [];
+      for (let i = 0; i < a.length; i++) { const x = a[i]; if (x === '-m' || x === '-x') { op = x; spec = a[++i]; } else if (x === '-b') op = '-b'; else if (/^-[dRk]$/.test(x)) return fail(`setfacl: option ${x} is not supported in this lab`); else files.push(x); }
+      if (!op || (op !== '-b' && !spec) || !files.length) return fail('Usage: setfacl [-bkndRLP] { -m|-M|-x|-X ... } file ...');
+      for (const x of files) {
+        const p = P(x), n = F(p); if (!n || !sys.reach(p)) { fail(`setfacl: ${x}: ${n ? 'Permission denied' : 'No such file or directory'}`); continue; }
+        if (!own(p) || n.attr.includes('i')) { fail(`setfacl: ${x}: Operation not permitted`); continue; }
+        if (op === '-b') { if (n.acl) { n.mode = (n.mode & ~0o70) | (n.acl.group << 3); n.acl = null; } note(p); continue; }
+        if (!n.acl) n.acl = { users: {}, groups: {}, group: (n.mode >> 3) & 7, mask: (n.mode >> 3) & 7 };
+        let maskSet = false;
+        for (const e of spec.split(',')) {
+          const m = e.match(/^(u|user|g|group|m|mask|o|other):([A-Za-z0-9_.-]*)(?::([rwx-]{0,3}|[0-7]))?$/);
+          if (!m || (op === '-m' && m[3] == null)) { fail(`setfacl: Option ${op}: Invalid argument near character 1`); return; }
+          const k = m[1][0], who = m[2], pm = op === '-m' ? parsePerm(m[3]) : 0;
+          if (who && k === 'u' && !sys.users[who]) { fail(`setfacl: Option ${op}: Invalid argument near character 3`); return; }
+          if (who && k === 'g' && sys.gids[who] == null) { fail(`setfacl: Option ${op}: Invalid argument near character 3`); return; }
+          if (op === '-x') { if (k === 'u' && who) delete n.acl.users[who]; if (k === 'g' && who) delete n.acl.groups[who]; continue; }
+          if (k === 'u') { if (who) n.acl.users[who] = pm; else n.mode = (n.mode & ~0o700) | (pm << 6); }
+          else if (k === 'g') { if (who) n.acl.groups[who] = pm; else n.acl.group = pm; }
+          else if (k === 'm') { n.acl.mask = pm; n.mode = (n.mode & ~0o70) | (pm << 3); maskSet = true; }
+          else n.mode = (n.mode & ~0o7) | pm;
         }
+        if (!maskSet) sys.aclRecalc(n);
+        note(p);
+      }
+      return;
+    }
+    case 'lsattr': for (const x of (a.filter(x => !x.startsWith('-')).length ? a.filter(x => !x.startsWith('-')) : sys.kids(sys.cwd).filter(k => !sys.base(k).startsWith('.')).map(k => sys.base(k)))) { const p = P(x), n = F(p); if (!n) { fail(`lsattr: No such file or directory while trying to stat ${x}`); continue; } note(p); say(`----${n.attr.includes('i') ? 'i' : '-'}${n.attr.includes('a') ? 'a' : '-'}--------e------- ${x}`); } return;
+    case 'chattr': {
+      const spec = a[0], files = a.slice(1);
+      if (!spec || !/^[-+=][ia]+$/.test(spec) || !files.length) return fail('Usage: chattr [-RVf] [-+=aAcCdDeijPsStTuF] [-p project] [-v version] files...');
+      for (const x of files) {
+        const p = P(x), n = F(p); if (!n) { fail(`chattr: No such file or directory while trying to stat ${x}`); continue; }
+        if (sys.user !== 'root') { fail(`chattr: Operation not permitted while setting flags on ${x}`); continue; }
+        const fl = spec.slice(1).split('');
+        if (spec[0] === '+') n.attr = [...new Set([...n.attr, ...fl])].join(''); else if (spec[0] === '-') n.attr = n.attr.split('').filter(c => !fl.includes(c)).join(''); else n.attr = fl.join('');
+        note(p);
+      }
+      return;
+    }
+    case 'history': return;
+    case 'bash': case 'sh': {
+      if (!a[0]) return fail(`${cmd}: interactive shells are not part of this lab`);
+      const p = P(a[0]), n = F(p); if (!n) return fail(`${cmd}: ${a[0]}: No such file or directory`);
+      if (!sys.reach(p) || !sys.can(p, 4)) return fail(`${cmd}: ${a[0]}: Permission denied`);
+      note(p); res.ev.ran = p; if (n.run) n.run.split('\n').forEach(say); return;
+    }
+  }
+  if (cmd.includes('/')) {
+    const p = P(cmd), n = F(p);
+    if (!n) return fail(`bash: ${cmd}: No such file or directory`);
+    if (n.type === 'd') return fail(`bash: ${cmd}: Is a directory`);
+    if (!sys.reach(p) || !sys.can(p, 1) || !sys.can(p, 4)) return fail(`bash: ${cmd}: Permission denied`);
+    note(p); res.ev.ran = p; if (n.run) n.run.split('\n').forEach(say); return;
+  }
+  if (KNOWN.includes(cmd)) return fail(`${cmd}: not part of this lab. Type help to see the commands you can use here.`);
+  fail(`bash: ${cmd}: command not found`);
+}
 
-        // umask calculator logic
-        function setUmask(val) {
-            document.getElementById('active-umask-val').innerText = val;
-            const umaskDigits = val.split('').map(Number); // e.g. [0, 2, 2]
-            
-            // Base for file is 666 (rw-rw-rw-)
-            // Base for dir is 777 (rwxrwxrwx)
-            let fileOctal = "";
-            let fileStr = "-";
-            let dirOctal = "";
-            let dirStr = "d";
+return { Sys, exec, modeStr, rwx, oct, tokenize, applyMode };
+})();
+if (typeof module !== 'undefined') module.exports = Shell;
 
-            const fileBase = [6, 6, 6];
-            const dirBase = [7, 7, 7];
+/* Permission inspector: shows the file the last command touched, highlights what changed, and gives a text equivalent */
+window.LX = window.LX || {};
+LX.permCard = (sys, prev) => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const p = sys.focus, n = p && sys.fs[p];
+  if (!n) return `<div class="card"><h3>Inspector</h3><p class="vtxt">Run a command on a file, for example <code>ls -l report.txt</code>, and it shows up here.</p></div>`;
+  const was = prev && prev.p === p ? prev.n : null, m = n.mode, wm = was ? was.mode : m, dir = n.type === 'd';
+  const word = dir ? { 4: 'list', 2: 'create or delete', 1: 'enter' } : { 4: 'read', 2: 'write', 1: 'run' };
+  const rows = [['Owner', n.owner, 6], [n.acl ? 'Group class (mask)' : 'Group', n.group, 3], ['Others', 'everyone else', 0]];
+  const say = v => { const w = [4, 2, 1].filter(b => v & b).map(b => word[b]); return w.length ? w.join(', ') : 'do nothing'; };
+  const cells = rows.map(([lab, who, sh]) => `<div class="rl">${lab}<br><span class="muted" style="font-weight:500;font-size:12px">${esc(who)}</span></div>` +
+    [4, 2, 1].map(b => { const on = (m >> sh) & b, chg = ((wm >> sh) & b) !== on; return `<div class="bit ${on ? 'on' : ''} ${chg ? 'chg' : ''}">${on ? 'rwx'[[4, 2, 1].indexOf(b)] : '–'}</div>`; }).join('')).join('');
+  const sp = [['SUID', 0o4000], ['SGID', 0o2000], ['Sticky', 0o1000]].map(([t, b]) => `<span class="${m & b ? 'on' : ''}">${t}${m & b ? ' on' : ''}</span>`).join('') +
+    (n.acl ? '<span class="on">ACL</span>' : '') + (n.attr.includes('i') ? '<span class="on">Immutable</span>' : '') + (n.attr.includes('a') ? '<span class="on">Append only</span>' : '');
+  const line = sys.lsBlock([[n, sys.base(p)]])[0];
+  const before = was && (was.mode !== m || was.owner !== n.owner || was.group !== n.group || !!was.acl !== !!n.acl)
+    ? `<p class="vtxt"><b>Changed:</b> ${esc(sys.lsBlock([[was, sys.base(p)]])[0].split(' ').filter(Boolean).filter((x, i) => i !== 1).slice(0, 3).join(' '))} → ${esc(line.split(' ').filter(Boolean).filter((x, i) => i !== 1).slice(0, 3).join(' '))}</p>` : '';
+  const acl = n.acl ? `<div class="card"><h3>ACL entries</h3><table class="ptab compact"><tr><th>Entry</th><th>Set</th><th>Effective</th></tr>${Object.entries(n.acl.users).map(([u, v]) => `<tr><td>user:${esc(u)}</td><td><code>${Shell.rwx(v)}</code></td><td><code>${Shell.rwx(v & n.acl.mask)}</code></td></tr>`).join('')}<tr><td>group:: (${esc(n.group)})</td><td><code>${Shell.rwx(n.acl.group)}</code></td><td><code>${Shell.rwx(n.acl.group & n.acl.mask)}</code></td></tr>${Object.entries(n.acl.groups).map(([g, v]) => `<tr><td>group:${esc(g)}</td><td><code>${Shell.rwx(v)}</code></td><td><code>${Shell.rwx(v & n.acl.mask)}</code></td></tr>`).join('')}<tr><td>mask</td><td><code>${Shell.rwx(n.acl.mask)}</code></td><td></td></tr></table></div>` : '';
+  return `<div class="card"><h3>Inspector</h3><div class="vpath">${esc(p)}</div><div class="lsline">${esc(line)}</div>
+    <div class="bits" role="img" aria-label="Owner ${esc(n.owner)} can ${say(m >> 6 & 7)}. Group ${esc(n.group)} can ${say(n.acl ? n.acl.group & n.acl.mask : m >> 3 & 7)}. Others can ${say(m & 7)}."><span></span><span class="h">${dir ? 'list' : 'read'}</span><span class="h">${dir ? 'change' : 'write'}</span><span class="h">${dir ? 'enter' : 'run'}</span>${cells}</div>
+    <div class="sp">${sp}</div>
+    <p class="vtxt">${dir ? 'Directory' : 'File'} mode <b>${Shell.oct(m)}</b>. Owner <b>${esc(n.owner)}</b> can ${say(m >> 6 & 7)}; group <b>${esc(n.group)}</b> can ${say(n.acl ? n.acl.group & n.acl.mask : m >> 3 & 7)}${n.acl ? `; the mask allows at most ${say(n.acl.mask)} for the group and named entries` : ''}; others can ${say(m & 7)}.</p>${before}</div>${acl}`;
+};
 
-            for (let i = 0; i < 3; i++) {
-                const fRes = fileBase[i] & (~umaskDigits[i]);
-                const dRes = dirBase[i] & (~umaskDigits[i]);
+/* Chapter 6: Permissions. CompTIA Linux+ XK0-006 objective 3.1 (authorization: permissions, special permissions, umask, ACLs, attributes) and 3.3 (removing unnecessary SUID). */
+const USERS = { student: { uid: 1000, groups: ['student', 'wheel', 'marketing', 'web'] }, alex: { uid: 1001, groups: ['alex', 'marketing', 'finance'] }, maria: { uid: 1002, groups: ['maria', 'marketing'] }, sam: { uid: 1003, groups: ['sam', 'web'] } };
+const GIDS = { student: 1000, alex: 1001, maria: 1002, sam: 1003, marketing: 1004, finance: 1005, web: 1006, staff: 50 };
+const base = (files, focus) => () => ({ users: USERS, gids: GIDS, user: 'student', files: Object.assign({
+  '/home/student': { t: 'd', m: 0o700, o: 'student' }, '/tmp': { t: 'd', m: 0o1777 }, '/usr/bin/passwd': { m: 0o4755, s: 32648 }, '/srv': { t: 'd', m: 0o755 }, '/etc': { t: 'd', m: 0o755 } }, files), focus });
+const H = '/home/student/';
+const isLs = (ev, p) => ev.cmd === 'ls' && ev.argv.some(a => /^-[a-zA-Z]*l/.test(a)) && ev.paths.includes(p);
+const mode = (s, p) => s.fs[p] && (s.fs[p].mode & 0o7777);
+const ms = (s, p) => s.fs[p] ? Shell.modeStr(s.fs[p]) : '';
+const arg1 = ev => ev.argv.find(a => !/^-[A-Za-z]+$/.test(a)) || '';
+const touched = (ev, p, c) => (!c || ev.cmd === c) && ev.paths.includes(p);
 
-                fileOctal += fRes;
-                dirOctal += dRes;
+window.LESSON = {
+  id: 'ch6', num: '6', title: 'Permissions', emo: '🔐', color: '#db2777',
+  ticket: { id: '#6042', from: 'Dana, Marketing lead', title: 'Our shared folder is a free-for-all',
+    story: ['People keep deleting each other\'s files in <code>/srv/shared</code> by accident. When someone saves a new file there, the rest of the team can\'t edit it, because it lands in that person\'s own group.',
+      'Anyone on the server can open the folder, too. It should be the marketing team only. Can you lock it down so it works like a real team folder?'] },
+  objectives: [
+    { id: 'O1', tag: '3.1', short: 'Read permissions', text: 'Given an <code>ls -l</code> line, identify the owner, group and each class\'s rights, and predict whether a user can read, change, run or enter the item.' },
+    { id: 'O2', tag: '3.1', short: 'Set permissions and owners', text: 'Given a required access level, set a mode with <code>chmod</code> in octal and symbolic notation, and change the owner and group with <code>chown</code> and <code>chgrp</code>, so that <code>ls -l</code> shows the target.' },
+    { id: 'O3', tag: '3.1', short: 'Control defaults with umask', text: 'Calculate the mode a umask gives new files and directories, and choose a umask that produces a required default.' },
+    { id: 'O4', tag: '3.1 · 3.3', short: 'Special bits, ACLs and attributes', text: 'Apply SUID, SGID, the sticky bit, ACLs and file attributes to meet an access need, and remove SUID where it is not needed.' }],
+  warmup: [
+    { from: 'Ch 4', q: 'Which file lists the groups on a system and their members?', opts: [
+      { t: '<code>/etc/group</code>', ok: true, why: 'Each line is a group name, password placeholder, GID and member list.' },
+      { t: '<code>/etc/passwd</code>', why: '/etc/passwd stores accounts: name, UID, primary GID, home and shell. Supplementary memberships live in /etc/group.' },
+      { t: '<code>/etc/shadow</code>', why: '/etc/shadow stores password hashes and aging rules, not groups.' }] },
+    { from: 'Ch 5', q: 'In <code>ls -l</code> output, what does a line that starts with <code>d</code> mean?', opts: [
+      { t: 'It is a directory', ok: true, why: 'The first character is the type: - regular file, d directory, l symbolic link.' },
+      { t: 'It is a deleted file', why: 'Deleted files do not appear in ls at all.' },
+      { t: 'It is a device', why: 'Devices start with b (block) or c (character).' }] },
+    { from: 'Ch 4', q: 'Which command adds alex to the marketing group <b>without</b> removing alex from other groups?', opts: [
+      { t: '<code>usermod -aG marketing alex</code>', ok: true, why: '-a (append) keeps the existing groups and adds marketing.' },
+      { t: '<code>usermod -G marketing alex</code>', why: 'Without -a, -G replaces the whole supplementary group list.' },
+      { t: '<code>groupadd marketing alex</code>', why: 'groupadd creates a new group; it does not add members.' }] }],
 
-                fileStr += (fRes & 4 ? 'r' : '-') + (fRes & 2 ? 'w' : '-') + (fRes & 1 ? 'x' : '-');
-                dirStr += (dRes & 4 ? 'r' : '-') + (dRes & 2 ? 'w' : '-') + (dRes & 1 ? 'x' : '-');
-            }
-
-            document.getElementById('umask-file-octal').innerText = fileOctal;
-            document.getElementById('umask-file-str').innerText = fileStr;
-            document.getElementById('umask-dir-octal').innerText = dirOctal;
-            document.getElementById('umask-dir-str').innerText = dirStr;
-        }
-
-        // Lab Logic
-        const state = { u:{r:0,w:0,x:0}, g:{r:0,w:0,x:0}, o:{r:0,w:0,x:0} };
-        const vals = {r:4, w:2, x:1};
-
-        function toggleBit(cat, bit) {
-            state[cat][bit] = state[cat][bit] ? 0 : 1;
-            const btn = document.getElementById(`${cat}-${bit}`);
-            if(state[cat][bit]) btn.classList.add('active');
-            else btn.classList.remove('active');
-            updateUI();
-        }
-
-        function updateUI() {
-            let finalOctal = "";
-            let finalStr = "";
-            ['u','g','o'].forEach(cat => {
-                let sum = 0;
-                ['r','w','x'].forEach(bit => {
-                    if(state[cat][bit]) {
-                        sum += vals[bit];
-                        finalStr += bit;
-                    } else {
-                        finalStr += "-";
-                    }
-                });
-                document.getElementById(`${cat}-val`).innerText = sum;
-                finalOctal += sum;
-            });
-            document.getElementById('octal-final').innerText = finalOctal;
-            document.getElementById('string-preview').innerText = finalStr;
-        }
-
-        // CompTIA Linux+ Ch. 6 Quiz Questions
-        const questions = [
-            { q: "With a umask of 022, what are the default permissions on a newly created regular file?", o: ["755 (-rwxr-xr-x)", "644 (-rw-r--r--)", "666 (-rw-rw-rw-)", "600 (-rw-------)"], a: 1 },
-            { q: "Which command prevents a log file from being deleted or renamed even by the root user?", o: ["chmod 000 file", "chattr +i file", "setfacl -b file", "chown root:root file"], a: 1 },
-            { q: "A directory has permissions 'drwxrwsr-x'. What does the lowercase 's' in the group position indicate?", o: ["SUID is set", "SGID is set and directory execute is enabled", "Sticky bit is set", "Capital S error condition"], a: 1 },
-            { q: "Which command assigns user 'maria' read and write access using an Access Control List (ACL)?", o: ["chmod u+maria:rw file", "setfacl -m u:maria:rw file", "getfacl -u maria file", "chown maria:rw file"], a: 1 },
-            { q: "What does 'execute (x)' permission on a DIRECTORY allow a user to do?", o: ["Read the directory names with ls", "Enter or traverse into the directory (cd)", "Delete the directory", "Rename files inside the directory"], a: 1 },
-            { q: "Which command recursively changes both owner to 'webadmin' and group to 'www-data'?", o: ["chmod -R webadmin:www-data /var/www", "chown -R webadmin:www-data /var/www", "chgrp -R webadmin:www-data /var/www", "setfacl -R webadmin /var/www"], a: 1 }
-        ];
-        let curQ = 0;
-        let score = 0;
-
-        function resetQuiz() {
-            curQ = 0; score = 0;
-            document.getElementById('quiz-screen').classList.remove('hidden');
-            document.getElementById('result-screen').classList.add('hidden');
-            loadQ();
-        }
-
-        function loadQ() {
-            const q = questions[curQ];
-            document.getElementById('quiz-step').innerText = `Sequence: 0${curQ + 1} / 0${questions.length}`;
-            document.getElementById('quiz-q').innerText = q.q;
-            const container = document.getElementById('quiz-opts');
-            container.innerHTML = '';
-            q.o.forEach((opt, i) => {
-                const b = document.createElement('button');
-                b.className = "w-full text-left p-3 rounded-lg border border-slate-200 hover:border-blue-600 hover:bg-blue-50 transition text-xs sm:text-sm font-medium text-slate-700";
-                b.innerText = `> ${opt}`;
-                b.onclick = () => {
-                    if(i === q.a) score++;
-                    curQ++;
-                    if(curQ < questions.length) loadQ();
-                    else showResult();
-                }
-                container.appendChild(b);
-            });
-            document.getElementById('quiz-score').innerText = `Integrity: ${Math.round(((curQ)/questions.length)*100)}%`;
-        }
-
-        function showResult() {
-            document.getElementById('quiz-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.remove('hidden');
-            document.getElementById('final-percent').innerText = Math.round((score/questions.length)*100) + "%";
-        }
-
-        window.onload = () => {
-            updateUI();
-            setUmask('022');
+  learn: [
+    { id: 'read', short: 'Read', title: 'Reading permissions', obj: 'O1',
+      body: `<p>Every file has an <b>owner</b>, a <b>group</b> and three sets of permissions: one for the owner, one for members of the group, and one for everyone else (<b>others</b>).</p>
+        <p>Each set has three letters: <b>r</b> read, <b>w</b> write, <b>x</b> execute. A dash means that permission is off.</p>
+        <p>Linux uses <b>only one set</b>. If you own the file, it uses the owner set. If not, but you are in the file's group, it uses the group set. Otherwise it uses others. It never falls back to a later set.</p>`,
+      diagram: `<h3>Anatomy of an <code>ls -l</code> line</h3><div class="lsx" aria-label="Type dash, owner r w dash, group r dash dash, others dash dash dash, owner alex, group finance, file budget.xlsx">
+          <span><b style="--c:#f2f4f7">-</b><small>type</small></span><span><b style="--c:#dceafb">rw-</b><small>owner</small></span><span><b style="--c:#d3f4ea">r--</b><small>group</small></span><span><b style="--c:#fde3d6">---</b><small>others</small></span>
+          <span><b style="--c:#dceafb">alex</b><small>owner</small></span><span><b style="--c:#d3f4ea">finance</b><small>group</small></span><span><b style="--c:#fff">budget.xlsx</b><small>name</small></span></div>
+        <table class="ptab" style="margin-top:12px"><tr><th></th><th>On a file</th><th>On a directory</th></tr>
+          <tr><td><b>r</b></td><td>read the contents</td><td>list the names inside</td></tr><tr><td><b>w</b></td><td>change the contents</td><td>create, delete or rename entries (needs x too)</td></tr><tr><td><b>x</b></td><td>run it as a program</td><td>enter it and reach what is inside</td></tr></table>`,
+      worked: `<pre>drwxr-x--- 2 alex finance 4096 Dec 18 09:14 reports</pre><p><b>d</b>: a directory. Owner alex has <b>rwx</b>: list, create and delete, enter. Group finance has <b>r-x</b>: list and enter, but not create or delete. Others have <b>---</b>: they cannot even enter it.</p>`,
+      check: { q: 'A directory shows <code>drwxr-----</code> and you are in its group (not the owner). What happens when you run <code>cd</code> into it?', opts: [
+        { t: '<b>Permission denied</b>: the group has r but not x', ok: true, why: 'Entering a directory needs x. r only lets you list the names inside.' },
+        { t: 'It works, because r lets you open the directory', why: 'r on a directory lists names; it does not let you enter.' },
+        { t: 'It works, but the files inside look empty', why: 'Without x you cannot enter the directory at all, so cd fails.' }] } },
+    { id: 'change', short: 'Change', title: 'Changing permissions and owners', obj: 'O2',
+      body: `<p><b>Octal:</b> add r = 4, w = 2, x = 1 for each set. <code>chmod 640 file</code> means owner 6 (rw-), group 4 (r--), others 0 (---). Octal always sets all three sets at once.</p>
+        <p><b>Symbolic:</b> who (<b>u</b> owner, <b>g</b> group, <b>o</b> others, <b>a</b> all) + operator (<b>+</b> add, <b>-</b> remove, <b>=</b> set exactly) + letters. <code>chmod g+w file</code> adds write for the group and leaves the rest alone.</p>
+        <p><b>Owners:</b> <code>chown alex:finance file</code> sets both; <code>chgrp finance file</code> sets the group. Only root can give a file to another user. An owner can change the group only to a group they belong to.</p>`,
+      diagram: `<h3>Permission builder</h3><p class="small muted" style="margin:0 0 8px">Turn bits on and off to see the octal and symbolic forms.</p><div id="builder"></div>`,
+      mount: el => {
+        let v = 0o750; const b = el.querySelector('#builder');
+        const draw = () => {
+          const cls = [['Owner', 'u', 6], ['Group', 'g', 3], ['Others', 'o', 0]];
+          b.innerHTML = `<div class="bits" style="grid-template-columns:auto repeat(3,1fr)"><span></span><span class="h">read</span><span class="h">write</span><span class="h">execute</span>${cls.map(([l, , sh]) => `<div class="rl">${l}</div>` + [4, 2, 1].map((bit, k) => `<button class="bit ${(v >> sh) & bit ? 'on' : ''}" style="cursor:pointer" aria-pressed="${!!((v >> sh) & bit)}" aria-label="${l} ${['read', 'write', 'execute'][k]}" data-bit="${bit << sh}">${(v >> sh) & bit ? 'rwx'[k] : '–'}</button>`).join('')).join('')}</div>
+            <div class="mathbox" style="margin-top:10px" aria-live="polite">ls -l   ${Shell.modeStr({ type: 'f', mode: v })}\nchmod   ${Shell.oct(v, 3).slice(-3)} file\nchmod   ${cls.map(([, c, sh]) => c + '=' + Shell.rwx((v >> sh) & 7).replace(/-/g, '')).join(',')} file</div>`;
+          b.querySelectorAll('[data-bit]').forEach(x => x.onclick = () => { v ^= +x.dataset.bit; draw(); b.querySelector(`[data-bit="${x.dataset.bit}"]`).focus(); });
         };
-    </script>
+        draw();
+      },
+      worked: `<pre>$ chmod 754 deploy.sh
+$ ls -l deploy.sh
+-rwxr-xr-- 1 student student 210 Dec 18 09:14 deploy.sh</pre><p>7 = 4+2+1 (rwx), 5 = 4+1 (r-x), 4 = r--. The same in symbolic form: <code>chmod u=rwx,g=rx,o=r deploy.sh</code>.</p>`,
+      check: { q: 'Which command gives the group write permission and changes nothing else?', opts: [
+        { t: '<code>chmod g+w file</code>', ok: true, why: '+ adds the bit to the group set and leaves every other bit as it was.' },
+        { t: '<code>chmod g=w file</code>', why: '= sets the group to exactly w, so the group loses r and x.' },
+        { t: '<code>chmod 020 file</code>', why: 'Octal sets all three sets: the owner and others would lose everything.' }] } },
+    { id: 'umask', short: 'Defaults', title: 'Default permissions with umask', obj: 'O3',
+      body: `<p>Programs such as <code>touch</code> and text editors create files from <b>666</b> (rw for everyone, no x). New directories start from <b>777</b>. The <b>umask</b> lists the bits to turn <b>off</b>.</p>
+        <p>The rule is bitwise: <b>result = start AND NOT umask</b>. It is not subtraction. Subtraction happens to work for 022, but it fails for files whenever a mask digit is odd: 666 − 027 would be 637, yet the real result is 640. Try 027 and 033 in the calculator.</p>
+        <p>Regular users on RHEL and Ubuntu usually start with <b>002</b>. <code>umask</code> shows the mask and <code>umask 027</code> sets it for the current shell only. To keep it, add it to a startup file such as <code>~/.bashrc</code>.</p>`,
+      diagram: `<h3>umask calculator</h3><div id="um"></div>`,
+      mount: el => {
+        let u = 0o027; const box = el.querySelector('#um');
+        const draw = () => {
+          const f = 0o666 & ~u, d = 0o777 & ~u, sub = 0o666 - u, subOk = sub === f;
+          box.innerHTML = `<div class="row"><label class="field" style="flex-direction:row;align-items:center;gap:8px" for="umin">umask <input id="umin" value="${Shell.oct(u, 3).slice(-3)}" maxlength="3" inputmode="numeric" style="width:70px;font:600 16px var(--mono)"></label>
+              ${['022', '027', '077', '033', '002'].map(x => `<button class="btn sm" data-um="${x}">${x}</button>`).join('')}</div>
+            <div class="mathbox" style="margin-top:10px" aria-live="polite">new file   666 AND NOT ${Shell.oct(u, 3).slice(-3)} = <b>${Shell.oct(f, 3).slice(-3)}</b>  ${Shell.modeStr({ type: 'f', mode: f })}\nnew dir    777 AND NOT ${Shell.oct(u, 3).slice(-3)} = <b>${Shell.oct(d, 3).slice(-3)}</b>  ${Shell.modeStr({ type: 'd', mode: d })}</div>
+            <p class="fb ${subOk ? 'ok' : 'no'}" style="margin-top:8px">${subOk ? `Subtraction happens to match here (666 − ${Shell.oct(u, 3).slice(-3)} = ${Shell.oct(f, 3).slice(-3)}).` : `<b>Subtraction trap:</b> 666 − ${Shell.oct(u, 3).slice(-3)} would give ${sub >= 0 ? Shell.oct(sub, 3).slice(-3) : 'a negative number'}, but the real result is ${Shell.oct(f, 3).slice(-3)}. The mask only removes bits that are on.`}</p>`;
+          box.querySelectorAll('[data-um]').forEach(x => x.onclick = () => { u = parseInt(x.dataset.um, 8); draw(); box.querySelector(`[data-um="${x.dataset.um}"]`).focus(); });
+          const i = box.querySelector('#umin'); i.oninput = () => { if (/^[0-7]{3}$/.test(i.value)) { u = parseInt(i.value, 8); draw(); const j = box.querySelector('#umin'); j.focus(); j.setSelectionRange(3, 3); } };
+        };
+        draw();
+      },
+      worked: `<div class="mathbox">file   666 = rw- rw- rw-
+umask  027 = --- -w- rwx   (bits to turn off)
+result     = rw- r-- ---   → 640
+
+dir    777 → rwx r-x ---   → 750</div>`,
+      check: { q: 'With umask 027, what permissions does a new <b>directory</b> get?', opts: [
+        { t: '750 (<code>rwxr-x---</code>)', ok: true, why: '777 AND NOT 027 = 750. Directories start from 777, so they keep x.' },
+        { t: '640 (<code>rw-r-----</code>)', why: 'That is what a new file gets. Files start from 666; directories start from 777.' },
+        { t: '027 (<code>----w-rwx</code>)', why: 'That is the mask itself: the bits removed, not the result.' }] } },
+    { id: 'special', short: 'Special bits', title: 'SUID, SGID and the sticky bit', obj: 'O4',
+      body: `<p>Three special bits sit in front of the normal ones as a fourth octal digit:</p>
+        <ul><li><b>SUID (4)</b> on a program: it runs with the <b>owner's</b> rights. <code>/usr/bin/passwd</code> is SUID root so users can update their own password.</li>
+        <li><b>SGID (2)</b> on a program: it runs with the group's rights. On a <b>directory</b>: new files inherit the directory's group.</li>
+        <li><b>Sticky (1)</b> on a directory: only a file's owner, the directory's owner or root can delete or rename it. <code>/tmp</code> uses it.</li></ul>
+        <p>They appear in the x position: <b>s</b> or <b>t</b> when x is also on, capital <b>S</b> or <b>T</b> when x is off. Unneeded SUID programs are a privilege-escalation risk, so hardening removes them.</p>`,
+      diagram: `<h3>Where to see them</h3><table class="ptab"><tr><th>ls -l mode</th><th>Example</th><th>Meaning</th></tr>
+        <tr><td><code>-rwsr-xr-x</code></td><td>/usr/bin/passwd</td><td>SUID: runs as root</td></tr>
+        <tr><td><code>drwxrws---</code></td><td>/srv/shared</td><td>SGID: new files get the folder's group</td></tr>
+        <tr><td><code>drwxrwxrwt</code></td><td>/tmp</td><td>Sticky: delete only your own files</td></tr>
+        <tr><td><code>-rwSr--r--</code></td><td>notes.sh</td><td>SUID set but owner has no x (capital S)</td></tr></table>`,
+      worked: `<pre>$ sudo chmod 2770 /srv/projects
+$ ls -ld /srv/projects
+drwxrws--- 2 root marketing 4096 Dec 18 09:14 /srv/projects</pre><p>The leading 2 sets SGID, so the group's x shows as <b>s</b>. New files created inside belong to marketing; existing files keep their group. Symbolic forms: <code>u+s</code> (SUID, 4), <code>g+s</code> (SGID, 2), <code>+t</code> (sticky, 1). For example, 4755 gives <code>rwsr-xr-x</code>.</p>`,
+      check: { q: 'On a shared directory, users keep deleting each other\'s files. Which bit stops that?', opts: [
+        { t: 'The sticky bit', ok: true, why: 'With sticky set, only a file\'s owner, the directory\'s owner or root can delete or rename it.' },
+        { t: 'SGID', why: 'SGID on a directory sets the group of new files. It does not control deletion.' },
+        { t: 'SUID', why: 'SUID makes a program run as its owner. Linux ignores it on directories.' }] } },
+    { id: 'acl', short: 'ACLs', title: 'ACLs and file attributes', obj: 'O4',
+      body: `<p>When owner, group and others are not enough, an <b>ACL</b> adds entries for named users or groups. <code>setfacl -m u:maria:r file</code> gives maria read. <code>getfacl file</code> lists the entries, <code>setfacl -x u:maria file</code> removes one, and <code>setfacl -b file</code> removes them all. A <b>+</b> after the mode in <code>ls -l</code> means the file has an ACL.</p>
+        <p>The <b>mask</b> caps what named entries and the group can get. With an ACL, the group bits that <code>ls -l</code> shows are the mask, and <code>chmod g=…</code> changes the mask.</p>
+        <p><b>Attributes</b> go beyond permissions. Root runs <code>chattr +i</code> to make a file immutable: nobody can change or delete it, root included, until <code>chattr -i</code>. <code>+a</code> allows appending only. <code>lsattr</code> shows them.</p>`,
+      diagram: `<h3>Reading getfacl</h3><div class="mathbox"># file: plan.txt
+# owner: student
+# group: student
+user::rw-
+user:maria:rw-      #effective:r--
+group::---
+mask::r--
+other::---</div><p class="small" style="margin:8px 0 0">maria was given <b>rw-</b>, but the mask is <b>r--</b>, so she can only read. getfacl flags this with <b>#effective</b>.</p>`,
+      worked: `<pre>$ setfacl -m u:maria:rw plan.txt
+$ chmod g=r plan.txt
+$ ls -l plan.txt
+-rw-r-----+ 1 student student 4 Dec 18 09:14 plan.txt</pre><p><code>chmod g=r</code> lowered the <b>mask</b>, not the group entry, so maria's rw- now works only as r--. The + marks the ACL.</p>`,
+      check: { q: '<code>ls -l</code> shows <code>-rw-r-----+</code> for plan.txt. What does the + mean?', opts: [
+        { t: 'The file has an ACL; <code>getfacl</code> shows the entries', ok: true, why: 'The + marks extended ACL entries beyond owner, group and others.' },
+        { t: 'The file is immutable', why: 'Immutable is an attribute. lsattr shows it, not ls -l.' },
+        { t: 'The file has SUID set', why: 'SUID shows as s in the owner\'s x position.' }] } }],
+
+  sim: base({ [H + 'report.txt']: { m: 0o644, o: 'student', c: 'Q4 sales summary' }, [H + 'notes.txt']: { m: 0o644, o: 'student', c: 'Meeting notes' },
+    [H + 'backup.sh']: { m: 0o644, o: 'student', c: '#!/bin/bash\necho "Backing up reports..."', run: 'Backing up reports...' }, [H + 'budget.xlsx']: { m: 0o644, o: 'student', s: 18432 },
+    '/srv/plans': { t: 'd', m: 0o755 }, '/srv/plans/launch.txt': { m: 0o600, o: 'student', c: 'Launch plan' },
+    '/srv/team': { t: 'd', m: 0o770, o: 'root', g: 'marketing' }, '/etc/app.conf': { m: 0o644, c: 'port=8443' } }, H + 'report.txt'),
+  tasks: [
+    { id: 'ls', obj: 'O1', level: 'full', text: 'See who can do what with report.txt.', cmd: 'ls -l report.txt',
+      hints: ['Read the first column left to right: type, then owner, group and others.', 'rw-r--r-- means the owner can read and write, the group and others can only read.'],
+      check: (s, ev) => isLs(ev, H + 'report.txt') || isLs(ev, '/home/student'), done: 'The owner can read and write; group and others can only read.' },
+    { id: 'oct', obj: 'O2', level: 'full', text: 'Make report.txt read and write for you, read-only for your group, and closed to everyone else.', cmd: 'chmod 640 report.txt',
+      hints: ['6 = 4 + 2 (rw-), 4 = r--, 0 = ---.', 'Run ls -l report.txt afterward to confirm rw-r-----.'],
+      check: s => mode(s, H + 'report.txt') === 0o640, done: 'report.txt is now rw-r-----.',
+      miss: (s, ev) => touched(ev, H + 'report.txt', 'chmod') ? `report.txt is now <code>${ms(s, H + 'report.txt')}</code>. This task wants <code>-rw-r-----</code> (640).` : null },
+    { id: 'sym', obj: 'O2', level: 'part', text: 'Give notes.txt the same permissions, this time in symbolic notation.', cmd: 'chmod u=rw,g=r,o= ______',
+      hints: ['The blank is the file name.', '= sets a class to exactly those letters; o= with nothing after it removes everything for others.', 'chmod u=rw,g=r,o= notes.txt'],
+      check: (s, ev) => mode(s, H + 'notes.txt') === 0o640 && ev.cmd === 'chmod' && touched(ev, H + 'notes.txt') && !/^[0-7]+$/.test(arg1(ev)), done: 'Same result as 640, written symbolically.',
+      miss: (s, ev) => !touched(ev, H + 'notes.txt', 'chmod') ? null : /^[0-7]+$/.test(arg1(ev)) ? 'That gives the right mode, but this task practices symbolic notation: u=…,g=…,o=…' : `notes.txt is now <code>${ms(s, H + 'notes.txt')}</code>. This task wants <code>-rw-r-----</code>.` },
+    { id: 'x', obj: 'O2', level: 'part', text: 'Let yourself run backup.sh, without changing any other permission.', cmd: 'chmod u+_ backup.sh',
+      hints: ['Which letter means execute?', 'chmod u+x backup.sh. Then try ./backup.sh to run it.'],
+      check: s => mode(s, H + 'backup.sh') === 0o744, done: 'Try ./backup.sh to run it.',
+      miss: (s, ev) => touched(ev, H + 'backup.sh', 'chmod') ? `backup.sh is now <code>${ms(s, H + 'backup.sh')}</code>. Only the owner should get x (<code>-rwxr--r--</code>). Use <code>u+x</code>, not <code>+x</code>.` : null },
+    { id: 'own', obj: 'O2', level: 'part', text: 'Hand budget.xlsx over to user alex and the finance group. Giving a file away needs root.', cmd: 'sudo chown ____:_______ budget.xlsx',
+      hints: ['The format is owner:group.', 'sudo chown alex:finance budget.xlsx'],
+      check: s => s.fs[H + 'budget.xlsx'] && s.fs[H + 'budget.xlsx'].owner === 'alex' && s.fs[H + 'budget.xlsx'].group === 'finance', done: 'alex owns it now, in the finance group.',
+      miss: (s, ev) => touched(ev, H + 'budget.xlsx') && /^ch(own|grp)$/.test(ev.cmd) ? `budget.xlsx belongs to <code>${s.fs[H + 'budget.xlsx'].owner}:${s.fs[H + 'budget.xlsx'].group}</code>. The task wants <code>alex:finance</code>.` : null },
+    { id: 'team', obj: 'O4', level: 'part', text: 'Turn /srv/team into a team folder: new files take its group, and people can delete only their own files.', cmd: 'sudo chmod g+s,+_ /srv/team',
+      hints: ['g+s sets SGID. Which letter is the sticky bit?', 'sudo chmod g+s,+t /srv/team (or sudo chmod 3770 /srv/team), then ls -ld /srv/team'],
+      check: s => mode(s, '/srv/team') === 0o3770, done: '<code>drwxrws--T</code>: SGID and sticky are both on.',
+      miss: (s, ev) => touched(ev, '/srv/team', 'chmod') ? `/srv/team is now <code>${ms(s, '/srv/team')}</code>. The task wants <code>drwxrws--T</code> (3770).` : null },
+    { id: 'um', obj: 'O3', level: 'goal', text: 'Set your umask so that new files get <code>rw-r-----</code>, then create a file called draft.txt.',
+      hints: ['What must the mask turn off? Compare 666 (rw-rw-rw-) with 640 (rw-r-----).', 'The group loses w (2) and others lose r and w (6). x is never on for new files anyway.', 'umask 027, then touch draft.txt, then ls -l draft.txt'],
+      check: s => { const n = s.fs[H + 'draft.txt']; return !!n && n.owner === 'student' && (n.mode & 0o7777) === 0o640 && (0o666 & ~s.umask) === 0o640 && n.born > s.umaskAt && s.umaskAt >= 0; }, done: 'draft.txt was born rw-r-----.',
+      miss: (s, ev) => { const n = s.fs[H + 'draft.txt']; if (!n) return null; if (s.umaskAt < 0 || n.born <= s.umaskAt) return 'draft.txt was created before you set the umask (or was changed with chmod). Remove it with <code>rm draft.txt</code>, set the umask, then create it again.'; if ((n.mode & 0o777) !== 0o640) return `draft.txt came out <code>${ms(s, H + 'draft.txt')}</code>. Check the mask with <code>umask</code>, remove the file and try again.`; return null; } },
+    { id: 'acl', obj: 'O4', level: 'goal', text: 'Let user maria read <code>/srv/plans/launch.txt</code> using an ACL. Do not change its owner, group or the permissions for others.',
+      hints: ['launch.txt is rw-------. Opening it to others would let everyone read it. You need an entry just for maria.', 'setfacl -m adds an entry. The format is u:name:permissions.', 'setfacl -m u:maria:r /srv/plans/launch.txt, then getfacl /srv/plans/launch.txt'],
+      check: s => { const p = '/srv/plans/launch.txt', n = s.fs[p]; return !!n && !!n.acl && s.reach(p, 'maria') && s.can(p, 4, 'maria') && !s.can(p, 2, 'maria') && !s.can(p, 4, 'alex') && n.owner === 'student' && n.group === 'student' && (n.mode & 7) === 0 && ((n.mode >> 6) & 6) === 6; }, done: 'maria can read launch.txt; nobody else gained access.',
+      miss: (s, ev) => { const p = '/srv/plans/launch.txt', n = s.fs[p]; if (!n || !touched(ev, p)) return null; if (s.can(p, 2, 'maria')) return 'maria can also write. Give her read only: <code>u:maria:r</code>.'; if ((n.mode & 7) !== 0) return 'Others gained access. This task wants others to keep <code>---</code>.'; if (((n.mode >> 6) & 6) !== 6) return 'You changed your own access. The owner should keep rw-.'; return null; } },
+    { id: 'imm', obj: 'O4', level: 'goal', text: 'Protect /etc/app.conf so that nobody, not even root, can change or delete it. Then confirm it with lsattr.',
+      hints: ['Permissions cannot stop root. This needs a file attribute.', 'chattr +i makes a file immutable. Setting it needs root.', 'sudo chattr +i /etc/app.conf, then lsattr /etc/app.conf'],
+      check: (s, ev) => s.fs['/etc/app.conf'].attr.includes('i') && ev.cmd === 'lsattr' && ev.paths.includes('/etc/app.conf'), done: 'The i in the lsattr output means immutable. Remove it later with <code>sudo chattr -i</code>.',
+      miss: s => s.fs['/etc/app.conf'].attr.includes('i') ? 'Protected. Now confirm it with <code>lsattr /etc/app.conf</code>.' : null }],
+
+  fixes: [
+    { id: 'docs', short: 'Docs folder', ticket: '#6038', obj: 'O1', title: 'The web team can\'t open /srv/docs',
+      story: 'You are in the <b>web</b> group. <code>cd /srv/docs</code> says Permission denied, even though the group is supposed to read it. Members should be able to open the folder and read the pages, but not change them.',
+      spec: base({ '/srv/docs': { t: 'd', m: 0o740, o: 'root', g: 'web' }, '/srv/docs/index.html': { m: 0o644, o: 'root', g: 'web', c: '<h1>Team docs</h1>' } }, '/srv/docs'),
+      hints: ['What does <code>ls -ld /srv/docs</code> show for the group (characters 5 to 7)?', 'On a directory, r lists names but x is what lets you enter it.', 'The folder belongs to root, so use sudo: <code>sudo chmod g+x /srv/docs</code>'],
+      check: s => { const n = s.fs['/srv/docs']; return !!n && n.owner === 'root' && n.group === 'web' && !n.acl && (n.mode & 7) === 0 && !(n.mode & 0o20) && s.can('/srv/docs', 1, 'sam') && s.can('/srv/docs', 4, 'sam'); }, done: 'The group has r-x now, so everyone in web can enter and read, and others still get nothing.' },
+    { id: 'suid', short: 'SUID audit', ticket: '#6040', obj: 'O4', title: 'Security scan: risky backup tool',
+      story: 'A hardening scan flagged <code>/usr/local/bin/backup-tool</code>: it runs as root for any user (SUID root) and its group can modify it. Remove SUID and the group write permission, and keep it runnable by everyone.',
+      spec: base({ '/usr/local/bin/backup-tool': { m: 0o4775, o: 'root', g: 'staff', s: 18904, run: 'backup-tool 2.1: nothing to do' } }, '/usr/local/bin/backup-tool'),
+      hints: ['List it with <code>ls -l</code>. Where is the s, and what does a w in the group set allow?', 'Symbolic chmod can change two things at once: <code>u-s</code> removes SUID and <code>g-w</code> removes group write.', '<code>sudo chmod u-s,g-w /usr/local/bin/backup-tool</code> or <code>sudo chmod 755 /usr/local/bin/backup-tool</code>'],
+      check: s => { const n = s.fs['/usr/local/bin/backup-tool']; return !!n && !(n.mode & 0o4000) && !(n.mode & 0o22) && (n.mode & 0o111) === 0o111 && n.owner === 'root'; }, done: 'No more SUID root, and only root can modify it.' },
+    { id: 'shared', short: 'Shared folder', ticket: '#6042', mission: true, obj: 'O4', title: 'Make /srv/shared a real team folder',
+      story: 'Dana\'s request: teammates must stop deleting each other\'s files, new files must belong to the <b>marketing</b> group so the team can edit them, and people outside marketing must get no access at all. Your umask is 002, so new files are group-writable.',
+      spec: base({ '/srv/shared': { t: 'd', m: 0o777, o: 'root', g: 'root' }, '/srv/shared/q1-plan.docx': { m: 0o664, o: 'maria', g: 'maria', s: 24576 }, '/srv/shared/logo.png': { m: 0o664, o: 'alex', g: 'alex', s: 51200 } }, '/srv/shared'),
+      hints: ['Run <code>ls -ld /srv/shared</code>. Which group owns it, and which special bits are set?', 'SGID on a directory makes new files take its group (existing files keep theirs). The sticky bit stops people deleting files they don\'t own. Others should get ---.', '<code>sudo chgrp marketing /srv/shared</code> then <code>sudo chmod 3770 /srv/shared</code>'],
+      check: s => { const n = s.fs['/srv/shared']; return !!n && n.group === 'marketing' && !!(n.mode & 0o2000) && !!(n.mode & 0o1000) && (n.mode & 0o7) === 0 && (n.mode & 0o770) === 0o770; }, done: 'Test it: <code>touch /srv/shared/test.txt</code> and <code>ls -l /srv/shared</code>. The new file is <code>rw-rw-r--</code> in marketing. The two existing files keep their old groups; <code>sudo chgrp marketing</code> them if the team needs to edit them.' }],
+
+  quiz: [
+    { id: 'a1', obj: 'O1', type: 'one', q: '<code>-rwxr-x--- 1 alex dev 512 Dec 18 09:14 build.sh</code><br>maria is in the dev group. What can maria do with build.sh?', opts: [
+      { t: 'Read it and run it', ok: true, why: 'maria is not the owner but is in dev, so the group set r-x applies.' },
+      { t: 'Read, change and run it', why: 'Only the owner set has w.' },
+      { t: 'Nothing, because others is ---', why: 'Others applies only to users who are neither the owner nor in the group.' }] },
+    { id: 'a2', obj: 'O1', type: 'one', q: 'alex owns report.txt, which shows <code>----r--r--</code>, and alex is also in its group. Can alex read it?', opts: [
+      { t: 'No: the owner set applies and it is ---', ok: true, why: 'Linux uses only the first class that matches. alex is the owner, so the group and others sets are never checked.' },
+      { t: 'Yes, through the group set', why: 'There is no fallback: the owner set wins for the owner.' },
+      { t: 'Yes, through the others set', why: 'Others applies only to users who match neither the owner nor the group.' }] },
+    { id: 'a3', obj: 'O1', type: 'multi', pick: 2, q: 'A directory is <code>drwx-wx---</code>, owned by root, group dev. What can a member of dev do? Choose 2.', opts: [
+      { t: 'Enter it with cd', ok: true, why: 'The group has x, which allows entering.' },
+      { t: 'Create and delete files in it', ok: true, why: 'w plus x on a directory allows creating and deleting entries.' },
+      { t: 'List the file names in it', why: 'Listing needs r, and the group has no r.' }] },
+    { id: 'a4', obj: 'O1', type: 'one', q: 'What does <b>x</b> mean on a directory?', opts: [
+      { t: 'You can enter it and reach the files inside', ok: true, why: 'x on a directory is search permission: cd into it and access entries by name.' },
+      { t: 'You can run it as a program', why: 'Directories cannot be run; x means something different on them.' },
+      { t: 'You can list the names inside', why: 'Listing names is r.' }] },
+    { id: 'a5', obj: 'O1', type: 'cmd', q: 'Show the permissions of the directory <code>/srv/docs</code> itself, not the files inside it.', model: 'ls -ld /srv/docs',
+      why: 'ls -l on a directory lists its contents; -d shows the directory entry itself. stat /srv/docs also works.',
+      spec: base({ '/srv/docs': { t: 'd', m: 0o750, o: 'root', g: 'web' }, '/srv/docs/index.html': { m: 0o644, o: 'root', g: 'web' } }),
+      test: (s, ev) => (ev.cmd === 'ls' && ev.argv.some(a => /^-[a-zA-Z]*d/.test(a)) && ev.argv.some(a => /^-[a-zA-Z]*l/.test(a)) && ev.paths.includes('/srv/docs')) || (ev.cmd === 'stat' && ev.paths.includes('/srv/docs')) },
+    { id: 'b1', obj: 'O2', type: 'cmd', q: '<code>data.csv</code> is <code>rw-r-----</code> and you own it. Give the group write permission without changing anything else.', model: 'chmod g+w data.csv',
+      why: 'Symbolic + adds one bit; chmod 660 data.csv also works.',
+      spec: base({ [H + 'data.csv']: { m: 0o640, o: 'student', c: 'a,b' } }), show: 'ls -l data.csv', test: s => mode(s, H + 'data.csv') === 0o660 },
+    { id: 'b2', obj: 'O2', type: 'one', q: 'Which command sets exactly <code>rwxr-x---</code> on deploy.sh?', opts: [
+      { t: '<code>chmod 750 deploy.sh</code>', ok: true, why: '7 = rwx, 5 = r-x, 0 = ---.' },
+      { t: '<code>chmod 570 deploy.sh</code>', why: 'The order is owner, group, others: this gives the owner r-x and the group rwx.' },
+      { t: '<code>chmod 755 deploy.sh</code>', why: 'The last 5 gives others r-x.' }] },
+    { id: 'b3', obj: 'O2', type: 'one', q: 'A file is mode <code>664</code>. What is its mode after <code>chmod o-rwx,g-w file</code>?', opts: [
+      { t: '640', ok: true, why: 'The group drops w (6 → 4) and others drop everything (4 → 0).' },
+      { t: '604', why: 'Others lose r, so the last digit becomes 0.' },
+      { t: '660', why: 'g-w removes the group\'s write, so the group becomes 4.' }] },
+    { id: 'b4', obj: 'O2', type: 'cmd', q: 'Make alex the owner and finance the group of <code>ledger.ods</code> in one command. You will need root.', model: 'sudo chown alex:finance ledger.ods',
+      why: 'chown takes owner:group. Only root can give a file to another user.',
+      spec: base({ [H + 'ledger.ods']: { m: 0o644, o: 'student', s: 9216 } }), show: 'ls -l ledger.ods', test: s => s.fs[H + 'ledger.ods'].owner === 'alex' && s.fs[H + 'ledger.ods'].group === 'finance' },
+    { id: 'b5', obj: 'O2', type: 'one', q: 'student owns notes.txt and belongs to the marketing group, but not finance. Which command works <b>without</b> sudo?', opts: [
+      { t: '<code>chgrp marketing notes.txt</code>', ok: true, why: 'An owner may change the group to one they belong to.' },
+      { t: '<code>chown alex notes.txt</code>', why: 'Only root can give a file to another user.' },
+      { t: '<code>chgrp finance notes.txt</code>', why: 'student is not in finance, so this needs root.' }] },
+    { id: 'c1', obj: 'O3', type: 'one', q: 'Your umask is <code>077</code>. What mode does a new <b>file</b> get?', opts: [
+      { t: '600 (<code>rw-------</code>)', ok: true, why: '666 AND NOT 077 = 600.' },
+      { t: '700 (<code>rwx------</code>)', why: 'New files start from 666, so they never get x by default. 700 is what a new directory gets.' },
+      { t: '077', why: 'That is the mask, not the result.' }] },
+    { id: 'c2', obj: 'O3', type: 'one', q: 'Your umask is <code>033</code>. What mode does a new file get?', opts: [
+      { t: '644', ok: true, why: '666 AND NOT 033 = 644. The 1 bits in the mask were already off in 666, so they change nothing.' },
+      { t: '633', why: 'That is the subtraction trap: 666 − 033. umask removes bits; it does not subtract.' },
+      { t: '744', why: 'New files never get x from the umask calculation.' }] },
+    { id: 'c3', obj: 'O3', type: 'cmd', q: 'Set your umask so that new <b>directories</b> get <code>rwxr-x---</code> (750).', model: 'umask 027',
+      why: '777 AND NOT 027 = 750. umask u=rwx,g=rx,o= also works.', spec: base({}), show: 'umask', test: s => s.umask === 0o027 },
+    { id: 'c4', obj: 'O3', type: 'one', q: 'A user types <code>umask 027</code> at the prompt, logs out and logs back in. What is the umask now?', opts: [
+      { t: 'Back to the default, unless it was set in a startup file such as ~/.bashrc', ok: true, why: 'umask applies to the current shell and the programs it starts.' },
+      { t: 'Still 027', why: 'Nothing saved it; a new login starts from the configured default.' },
+      { t: '000', why: 'The default comes from system or user startup files, commonly 022 or 002.' }] },
+    { id: 'd1', obj: 'O4', type: 'one', q: '<code>/usr/bin/passwd</code> shows <code>-rwsr-xr-x root root</code>. What does the <b>s</b> do?', opts: [
+      { t: 'The program runs with root\'s rights, whoever starts it', ok: true, why: 'SUID runs a program as its owner. That is how passwd can update /etc/shadow.' },
+      { t: 'Only root may run it', why: 'Everyone has x here. SUID changes whose rights it runs with.' },
+      { t: 'It is the sticky bit', why: 'The sticky bit shows as t in the others position.' }] },
+    { id: 'd2', obj: 'O4', type: 'cmd', q: 'Make <code>/srv/projects</code> (owned by root) a folder where new files inherit its group. Change nothing else.', model: 'sudo chmod g+s /srv/projects',
+      why: 'SGID on a directory makes new files take the directory\'s group. sudo chmod 2770 /srv/projects also works here.',
+      spec: base({ '/srv/projects': { t: 'd', m: 0o770, o: 'root', g: 'marketing' } }), show: 'ls -ld /srv/projects', test: s => (s.fs['/srv/projects'].mode & 0o7777) === 0o2770 },
+    { id: 'd3', obj: 'O4', type: 'one', q: 'A directory shows <code>drwxrwx--T</code>. What does the capital <b>T</b> tell you?', opts: [
+      { t: 'The sticky bit is on, and others have no x', ok: true, why: 'Lowercase t means sticky plus x; capital T means sticky without x.' },
+      { t: 'The directory is corrupted', why: 'Capital S and T are normal; they just show the x underneath is off.' },
+      { t: 'The directory is temporary', why: 'T does not mean temporary; /tmp happens to use the sticky bit.' }] },
+    { id: 'd4', obj: 'O4', type: 'multi', pick: 2, q: 'report.txt is <code>rw-------</code>. Which commands let maria read it without changing its owner, group or other permissions? Choose 2.', opts: [
+      { t: '<code>setfacl -m u:maria:r report.txt</code>', ok: true, why: 'Adds a named ACL entry for maria only.' },
+      { t: '<code>setfacl -m g:maria:r report.txt</code>', ok: true, why: 'A named group entry for maria\'s own private group also works: maria is that group\'s only member.' },
+      { t: '<code>chmod o+r report.txt</code>', why: 'That lets everyone read it.' },
+      { t: '<code>chgrp maria report.txt</code>', why: 'That changes the group, and the group set is --- anyway.' }] },
+    { id: 'd5', obj: 'O4', type: 'one', q: 'getfacl shows <code>user:maria:rw-  #effective:r--</code>. Why can maria only read?', opts: [
+      { t: 'The mask is r-- and caps named entries', ok: true, why: 'Effective rights are the entry AND the mask. chmod g=… changes the mask.' },
+      { t: 'maria is not in the file\'s group', why: 'A named user entry applies whatever groups maria is in.' },
+      { t: 'The file is immutable', why: 'Immutable would block writing for everyone, root included, and getfacl would not say #effective.' }] },
+    { id: 'd6', obj: 'O4', type: 'one', q: 'On an ext4 file system, even <code>sudo rm config.yml</code> fails with "Operation not permitted". <code>lsattr</code> shows <code>----i---------e-------</code>. What do you do first?', opts: [
+      { t: '<code>sudo chattr -i config.yml</code>', ok: true, why: 'The i attribute makes the file immutable, even for root, until it is removed.' },
+      { t: '<code>sudo chmod 777 config.yml</code>', why: 'Permissions are not the problem, and chmod is blocked on an immutable file too.' },
+      { t: '<code>sudo chown root config.yml</code>', why: 'Ownership does not override the immutable attribute.' }] },
+    { id: 'd7', obj: 'O4', type: 'one', q: 'Why does OS hardening remove SUID from programs that don\'t need it?', opts: [
+      { t: 'A flaw in a SUID-root program can give an attacker root', ok: true, why: 'SUID root programs run with root\'s rights for every user, so they are a common privilege-escalation path.' },
+      { t: 'SUID programs slow the system down', why: 'SUID has no real performance cost; the issue is privilege.' },
+      { t: 'SUID stops programs from being backed up', why: 'Backups are not affected by SUID.' }] }],
+  review: [
+    { id: 'r1', obj: 'R', review: 'Ch 4', type: 'one', q: 'Which command shows the groups user alex belongs to?', opts: [
+      { t: '<code>id alex</code>', ok: true, why: 'id shows the UID, primary GID and all groups. groups alex also works.' },
+      { t: '<code>whoami alex</code>', why: 'whoami prints only your own user name.' },
+      { t: '<code>passwd -S alex</code>', why: 'passwd -S shows password status, not groups.' }] },
+    { id: 'r2', obj: 'R', review: 'Ch 5', type: 'one', q: 'You are in <code>/home/student</code>. Which path points to <code>/home/student/docs/a.txt</code>?', opts: [
+      { t: '<code>docs/a.txt</code>', ok: true, why: 'A relative path starts from the current directory.' },
+      { t: '<code>/docs/a.txt</code>', why: 'A leading / starts at the root of the file system.' },
+      { t: '<code>../docs/a.txt</code>', why: '.. goes up to /home first, so this is /home/docs/a.txt.' }] },
+    { id: 'r3', obj: 'R', review: 'Ch 4', type: 'one', q: 'Where are password hashes stored?', opts: [
+      { t: '<code>/etc/shadow</code>', ok: true, why: 'Only root can read it; the password field in /etc/passwd is just an x.' },
+      { t: '<code>/etc/passwd</code>', why: 'It is readable by everyone, so hashes moved out of it long ago.' },
+      { t: '<code>/etc/group</code>', why: 'That file lists groups and members.' }] },
+    { id: 'r4', obj: 'R', review: 'Ch 5', type: 'one', q: 'Which command creates the nested directories a/b/c in one step?', opts: [
+      { t: '<code>mkdir -p a/b/c</code>', ok: true, why: '-p creates any missing parent directories.' },
+      { t: '<code>mkdir a/b/c</code>', why: 'Without -p it fails when a or a/b does not exist.' },
+      { t: '<code>touch -p a/b/c</code>', why: 'touch creates files, and it has no -p option.' }] }],
+
+  viz: (sys, prev) => LX.permCard(sys, prev),
+  reflect: 'In two or three sentences, explain to a coworker why a new file gets rw-r----- when the umask is 027.',
+  ref: {
+    commands: [
+      ['Read', [['ls -l file', 'Mode, owner, group, size and name'], ['ls -ld dir', 'The directory itself, not its contents'], ['stat -c \'%a %U %G %n\' file', 'Octal mode, owner, group and name'], ['id [user]', 'UID, primary group and all groups']]],
+      ['Change', [['chmod 640 file', 'Octal: owner rw-, group r--, others ---'], ['chmod u=rw,g=r,o= file', 'Symbolic: set each class exactly'], ['chmod g+w file / chmod o-rwx file', 'Add or remove single bits'], ['chmod -R g+rX dir', 'Recursive; X adds x only to directories and files that already have it'], ['sudo chown alex:finance file', 'Change owner and group (root only for owner)'], ['chgrp finance file', 'Change group (owner must be in that group)']]],
+      ['Defaults', [['umask', 'Show the mask, for example 0022'], ['umask -S', 'Show what the mask allows, for example u=rwx,g=rx,o=rx'], ['umask 027', 'Set the mask for this shell; add to ~/.bashrc to keep it']]],
+      ['Special bits', [['chmod u+s prog', 'SUID: run as the file\'s owner (4755 gives rwsr-xr-x)'], ['chmod g+s dir / chmod 2770 dir', 'SGID: new files inherit the directory\'s group'], ['chmod +t dir / chmod 1777 dir', 'Sticky: only owners can delete their files'], ['find / -perm -4000 -type f', 'List SUID files for a hardening audit (not in this lab\'s terminal)']]],
+      ['ACLs and attributes', [['setfacl -m u:maria:r file', 'Add or change a named user entry'], ['setfacl -m g:finance:rw file', 'Add or change a named group entry'], ['setfacl -x u:maria file / setfacl -b file', 'Remove one entry / all extended entries'], ['getfacl file', 'List entries, mask and effective rights'], ['setfacl -d -m g:marketing:rw dir', 'Default ACL for new files in a directory (not in this lab\'s terminal)'], ['sudo chattr +i file / -i', 'Make immutable / remove it'], ['sudo chattr +a file', 'Append only'], ['lsattr file', 'Show attributes']]]],
+    traps: [
+      ['umask is not subtraction', 'Result = start AND NOT umask. With umask 033 a new file is 644, not 633.'],
+      ['= replaces, + adds', '<code>chmod g=w</code> removes the group\'s r and x. Use <code>g+w</code> to add one bit.'],
+      ['x on directories', 'Without x you cannot cd into a directory or reach files inside, even with r.'],
+      ['The owner set wins', 'Linux checks owner, then group, then others, and uses the first match. An owner with --- cannot read, even if the group can.'],
+      ['Capital S and T', 'They mean the special bit is on but x underneath is off. Not an error, but often a mistake.'],
+      ['The ACL mask', 'With an ACL, ls -l shows the mask in the group position, and chmod g=… changes the mask, which can cut named users\' rights.'],
+      ['Who can delete with sticky', 'The file\'s owner, the directory\'s owner and root. Not just the file\'s owner.'],
+      ['SGID on directories', 'It sets the group of new files. On programs it runs them with the group\'s rights.']],
+    summary: `<h3>Permissions in one page</h3><ul>
+      <li><b>Three classes</b>: owner, group, others. Linux uses the first class that matches you.</li>
+      <li><b>r w x</b>: on files read, write, run; on directories list, create or delete, enter.</li>
+      <li><b>Octal</b>: r = 4, w = 2, x = 1. 640 = rw-r-----. <b>Symbolic</b>: u g o a with + - =.</li>
+      <li><b>Owners</b>: <code>chown user:group</code> (root only to change the owner), <code>chgrp</code>.</li>
+      <li><b>umask</b>: new files 666 AND NOT mask, new directories 777 AND NOT mask. 027 gives 640 and 750.</li>
+      <li><b>Special bits</b>: SUID 4 runs as owner, SGID 2 runs as group or sets the group of new files in a directory, sticky 1 limits deletion. Capital S or T means x is off.</li>
+      <li><b>ACLs</b>: <code>setfacl -m u:name:perms</code>, <code>getfacl</code>. The mask caps named entries and the group. A + after the mode marks an ACL.</li>
+      <li><b>Attributes</b>: <code>chattr +i</code> immutable, <code>+a</code> append only (setting them needs root); <code>lsattr</code> to view.</li>
+      <li><b>Hardening</b>: remove SUID from programs that don't need it; audit with <code>find / -perm -4000</code>.</li></ul>`
+  }
+};
+
+/* Linux+ Labs lesson engine: Mission, Learn, Try it, Fix it, Check, Reference */
+(() => {
+const L = window.LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KEY = `linuxplus-${L.id}-v1`;
+const blank = () => ({ sec: 'mission', ls: 0, warm: {}, lq: {}, tasks: {}, ti: 0, fix: {}, fi: 0, hints: {}, best: null, byObj: null, name: '', reflect: '', rtab: 'cmd' });
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+let S = Object.assign(blank(), load());
+const SECS = [
+  { k: 'mission', t: 'Mission', emo: '🎯', g: '#257de0' }, { k: 'learn', t: 'Learn', emo: '📖', g: '#00b894' },
+  { k: 'try', t: 'Try it', emo: '⌨️', g: '#f47230' }, { k: 'fix', t: 'Fix it', emo: '🛠️', g: '#ee7fac' },
+  { k: 'check', t: 'Check', emo: '📝', g: '#6a4ce2' }, { k: 'ref', t: 'Reference', emo: '📋', g: '#f2a600' }];
+const learnOk = sc => (S.lq[sc.id] || []).includes(sc.check.opts.findIndex(o => o.ok));
+const done = {
+  mission: () => L.warmup.every((w, i) => S.warm[i] != null),
+  learn: () => L.learn.every(learnOk),
+  try: () => L.tasks.every(t => S.tasks[t.id]),
+  fix: () => L.fixes.every(f => S.fix[f.id]),
+  check: () => (S.best ?? 0) >= 80,
+  ref: () => false
+};
+const complete = () => done.try() && done.fix() && done.check();
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    const P = JSON.parse(localStorage.getItem('linuxplus-progress-v1') || '{}');
+    const started = Object.keys(S.tasks).length || Object.keys(S.fix).length || S.best != null || Object.keys(S.lq).length || Object.keys(S.warm).length;
+    P[L.num] = { status: complete() ? 'complete' : started ? 'progress' : 'new', best: S.best };
+    localStorage.setItem('linuxplus-progress-v1', JSON.stringify(P));
+  } catch (e) {}
+}
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
+const say = m => { const r = $('#sr'); r.textContent = ''; setTimeout(() => { r.textContent = m; }, 30); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ORDER = {}; const order = (key, n) => ORDER[key] || (ORDER[key] = shuffle([...Array(n).keys()]));
+const objTag = id => { const o = L.objectives.find(x => x.id === id); return o ? `<span class="pill" title="CompTIA Linux+ XK0-006 objective ${o.tag}">${o.tag}</span>` : ''; };
+
+/* ---------- navigation ---------- */
+function drawNav() {
+  const sub = {
+    mission: 'Ticket and warm-up',
+    learn: `${L.learn.filter(learnOk).length} of ${L.learn.length} checks`,
+    try: `${L.tasks.filter(t => S.tasks[t.id]).length} of ${L.tasks.length} tasks`,
+    fix: `${L.fixes.filter(f => S.fix[f.id]).length} of ${L.fixes.length} tickets`,
+    check: S.best != null ? `Best score ${S.best}%` : '10 questions',
+    ref: 'Commands and record'
+  };
+  $('#mods').innerHTML = SECS.map(s => `<li><button class="mod ${S.sec === s.k ? 'cur' : ''}" data-sec="${s.k}" ${S.sec === s.k ? 'aria-current="page"' : ''}>
+    <span class="tile" style="--g:${s.g}" aria-hidden="true"><span class="emo">${s.emo}</span>${done[s.k]() ? '<span class="tdone">✓</span>' : ''}</span>
+    <span>${s.t}<small>${sub[s.k]}</small></span>${done[s.k]() ? '<span class="vh"> (done)</span>' : ''}</button></li>`).join('');
+  const items = [['Try it tasks', done.try()], ['Fix it tickets', done.fix()], ['Check score 80% or more', done.check()]];
+  $('#chprog').innerHTML = `<b class="h">To complete this chapter</b><ul>${items.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}"><i aria-hidden="true">${ok ? '✓' : ''}</i>${t}<span class="vh">${ok ? ' (done)' : ' (not yet)'}</span></li>`).join('')}</ul>${complete() ? '<div class="done">✓ Chapter complete</div>' : ''}`;
+}
+function go(sec, focus = true) {
+  if (sec !== 'check') Q.view = Q.view === 'q' ? 'q' : Q.view;
+  S.sec = sec; save(); render(); if (focus) { const h = $('#main h1'); if (h) h.focus({ preventScroll: true }); }
+}
+function header(title, extra = '') {
+  return `<header class="top"><div style="flex:1"><span class="eyebrow">Chapter ${L.num} · ${esc(L.title)}</span><h1 tabindex="-1">${title}</h1></div>${extra}</header>`;
+}
+function render() {
+  drawNav();
+  const m = $('#main');
+  ({ mission: rMission, learn: rLearn, try: rTry, fix: rFix, check: rCheck, ref: rRef })[S.sec](m);
+}
+
+/* ---------- multiple-choice helper (instant feedback, retry allowed) ---------- */
+function mcHTML(key, item, picks, opts = {}) {
+  const ord = order(key, item.opts.length), right = item.opts.findIndex(o => o.ok), solved = picks.includes(right) || (opts.once && picks.length);
+  return `<div class="opts" role="group" aria-label="Answer options">${ord.map(i => {
+    const o = item.opts[i], tried = picks.includes(i), cls = tried ? (o.ok ? 'right' : 'wrong') : (solved && o.ok && opts.once ? 'right' : '');
+    const show = tried || (solved && opts.once && o.ok);
+    if (opts.once && solved && !show) return '';
+    return `<button class="opt ${cls}" data-mc="${key}" data-i="${i}" ${solved || tried ? 'disabled' : ''}><span class="mk" aria-hidden="true">${tried ? (o.ok ? '✓' : '✕') : cls === 'right' ? '✓' : ''}</span><span>${o.t}${show && !(opts.once && !o.ok) ? `<span class="why">${o.ok ? (opts.once && !tried ? '<b>Answer.</b> ' : '<b>Correct.</b> ') : tried ? '<b>Not quite.</b> ' : ''}${o.why || ''}</span>` : ''}</span>${tried ? `<span class="vh">${o.ok ? ' correct' : ' incorrect'}</span>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- Mission ---------- */
+function rMission(m) {
+  const t = L.ticket;
+  m.innerHTML = header('Mission') + `<div class="stage"><div class="mgrid" style="--cg:${L.color}">
+    <div class="ticket" style="--cg:${L.color}">
+      <div class="tkhead"><span class="tile big" style="--g:${L.color}" aria-hidden="true"><span class="emo">🎫</span></span><div><small>Ticket ${esc(t.id)} · from ${esc(t.from)}</small><h2>${t.title}</h2></div></div>
+      ${t.story.map(p => `<p>${p}</p>`).join('')}
+      <p class="small muted">You will learn what you need, practice it, and then close this ticket in <b>Fix it</b>.</p>
+      <h3 style="margin-top:4px">By the end you can</h3>
+      <ul class="objs">${L.objectives.map(o => `<li>${objTag(o.id)}<span>${o.text}</span></li>`).join('')}</ul>
+    </div>
+    <div class="card" style="overflow:auto;display:flex;flex-direction:column">
+      <h2>Warm-up</h2><p class="small muted" style="margin:0">Three questions from earlier chapters. Not graded: answer each once, then read why.</p>
+      ${L.warmup.map((w, i) => `<div class="wq"><p>${i + 1}. ${w.q} <span class="pill" style="background:#f2f4f7;color:#475467">${w.from}</span></p>${mcHTML('w' + i, w, S.warm[i] != null ? [S.warm[i]] : [], { once: true })}</div>`).join('')}
+      <div class="nav2" style="margin-top:auto;padding-top:8px"><button class="btn primary" data-sec="learn">Start Learn →</button></div>
+    </div></div></div>`;
+}
+
+/* ---------- Learn ---------- */
+function rLearn(m) {
+  const i = Math.min(S.ls, L.learn.length - 1), sc = L.learn[i];
+  m.innerHTML = header(`Learn: ${sc.title}`) + `<div class="stage" style="padding-bottom:0;flex:none"><ul class="steps" aria-label="Learn screens">${L.learn.map((x, k) => `<li><button class="step ${learnOk(x) ? 'ok' : ''}" data-ls="${k}" ${k === i ? 'aria-current="step"' : ''}><b aria-hidden="true">${learnOk(x) ? '✓' : k + 1}</b>${x.short}${learnOk(x) ? '<span class="vh"> (done)</span>' : ''}</button></li>`).join('')}</ul></div>` +
+  `<div class="stage"><div class="lgrid" style="--cg:${L.color}">
+    <div class="lcol"><div class="card concept">${objTag(sc.obj)}<div style="margin-top:8px">${sc.body}</div></div>
+      <div class="worked"><h3>Worked example</h3>${sc.worked}</div></div>
+    <div class="lcol"><div class="card" id="dia">${sc.diagram || ''}</div>
+      <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div>
+      <div class="nav2">${i > 0 ? `<button class="btn" data-ls="${i - 1}">← ${L.learn[i - 1].short}</button>` : ''}${i < L.learn.length - 1 ? `<button class="btn primary" data-ls="${i + 1}">${L.learn[i + 1].short} →</button>` : `<button class="btn primary" data-sec="try">Go to Try it →</button>`}</div></div>
+  </div></div>`;
+  if (sc.mount) sc.mount($('#dia'));
+}
+
+/* ---------- terminal ---------- */
+function prompt(sys) { const h = sys.home(sys.user), c = sys.cwd === h ? '~' : sys.cwd.startsWith(h + '/') ? '~' + sys.cwd.slice(h.length) : sys.cwd; return `${sys.user}@lab:${c}${sys.user === 'root' ? '#' : '$'}`; }
+function newLab(spec) { return { sys: new Shell.Sys(spec()), spec, log: [{ c: 'sys', t: 'Type commands below. Type help to list the commands this lab supports.' }], hist: [], hi: 0, prev: null, last: '' }; }
+function termHTML(lab, extraBtns = '') {
+  return `<div class="term"><div class="tbar"><span class="grow" id="tpath">${esc(prompt(lab.sys))}</span><button class="btn sm" data-act="repeat">Repeat last output</button>${extraBtns}<button class="btn sm" data-act="reset">Reset lab</button></div>
+    <div class="tout" id="tout" role="log" aria-live="polite" aria-label="Terminal output"></div>
+    <form class="tin" id="tform"><label for="tcmd" id="tps">${esc(prompt(lab.sys))}</label><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tps"></form></div>`;
+}
+function paintLog(lab, full) { const o = $('#tout'); if (!o) return; let from = o.childElementCount; if (full || from > lab.log.length) { o.innerHTML = ''; from = 0; } lab.log.slice(from).forEach(l => { const d = document.createElement('div'); d.className = l.c || ''; d.textContent = l.t; o.appendChild(d); }); o.scrollTop = o.scrollHeight; }
+function mountTerm(lab, onEv, onReset) {
+  paintLog(lab, true);
+  const inp = $('#tcmd');
+  $('#tform').onsubmit = e => {
+    e.preventDefault(); const line = inp.value; inp.value = '';
+    const ps = prompt(lab.sys);
+    lab.log.push({ c: 'ps', t: `${ps} ${line}` });
+    if (line.trim()) { lab.hist.push(line); lab.hi = lab.hist.length; }
+    const before = snapshot(lab.sys);
+    const r = Shell.exec(lab.sys, line);
+    if (r.clear) lab.log = [];
+    else r.out.forEach((t, i) => lab.log.push({ c: r.errs.includes(i) ? 'er' : '', t }));
+    let full = !!r.clear; if (lab.log.length > 500) { lab.log = lab.log.slice(-400); full = true; }
+    lab.last = r.out.join('\n') || '(no output)';
+    lab.prev = before;
+    paintLog(lab, full); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys);
+    if (line.trim()) onEv(r.ev, r);
+  };
+  inp.onkeydown = e => {
+    if (e.key === 'ArrowUp' && lab.hist.length) { lab.hi = Math.max(0, lab.hi - 1); inp.value = lab.hist[lab.hi]; e.preventDefault(); }
+    if (e.key === 'ArrowDown') { lab.hi = Math.min(lab.hist.length, lab.hi + 1); inp.value = lab.hist[lab.hi] || ''; e.preventDefault(); }
+  };
+  $('[data-act=repeat]').onclick = () => say(lab.last || 'No output yet.');
+  $('[data-act=reset]').onclick = () => { if (onReset) onReset(); };
+}
+function snapshot(sys) { const p = sys.focus, n = p && sys.fs[p]; return n ? { p, n: JSON.parse(JSON.stringify(n)) } : null; }
+function vizHTML(lab) { return L.viz ? L.viz(lab.sys, lab.prev) : ''; }
+
+/* ---------- hints ---------- */
+function hintHTML(key, hints) {
+  const n = S.hints[key] || 0;
+  return `<div class="hintbox">${hints.slice(0, n).map((h, i) => `<div class="hint"><b>Hint ${i + 1}.</b> ${h}</div>`).join('')}
+    <button class="btn sm" data-hint="${key}" ${n >= hints.length ? 'disabled' : ''}>${n >= hints.length ? 'No more hints' : `💡 Hint ${n + 1} of ${hints.length}`}</button></div>`;
+}
+
+/* ---------- Try it ---------- */
+let TRY = null;
+const LVL = { full: 'Type this command', part: 'Fill in the blank', goal: 'On your own' };
+function rTry(m) {
+  if (!TRY) TRY = newLab(L.sim);
+  const i = Math.min(S.ti, L.tasks.length - 1), t = L.tasks[i], ok = S.tasks[t.id];
+  m.innerHTML = header('Try it', `<span class="muted small">${L.tasks.filter(x => S.tasks[x.id]).length} of ${L.tasks.length} tasks done</span>`) +
+  `<div class="stage" style="--cg:${L.color}">
+    <div class="task" id="taskcard">${taskInner(t, i, ok)}</div>
+    <div class="labgrid"><div style="display:flex;min-height:0">${termHTML(TRY)}</div><div class="viz" id="viz" role="region" aria-label="Inspector">${vizHTML(TRY)}</div></div></div>`;
+  $('.labgrid > div').firstElementChild.style.flex = '1';
+  mountTerm(TRY, (ev) => {
+    const cur = L.tasks[Math.min(S.ti, L.tasks.length - 1)];
+    $('#viz').innerHTML = vizHTML(TRY);
+    const mm = $('#miss'); if (mm) mm.innerHTML = '';
+    if (!S.tasks[cur.id] && !cur.check(TRY.sys, ev) && cur.miss) { const msg = cur.miss(TRY.sys, ev); if (msg && mm) mm.innerHTML = `<div class="miss">${msg}</div>`; }
+    if (!S.tasks[cur.id] && cur.check(TRY.sys, ev)) {
+      S.tasks[cur.id] = true; save(); drawNav();
+      $('#taskcard').innerHTML = taskInner(cur, L.tasks.indexOf(cur), true);
+      $('.top .muted').textContent = `${L.tasks.filter(x => S.tasks[x.id]).length} of ${L.tasks.length} tasks done`;
+      say(`Task ${L.tasks.indexOf(cur) + 1} done. ${cur.done || ''}`);
+    }
+  }, () => { TRY = newLab(L.sim); render(); toast('Lab reset to its starting state'); $('#tcmd').focus(); });
+}
+function taskInner(t, i, ok) {
+  const next = L.tasks.findIndex((x, k) => k > i && !S.tasks[x.id]), any = next >= 0 ? next : L.tasks.findIndex(x => !S.tasks[x.id]);
+  return `<div class="tbody"><span class="lvl">Task ${i + 1} of ${L.tasks.length} · ${LVL[t.level]}</span> ${objTag(t.obj)}
+    <p class="t">${t.text}</p>${t.cmd ? `<span class="cmdx">${esc(t.cmd)}</span>` : ''}
+    ${ok ? `<div class="passbar" style="margin-top:8px"><span>✓ Done. ${t.done || ''}</span> ${any >= 0 ? `<button class="btn sm primary" data-ti="${any}" style="margin-left:auto">Next task →</button>` : `<button class="btn sm primary" data-sec="fix" style="margin-left:auto">All tasks done: go to Fix it →</button>`}</div>` : ''}
+    <ul class="dots" aria-label="Tasks">${L.tasks.map((x, k) => `<li><button class="dot ${S.tasks[x.id] ? 'ok' : ''}" data-ti="${k}" ${k === i ? 'aria-current="step"' : ''} aria-label="Task ${k + 1}${S.tasks[x.id] ? ', done' : ''}">${S.tasks[x.id] ? '✓' : k + 1}</button></li>`).join('')}</ul><div id="miss" aria-live="polite"></div></div>
+    ${hintHTML('t' + t.id, t.hints)}`;
+}
+
+/* ---------- Fix it ---------- */
+const FIX = {};
+function rFix(m) {
+  const i = Math.min(S.fi, L.fixes.length - 1), f = L.fixes[i];
+  if (!FIX[f.id]) FIX[f.id] = Object.assign(newLab(f.spec), { inspect: false });
+  const lab = FIX[f.id], ok = S.fix[f.id];
+  m.innerHTML = header('Fix it', `<div class="steps">${L.fixes.map((x, k) => `<button class="step ${S.fix[x.id] ? 'ok' : ''}" data-fi="${k}" ${k === i ? 'aria-current="true"' : ''}><b>${S.fix[x.id] ? '✓' : k + 1}</b>${x.short}${x.mission ? ' 🎫' : ''}</button>`).join('')}</div>`) +
+  `<div class="stage" style="--cg:${L.color}">
+    <div class="task"><div class="tbody"><span class="lvl">Ticket ${esc(f.ticket)}${f.mission ? ' · Your Mission ticket' : ''}</span> ${objTag(f.obj)}
+      <p class="t">${f.title}</p><p style="margin:4px 0 0;font-size:14.5px;color:#344054">${f.story}</p>
+      <div id="fixok">${ok ? fixDone(f, i) : ''}</div></div>${hintHTML('f' + f.id, f.hints)}</div>
+    <div class="labgrid ${lab.inspect ? '' : 'solo'}"><div style="display:flex;min-height:0">${termHTML(lab, `<button class="btn sm" data-act="inspect" aria-pressed="${lab.inspect}">${lab.inspect ? 'Hide inspector' : 'Show inspector'}</button>`)}</div>${lab.inspect ? `<div class="viz" id="viz">${vizHTML(lab)}</div>` : ''}</div></div>`;
+  $('.labgrid > div').firstElementChild.style.flex = '1';
+  mountTerm(lab, () => {
+    if (lab.inspect) $('#viz').innerHTML = vizHTML(lab);
+    if (!S.fix[f.id] && f.check(lab.sys)) { S.fix[f.id] = true; save(); drawNav(); $('#fixok').innerHTML = fixDone(f, i); $$('.step')[i].classList.add('ok'); $$('.step')[i].querySelector('b').textContent = '✓'; say('Ticket closed. ' + f.done); }
+  }, () => { FIX[f.id] = Object.assign(newLab(f.spec), { inspect: lab.inspect }); render(); toast('Ticket reset to the broken state'); $('#tcmd').focus(); });
+  $('[data-act=inspect]').onclick = () => { lab.inspect = !lab.inspect; render(); $('[data-act=inspect]').focus(); };
+}
+function fixDone(f, i) {
+  const next = L.fixes.findIndex(x => !S.fix[x.id]);
+  return `<div class="passbar" style="margin-top:8px"><span>✓ Ticket closed. ${f.done}</span> ${next >= 0 ? `<button class="btn sm primary" data-fi="${next}" style="margin-left:auto">Next ticket →</button>` : `<button class="btn sm primary" data-sec="check" style="margin-left:auto">Go to Check →</button>`}</div>`;
+}
+
+/* ---------- Check ---------- */
+const Q = { view: 'start', items: [], i: 0, ans: {}, sub: {}, res: null };
+function draw() {
+  const per = 2, picks = [];
+  for (const o of L.objectives) picks.push(...shuffle(L.quiz.filter(q => q.obj === o.id)).slice(0, per));
+  picks.push(...shuffle(L.review).slice(0, 2));
+  Q.items = shuffle(picks); Q.i = 0; Q.ans = {}; Q.sub = {}; Q.res = null; Q.view = 'q';
+  Q.items.forEach(q => { delete ORDER['q' + q.id]; });
+}
+function rCheck(m) {
+  if (Q.view === 'start') {
+    m.innerHTML = header('Check') + `<div class="stage"><div class="qwrap"><div class="card qcard" style="align-items:flex-start;padding:24px 28px;align-self:start">
+      <span class="tile big" style="--g:#6a4ce2" aria-hidden="true"><span class="emo">📝</span></span><h2 style="font-size:22px">Ten questions, one at a time</h2>
+      <ul style="margin:0;padding-left:18px;color:#344054;line-height:1.8"><li>Two questions per objective, plus two review questions from earlier chapters.</li><li>Some ask you to pick one answer, some to pick several, and some to type a command.</li><li><b>80% is mastery.</b> Retake as often as you like; each retake draws new questions.</li><li>Your best score is saved. Nothing is timed.</li></ul>
+      <button class="btn primary" id="qstart">${S.best != null ? 'Take it again' : 'Start the check'} →</button></div>
+      <div class="qside" style="align-self:start"><div class="card">${S.best != null ? `<h3>Best score</h3><div class="score">${S.best}%</div><p class="small muted" style="margin:6px 0 0">${S.best >= 80 ? 'Mastery reached.' : 'Mastery is 80%.'}</p>` : '<h3>Objectives</h3>' + L.objectives.map(o => `<p class="small" style="margin:6px 0">${objTag(o.id)} ${o.short}</p>`).join('')}</div></div></div></div>`;
+    $('#qstart').onclick = () => { draw(); render(); if (!$('#qcmd')) $('#main h1').focus(); };
+    return;
+  }
+  if (Q.view === 'res') return rResults(m);
+  const q = Q.items[Q.i], sub = Q.sub[q.id], a = Q.ans[q.id];
+  const right = q.type === 'cmd' ? null : q.opts.map((o, k) => o.ok ? k : -1).filter(k => k >= 0);
+  let body;
+  if (q.type === 'cmd') {
+    body = `<label class="vh" for="qcmd">Type your command</label><div class="cmdin"><span aria-hidden="true" style="color:var(--safe-d);font-weight:700">$</span><input id="qcmd" autocomplete="off" spellcheck="false" value="${esc(a || '')}" ${sub ? 'disabled' : ''}></div>
+      ${sub ? `<div class="fb ${sub.ok ? 'ok' : 'no'}"><b>${sub.ok ? 'Correct.' : 'Not quite.'}</b>${sub.msg ? `<br><span class="small">${esc(sub.msg)}</span>` : ''}${sub.after ? `<pre>$ ${esc(q.show)}\n${esc(sub.after)}</pre>` : ''}<br>${q.why}<br>One answer that works: <code>${esc(q.model)}</code></div>` : ''}`;
+  } else {
+    const ord = order('q' + q.id, q.opts.length), multi = q.type === 'multi';
+    body = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-label="Answer options">${ord.map(k => {
+      const o = q.opts[k], sel = (a || []).includes(k);
+      const cls = sub ? (o.ok ? 'right' : sel ? 'wrong' : '') : '';
+      return `<button class="opt ${multi ? 'multi' : ''} ${cls}" data-q="${k}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${sel}" ${sub ? 'disabled' : ''}><span class="mk" aria-hidden="true">${sub ? (o.ok ? '✓' : sel ? '✕' : '') : sel ? '✓' : ''}</span><span>${o.t}${sub && (o.ok || sel) ? `<span class="why">${o.why}</span>` : ''}</span></button>`;
+    }).join('')}</div>${sub ? `<div class="fb ${sub.ok ? 'ok' : 'no'}"><b>${sub.ok ? 'Correct.' : 'Not quite.'}</b> ${sub.ok ? '' : multi ? 'The correct answers are marked with ✓.' : 'The correct answer is marked with ✓.'}</div>` : ''}`;
+  }
+  m.innerHTML = header(`Check: question ${Q.i + 1} of ${Q.items.length}`) + `<div class="stage"><div class="qwrap">
+    <div class="card qcard"><div class="row">${q.review ? `<span class="pill" style="background:#f2f4f7;color:#475467">Review · ${q.review}</span>` : objTag(q.obj)}${q.type === 'multi' ? `<span class="pill" style="background:#fdefc9;color:#7a5200">Choose ${q.pick}</span>` : q.type === 'cmd' ? '<span class="pill" style="background:#d3f4ea;color:#065f46">Type the command</span>' : ''}</div>
+      <div class="qtxt">${q.q}</div>${body}
+      <div class="nav2" style="margin-top:4px">${sub ? `<button class="btn primary" id="qnext">${Q.i < Q.items.length - 1 ? 'Next question →' : 'See results →'}</button>` : `<button class="btn primary" id="qsub">Check answer</button>`}</div></div>
+    <div class="qside"><div class="card"><h3>Progress</h3><div class="dots">${Q.items.map((x, k) => { const s = Q.sub[x.id]; return `<span role="img" class="dot ${s ? (s.ok ? 'ok' : '') : ''}" style="cursor:default;${s && !s.ok ? 'background:#fef3f2;border-color:#f04438;color:#b42318' : ''}" aria-label="Question ${k + 1}${s ? (s.ok ? ' correct' : ' incorrect') : ''}" ${k === Q.i ? 'aria-current="true"' : ''}>${s ? (s.ok ? '✓' : '✕') : k + 1}</span>`; }).join('')}</div>
+      <p class="small muted" style="margin:10px 0 0">${Object.values(Q.sub).filter(s => s.ok).length} correct so far</p></div></div></div></div>`;
+  const qs = $('#qsub');
+  if (qs) qs.onclick = () => {
+    if (q.type === 'cmd') {
+      const v = $('#qcmd').value.trim().replace(/\s+/g, ' ');
+      if (!v) { toast('Type a command first'); $('#qcmd').focus(); return; }
+      Q.ans[q.id] = v;
+      const sys = new Shell.Sys(q.spec()); const r = Shell.exec(sys, v);
+      const okv = !r.err && q.test(sys, r.ev);
+      const after = q.show && !r.err ? Shell.exec(sys, q.show).out.join('\n') : '';
+      Q.sub[q.id] = { ok: okv, msg: r.err ? `The lab answered: ${r.out[r.errs[0]]}` : '', after };
+    } else {
+      const sel = (Q.ans[q.id] || []).slice().sort();
+      if (!sel.length) { toast('Choose an answer first'); return; }
+      if (q.type === 'multi' && sel.length !== q.pick) { toast(`Choose exactly ${q.pick}`); return; }
+      Q.sub[q.id] = { ok: sel.length === right.length && sel.every((k, j) => k === right[j]) };
+    }
+    render(); say(Q.sub[q.id].ok ? 'Correct.' : 'Not quite. Read the explanation.'); $('#qnext').focus();
+  };
+  const qn = $('#qnext'); if (qn) qn.onclick = () => { if (Q.i < Q.items.length - 1) Q.i++; else finish(); render(); if (!$('#qcmd')) $('#main h1').focus(); };
+  const qc = $('#qcmd'); if (qc && !sub) { qc.focus(); qc.onkeydown = e => { if (e.key === 'Enter') qs.click(); }; }
+  $$('[role=radiogroup] [data-q]').forEach((b, idx, all) => b.onkeydown = e => { if (!/Arrow(Up|Down|Left|Right)/.test(e.key)) return; e.preventDefault(); all[(idx + (/Up|Left/.test(e.key) ? all.length - 1 : 1)) % all.length].click(); });
+  $$('[data-q]').forEach(b => b.onclick = () => {
+    const k = +b.dataset.q; let cur = Q.ans[q.id] || [];
+    cur = q.type === 'multi' ? (cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k]) : [k];
+    Q.ans[q.id] = cur; render(); $(`[data-q="${k}"]`).focus();
+  });
+}
+function finish() {
+  const n = Q.items.filter(q => Q.sub[q.id].ok).length, pct = Math.round(n / Q.items.length * 100);
+  const by = {}; for (const o of L.objectives) { const its = Q.items.filter(q => q.obj === o.id && !q.review); by[o.id] = [its.filter(q => Q.sub[q.id].ok).length, its.length]; }
+  Q.res = { n, pct, by }; Q.view = 'res';
+  if (S.best == null || pct >= S.best) { S.best = pct; S.byObj = by; }
+  save(); drawNav();
+}
+function rResults(m) {
+  const r = Q.res, pass = r.pct >= 80;
+  m.innerHTML = header('Check: results') + `<div class="stage"><div class="qwrap">
+    <div class="card qcard"><div class="row" style="gap:18px"><div class="score">${r.pct}%</div><div><b style="font:800 18px var(--hd)">${pass ? 'Mastery reached' : 'Not yet: mastery is 80%'}</b><p class="small muted" style="margin:2px 0 0">${r.n} of ${Q.items.length} correct · best score ${S.best}%</p></div></div>
+      <h3 style="margin-top:6px">By objective</h3>
+      ${L.objectives.map(o => { const [a, b] = r.by[o.id]; const ls = L.learn.findIndex(x => x.obj === o.id); return `<div class="objrow">${objTag(o.id)}<span class="grow">${o.short}</span><span class="meter" aria-hidden="true"><i style="width:${b ? a / b * 100 : 0}%"></i></span><b style="width:40px">${a}/${b}</b>${a < b && ls >= 0 ? `<button class="btn sm" data-ls="${ls}" data-sec2="learn">Review</button>` : '<span style="width:70px"></span>'}</div>`; }).join('')}
+      <div class="nav2" style="margin-top:auto"><button class="btn" id="qagain">Retake with new questions</button>${pass ? '<button class="btn primary" data-sec="ref">Reference and record →</button>' : ''}</div></div>
+    <div class="qside"><div class="card"><h3>Explain it to a coworker</h3><p class="small muted" style="margin:0 0 8px">${L.reflect}</p><label class="vh" for="refl">Your explanation</label><textarea id="refl" rows="7" style="width:100%;border:1.5px solid #d0d5dd;border-radius:10px;padding:8px;font-size:14px">${esc(S.reflect)}</textarea><p class="small muted" style="margin:6px 0 0">Saved in this browser only.</p></div></div></div></div>`;
+  $('#qagain').onclick = () => { draw(); render(); $('#main h1').focus(); };
+  $('#refl').oninput = e => { S.reflect = e.target.value; save(); };
+}
+
+/* ---------- Reference ---------- */
+function rRef(m) {
+  const tabs = [['cmd', 'Commands'], ['traps', 'Exam traps'], ['sum', 'Summary'], ['rec', 'Completion record']];
+  let body = '';
+  if (S.rtab === 'cmd') body = `<table class="cmdtab">${L.ref.commands.map(([g, rows]) => `<tr class="grp"><td colspan="2">${g}</td></tr>` + rows.map(([c, d]) => `<tr><td>${esc(c)}</td><td>${d}</td></tr>`).join('')).join('')}</table>`;
+  if (S.rtab === 'traps') body = `<div class="traps">${L.ref.traps.map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`;
+  if (S.rtab === 'sum') body = `<div class="card concept">${L.ref.summary}</div><div class="row" style="margin-top:10px"><button class="btn" data-print="sum">🖨️ Print summary</button></div>`;
+  if (S.rtab === 'rec') {
+    const by = S.byObj;
+    body = `<div class="rec"><div class="card"><h3>Chapter ${L.num} completion record</h3>
+      <table class="ptab"><tr><th>Part</th><th>Status</th></tr>
+      ${[['Try it tasks', `${L.tasks.filter(t => S.tasks[t.id]).length} of ${L.tasks.length}`], ['Fix it tickets', `${L.fixes.filter(f => S.fix[f.id]).length} of ${L.fixes.length}`], ['Check (best score)', S.best != null ? S.best + '%' : 'Not taken'], ['Chapter', complete() ? '✓ Complete' : 'In progress']].map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('')}</table>
+      <h3 style="margin-top:12px">Best check, by objective</h3><table class="ptab">${L.objectives.map(o => `<tr><td>${objTag(o.id)}</td><td>${o.short}</td><td><b>${by ? by[o.id][0] + '/' + by[o.id][1] : '–'}</b></td></tr>`).join('')}</table></div>
+      <div class="card" style="align-self:start;display:flex;flex-direction:column;gap:10px"><label class="field" for="rname">Your name (only on the printout)<input id="rname" value="${esc(S.name)}" autocomplete="name"></label>
+      <p class="small muted" style="margin:0">Print it or save it as a PDF to hand in. Progress is stored in this browser only.</p><button class="btn primary" data-print="rec">🖨️ Print record</button><button class="btn" data-dl="rec">⬇️ Download record</button></div></div>`;
+  }
+  m.innerHTML = header('Reference') + `<div class="stage"><div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" data-rtab="${k}" aria-selected="${S.rtab === k}">${t}</button>`).join('')}</div><div class="rbody" role="tabpanel">${body}</div></div>`;
+  const rn = $('#rname'); if (rn) rn.oninput = e => { S.name = e.target.value; save(); };
+}
+function printable(kind) {
+  if (kind === 'sum') return `<h1>Chapter ${L.num}: ${esc(L.title)} summary</h1>${L.ref.summary}<p style="font-size:11px">Education Pathway National Center (EPNC) · CC BY-NC-SA 4.0</p>`;
+  const by = S.byObj;
+  return `<h1>Linux+ Labs: Chapter ${L.num} ${esc(L.title)}, completion record</h1><p><b>Name:</b> ${esc(S.name || '________________')}</p>
+    <table><tr><th>Part</th><th>Status</th></tr><tr><td>Try it tasks</td><td>${L.tasks.filter(t => S.tasks[t.id]).length} of ${L.tasks.length}</td></tr><tr><td>Fix it tickets</td><td>${L.fixes.filter(f => S.fix[f.id]).length} of ${L.fixes.length}</td></tr><tr><td>Check, best score</td><td>${S.best != null ? S.best + '%' : 'Not taken'}</td></tr><tr><td>Chapter</td><td>${complete() ? 'Complete' : 'In progress'}</td></tr></table>
+    <h2 style="font-size:15px">Best check by objective (CompTIA Linux+ XK0-006)</h2><table>${L.objectives.map(o => `<tr><td>${o.tag}</td><td>${esc(o.short)}</td><td>${by ? by[o.id][0] + '/' + by[o.id][1] : '–'}</td></tr>`).join('')}</table>
+    <p style="font-size:11px">Education Pathway National Center (EPNC) · CC BY-NC-SA 4.0</p>`;
+}
+function doPrint(kind) {
+  $('#printArea').innerHTML = printable(kind);
+  try { window.print(); } catch (e) { download(kind); }
+}
+function download(kind) {
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Chapter ${L.num} ${kind === 'rec' ? 'record' : 'summary'}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:760px;margin:30px auto;color:#101828}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px;text-align:left}</style></head><body>${printable(kind)}</body></html>`;
+  const filename = `linuxplus_ch${L.num}_${kind === 'rec' ? 'record' : 'summary'}.html`;
+  if (DL) { DL.save({ filename, data: html }).then(() => toast('Saved ' + filename), () => toast('Download cancelled')); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+}
+
+let DL = null;
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DL = d; }, () => {});
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return;
+  const d = b.dataset;
+  if (d.sec2 === 'learn') { S.ls = +d.ls; go('learn'); return; }
+  if (d.sec) { go(d.sec); return; }
+  if (d.ls != null) { S.ls = +d.ls; save(); render(); $('#main h1').focus(); return; }
+  if (d.ti != null) { S.ti = +d.ti; save(); render(); $('#tcmd').focus(); return; }
+  if (d.fi != null) { S.fi = +d.fi; save(); render(); $('#tcmd').focus(); return; }
+  if (d.rtab) { S.rtab = d.rtab; save(); render(); $(`[data-rtab="${d.rtab}"]`).focus(); return; }
+  if (d.print) { doPrint(d.print); return; }
+  if (d.dl) { download(d.dl); return; }
+  if (d.hint) { S.hints[d.hint] = (S.hints[d.hint] || 0) + 1; save(); const box = b.closest('.hintbox'); const list = d.hint[0] === 't' ? L.tasks.find(t => 't' + t.id === d.hint).hints : L.fixes.find(f => 'f' + f.id === d.hint).hints; box.outerHTML = hintHTML(d.hint, list); const nb = $(`[data-hint="${d.hint}"]`); (nb.disabled ? $('#tcmd') : nb).focus(); say(list[S.hints[d.hint] - 1]); return; }
+  if (d.mc) {
+    const key = d.mc, i = +d.i;
+    if (key[0] === 'w') { S.warm[+key.slice(1)] = i; }
+    else { const id = key.slice(1); S.lq[id] = [...(S.lq[id] || []), i]; }
+    save(); render(); const nb = $(`[data-mc="${key}"]:not(:disabled)`) || $(`[data-mc="${key}"]`); if (nb) nb.focus();
+    const it = key[0] === 'w' ? L.warmup[+key.slice(1)] : L.learn.find(x => x.id === key.slice(1)).check;
+    say(it.opts[i].ok ? 'Correct. ' + (it.opts[i].why || '') : 'Not quite. ' + (it.opts[i].why || ''));
+    return;
+  }
+  if (b.id === 'resetAll') { if (confirm('Clear all your progress in this chapter?')) { S = blank(); TRY = null; for (const k in FIX) delete FIX[k]; Q.view = 'start'; save(); render(); toast('Chapter progress cleared'); } }
+});
+const hm = location.hash.match(/^#(mission|learn|try|fix|check|ref)(?:-(\d+))?$/);
+if (hm) { S.sec = hm[1]; if (hm[2] != null) { if (hm[1] === 'learn') S.ls = +hm[2]; if (hm[1] === 'try') S.ti = +hm[2]; if (hm[1] === 'fix') S.fi = +hm[2]; } }
+window.LX = Object.assign(window.LX || {}, { esc, render, state: () => S });
+render();
+})();
+
+</script>
 </body>
 </html>
