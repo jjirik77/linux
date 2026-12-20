@@ -201,6 +201,8 @@ main{flex:1;display:flex;flex-direction:column;height:100%;background:#fff;outli
 @media (max-width:900px){body{display:block;overflow:auto}nav{width:auto}main{height:auto}.mgrid,.lgrid,.labgrid,.qwrap,.rec,.traps{grid-template-columns:1fr}.task{flex-direction:column}.hintbox{width:auto}.term{min-height:420px}}
 .ptab.compact td,.ptab.compact th{padding:3px 6px}
 .viz .vtxt{font-size:13px}
+.tout .ok{color:var(--safe-d);font-weight:700}
+.linkbtn.armed{color:#b42318;font-weight:700}
 .miss{margin-top:8px;font-size:14px;background:var(--gold-l);border-radius:10px;padding:7px 10px;color:#344054}
 .fb pre{margin:6px 0 0;font:13px var(--mono);white-space:pre;overflow-x:auto}
 
@@ -802,7 +804,7 @@ $ ls -l plan.txt
     { id: 'x', obj: 'O2', level: 'part', text: 'Let yourself run backup.sh, without changing any other permission.', cmd: 'chmod u+_ backup.sh',
       hints: ['Which letter means execute?', 'chmod u+x backup.sh. Then try ./backup.sh to run it.'],
       check: s => mode(s, H + 'backup.sh') === 0o744, done: 'Try ./backup.sh to run it.',
-      miss: (s, ev) => touched(ev, H + 'backup.sh', 'chmod') ? `backup.sh is now <code>${ms(s, H + 'backup.sh')}</code>. Only the owner should get x (<code>-rwxr--r--</code>). Use <code>u+x</code>, not <code>+x</code>.` : null },
+      miss: (s, ev) => { if (!touched(ev, H + 'backup.sh', 'chmod')) return null; const m = mode(s, H + 'backup.sh'); return `backup.sh is now <code>${ms(s, H + 'backup.sh')}</code>. Only the owner should get x (<code>-rwxr--r--</code>). ` + (m & 0o11 ? 'Group or others got x too, and <code>u+x</code> cannot take it back. Remove it with <code>chmod go-x backup.sh</code>, or press <b>Reset lab</b> and use <code>u+x</code>.' : 'Set it with <code>chmod 744 backup.sh</code>, or press <b>Reset lab</b> and use <code>u+x</code>.'); } },
     { id: 'own', obj: 'O2', level: 'part', text: 'Hand budget.xlsx over to user alex and the finance group. Giving a file away needs root.', cmd: 'sudo chown ____:_______ budget.xlsx',
       hints: ['The format is owner:group.', 'sudo chown alex:finance budget.xlsx'],
       check: s => s.fs[H + 'budget.xlsx'] && s.fs[H + 'budget.xlsx'].owner === 'alex' && s.fs[H + 'budget.xlsx'].group === 'finance', done: 'alex owns it now, in the finance group.',
@@ -1146,7 +1148,7 @@ function rTry(m) {
       $('.top .muted').textContent = `${L.tasks.filter(x => S.tasks[x.id]).length} of ${L.tasks.length} tasks done`;
       say(`Task ${L.tasks.indexOf(cur) + 1} done. ${cur.done || ''}`);
     }
-  }, () => { TRY = newLab(L.sim); render(); toast('Lab reset to its starting state'); $('#tcmd').focus(); });
+  }, () => { TRY = newLab(L.sim); TRY.log.push({ c: 'ok', t: '✓ Lab reset. Every file is back to its starting state. Tasks you finished stay done.' }); render(); toast('Lab reset to its starting state'); say('Lab reset. Every file is back to its starting state.'); $('#tcmd').focus(); });
 }
 function taskInner(t, i, ok) {
   const next = L.tasks.findIndex((x, k) => k > i && !S.tasks[x.id]), any = next >= 0 ? next : L.tasks.findIndex(x => !S.tasks[x.id]);
@@ -1173,7 +1175,7 @@ function rFix(m) {
   mountTerm(lab, () => {
     if (lab.inspect) $('#viz').innerHTML = vizHTML(lab);
     if (!S.fix[f.id] && f.check(lab.sys)) { S.fix[f.id] = true; save(); drawNav(); $('#fixok').innerHTML = fixDone(f, i); $$('.step')[i].classList.add('ok'); $$('.step')[i].querySelector('b').textContent = '✓'; say('Ticket closed. ' + f.done); }
-  }, () => { FIX[f.id] = Object.assign(newLab(f.spec), { inspect: lab.inspect }); render(); toast('Ticket reset to the broken state'); $('#tcmd').focus(); });
+  }, () => { FIX[f.id] = Object.assign(newLab(f.spec), { inspect: lab.inspect }); FIX[f.id].log.push({ c: 'ok', t: '✓ Ticket reset. The system is back to its broken starting state.' }); render(); toast('Ticket reset to the broken state'); say('Ticket reset.'); $('#tcmd').focus(); });
   $('[data-act=inspect]').onclick = () => { lab.inspect = !lab.inspect; render(); $('[data-act=inspect]').focus(); };
 }
 function fixDone(f, i) {
@@ -1330,7 +1332,11 @@ document.addEventListener('click', e => {
     say(it.opts[i].ok ? 'Correct. ' + (it.opts[i].why || '') : 'Not quite. ' + (it.opts[i].why || ''));
     return;
   }
-  if (b.id === 'resetAll') { if (confirm('Clear all your progress in this chapter?')) { S = blank(); TRY = null; for (const k in FIX) delete FIX[k]; Q.view = 'start'; save(); render(); toast('Chapter progress cleared'); } }
+  if (b.id === 'resetAll') {
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to clear all progress'; b.classList.add('armed'); clearTimeout(b.t); b.t = setTimeout(() => { delete b.dataset.armed; b.textContent = 'Start this chapter over'; b.classList.remove('armed'); }, 5000); return; }
+    clearTimeout(b.t); delete b.dataset.armed; b.textContent = 'Start this chapter over'; b.classList.remove('armed');
+    S = blank(); TRY = null; for (const k in FIX) delete FIX[k]; Q.view = 'start'; save(); render(); drawNav(); toast('Chapter progress cleared'); say('Chapter progress cleared.');
+  }
 });
 const hm = location.hash.match(/^#(mission|learn|try|fix|check|ref)(?:-(\d+))?$/);
 if (hm) { S.sec = hm[1]; if (hm[2] != null) { if (hm[1] === 'learn') S.ls = +hm[2]; if (hm[1] === 'try') S.ti = +hm[2]; if (hm[1] === 'fix') S.fi = +hm[2]; } }
