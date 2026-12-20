@@ -227,6 +227,45 @@ main{flex:1;display:flex;flex-direction:column;height:100%;background:#fff;outli
 .cronf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cronf .field span{font:700 10.5px var(--hd);text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
 .plegend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;color:var(--ink2);margin-top:4px}.plegend b{font-family:var(--mono)}
 h1:focus:not(:focus-visible){outline:none}.top h1:focus-visible{outline-offset:3px}
+.ftree{display:flex;flex-direction:column;gap:1px;font-size:12px}
+.fr{display:grid;grid-template-columns:20px minmax(0,1fr) 62px 34px;align-items:center;gap:6px;padding:0 6px;border-radius:6px;border:1.5px solid transparent;min-height:21px}
+.fr.hd{font:800 10.5px var(--hd);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);min-height:18px}
+.fr .fn{font:600 12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .fn i{font-style:normal;color:#98a2b3;margin-right:3px}
+.fr .fn .to{font-weight:500;color:#175cd3}.fr .fn .brk{font-weight:700;color:#b42318}
+.fr .fi{font:12px var(--mono);text-align:right;color:var(--ink2)}.fr .fl{font:12px var(--mono);text-align:center}
+.fr .ft{font:700 11px var(--mono);border-radius:5px;text-align:center;background:#f2f4f7;color:#344054}
+.fr .ft.td{background:#dceafb;color:#1849a9}.fr .ft.tl{background:#e0eaff;color:#3538cd}.fr .ft.tb,.fr .ft.tc{background:#fdead7;color:#93370d}
+.fr.here{background:#f0f9ff}.fr.new{border-color:#12b76a;background:#f6fef9}.fr.chg{border-color:#f79009;background:#fffcf5}
+.fr.foc .fn{text-decoration:underline;text-underline-offset:3px}
+.fr .tag{font:700 10px var(--hd);background:#fff;border:1px solid #d0d5dd;border-radius:999px;padding:0 5px;margin-left:3px;color:#344054;display:inline-block}
+.fmore{font-size:12px;color:var(--ink2);padding:2px 8px}.fhs{background:#f8fafc;border:1px solid #eaecf0;border-radius:8px;padding:6px 9px}
+.inode{margin-top:10px}.imap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.imap .nms{display:flex;flex-direction:column;gap:3px}.imap .nm{font:600 12px var(--mono);background:#fff;border:1.5px solid #d0d5dd;border-radius:7px;padding:2px 7px;word-break:break-all}
+.imap .ar{font-weight:800;color:#667085}.imap .ino{font:700 12px var(--mono);background:#ecfdf3;border:1.5px solid #12b76a;border-radius:8px;padding:4px 9px;display:flex;flex-direction:column}
+.imap .ino small{font:500 11px var(--bd,inherit);color:#344054}.imap .ino.brk{background:#fef3f2;border-color:#f04438;color:#912018}
+.fhsg{display:flex;flex-wrap:wrap;gap:6px}.globl{list-style:none;margin:10px 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:13px}.globl li{color:#667085}.globl li.hit{color:#101828;font-weight:600}.globl li.hit b{color:#067647}
+.fbg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fbg select{font:14px var(--bd,inherit);padding:6px 8px;border:1.5px solid #d0d5dd;border-radius:8px;background:#fff}
+.inode .imap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.inode .imap .nm{word-break:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inode .imap .nms{min-width:0}
+.fr .tag.tn{border-color:#12b76a;color:#067647}.fr .tag.tc{border-color:#f79009;color:#93370d}
+.atab{display:flex;flex-direction:column;gap:1px;font-size:12px}
+.ar0{display:grid;grid-template-columns:minmax(0,1.3fr) 50px minmax(0,1.2fr) 52px 92px;align-items:center;gap:6px;padding:2px 6px;border-radius:6px;border:1.5px solid transparent;min-height:24px}
+.ar0.hd{font:800 10.5px var(--hd);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);min-height:18px}
+.ar0 .an{font:700 12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ar0 .au{font:12px var(--mono);line-height:1.1}.ar0 .au small{display:block;font:10px var(--bd,inherit);color:var(--ink2)}
+.ar0 .ag,.ar0 .as{font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar0.new{border-color:#12b76a;background:#f6fef9}.ar0.chg{border-color:#f79009;background:#fffcf5}.ar0.foc .an{text-decoration:underline;text-underline-offset:3px}
+.ar0 .tag{font:700 10px var(--hd);background:#fff;border:1px solid #d0d5dd;border-radius:999px;padding:0 5px;margin-left:2px;display:inline-block}
+.ar0 .tag.tn{border-color:#12b76a;color:#067647}.ar0 .tag.tc{border-color:#f79009;color:#93370d}
+.pw{font:700 11px var(--hd);border-radius:999px;padding:1px 7px;display:inline-block;white-space:nowrap}
+.pw.ok{background:#dcfae6;color:#067647}.pw.lk{background:#fee4e2;color:#b42318}.pw.exp{background:#fee4e2;color:#b42318}.pw.np{background:#f2f4f7;color:#344054}.pw.mc{background:#fef0c7;color:#93370d}
+.pfields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}.pfields span{font:12px var(--mono);background:#f8fafc;border:1px solid #eaecf0;border-radius:6px;padding:3px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfields small{display:block;font:700 10px var(--hd);color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.srules{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px}.srules li{background:#f8fafc;border:1px solid #eaecf0;border-radius:6px;padding:4px 7px}.srules small{float:right;color:var(--ink2)}.vtxt.bad{color:#b42318}
+.fxline{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:10px 0 8px;font:13px var(--mono)}.fxline>span[aria-hidden]{color:#98a2b3}.fxf{font:13px var(--mono);border:1.5px solid #d0d5dd;background:#fff;border-radius:6px;padding:2px 6px;cursor:pointer;color:#101828;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}span.fxf{cursor:default}.fxf.on{border-color:var(--ac,#7c3aed);background:#f4f3ff;font-weight:700}
+.ar0 .au small{display:inline;font-size:10px}.ar0{min-height:22px;padding:1px 6px}
+.pfields{grid-template-columns:repeat(6,minmax(0,1fr))}.pfields span{font-size:11.5px;padding:2px 5px}.pf0,.pf3,.pf4,.pf5,.pf6{grid-column:span 2}.pf1,.pf2{grid-column:span 1}
+.cmdcols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}.cmdcols .cmdtab td{padding:5px 8px;font-size:13px;vertical-align:top}.cmdcols .cmdtab td:first-child{width:50%;font-size:12.5px}.cmdcols .cmdtab .grp th{text-align:left;font:800 11px var(--hd);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:10px 8px 4px;border-bottom:1px solid #eaecf0}
+.cmdcols .cmdtab td:first-child{white-space:normal;width:56%;word-break:break-word}
+.pfields span{white-space:normal;word-break:break-all;text-overflow:clip}
 
 </style>
 </head>
@@ -249,31 +288,32 @@ h1:focus:not(:focus-visible){outline:none}.top h1:focus-visible{outline-offset:3
 /* Linux+ Labs shell simulator: a small virtual system that follows real Linux permission rules.
    Output follows GNU coreutils / bash wording. Commands it does not model say so instead of faking output. */
 const Shell = (() => {
-const PLUG = { init: [], cmd: [], after: [] };
+const PLUG = { init: [], cmd: [], after: [], sudo: null };
 const OLD = 'Dec 18 09:14', NEW = 'Dec 20 10:02';
 const KNOWN = 'vi vim nano less more head tail grep find awk sed sort uniq wc cut tr ln cp mv file which man tar ps top kill systemctl journalctl ip ss ping dnf yum apt rpm dpkg mount umount lsblk df du free passwd useradd usermod userdel groupadd chcon restorecon ls -Z'.split(' ');
 
 function modeStr(n) {
   const m = n.mode, r = (b, c) => (m & b) ? c : '-';
-  let s = (n.type === 'd' ? 'd' : '-') + r(0o400, 'r') + r(0o200, 'w');
+  let s = ({ d: 'd', l: 'l', b: 'b', c: 'c', p: 'p', s: 's' }[n.type] || '-') + r(0o400, 'r') + r(0o200, 'w');
   s += (m & 0o4000) ? ((m & 0o100) ? 's' : 'S') : r(0o100, 'x');
   s += r(0o40, 'r') + r(0o20, 'w') + ((m & 0o2000) ? ((m & 0o10) ? 's' : 'S') : r(0o10, 'x'));
   s += r(0o4, 'r') + r(0o2, 'w') + ((m & 0o1000) ? ((m & 0o1) ? 't' : 'T') : r(0o1, 'x'));
   return s + (n.acl ? '+' : '');
 }
+const typeName = n => ({ d: 'directory', l: 'symbolic link', b: 'block special file', c: 'character special file', p: 'fifo', s: 'socket' }[n.type] || (n.size ? 'regular file' : 'regular empty file'));
 const rwx = p => (p & 4 ? 'r' : '-') + (p & 2 ? 'w' : '-') + (p & 1 ? 'x' : '-');
 const oct = (m, w = 4) => (m & 0o7777).toString(8).padStart(w, '0');
 
 function tokenize(line) {
-  const out = []; let cur = '', q = null, has = false;
+  const out = []; let cur = '', q = null, has = false, quoted = false; out.q = [];
   for (const ch of line) {
     if (q) { if (ch === q) q = null; else cur += ch; continue; }
-    if (ch === '"' || ch === "'") { q = ch; has = true; continue; }
-    if (/\s/.test(ch)) { if (cur || has) out.push(cur); cur = ''; has = false; continue; }
+    if (ch === '"' || ch === "'") { q = ch; has = true; quoted = true; continue; }
+    if (/\s/.test(ch)) { if (cur || has) { out.push(cur); out.q.push(quoted); } cur = ''; has = false; quoted = false; continue; }
     cur += ch;
   }
   if (q) return null;
-  if (cur || has) out.push(cur);
+  if (cur || has) { out.push(cur); out.q.push(quoted); }
   return out;
 }
 
@@ -283,35 +323,54 @@ class Sys {
     this.gids = Object.assign({ root: 0, wheel: 10 }, spec.gids || {});
     this.login = spec.user || 'student'; this.user = this.login; this.stack = [];
     this.umask = spec.umask ?? 0o002; this.seq = 0; this.umaskAt = -1;
-    this.fs = {}; this.add('/', { t: 'd', m: 0o755 });
+    this.ino = 2; this.fs = {}; this.add('/', { t: 'd', m: 0o755, ino: 128 });
     for (const [p, f] of Object.entries(spec.files || {})) this.add(p, f);
-    this.cwd = spec.cwd || this.home(this.user);
+    this.cwd = spec.cwd || this.home(this.user); this.oldpwd = null;
     this.focus = spec.focus || null; this.help = spec.help || null; this.mode = null; this.notices = [];
     for (const f of PLUG.init) f(this, spec);
   }
-  home(u) { return u === 'root' ? '/root' : '/home/' + u; }
+  home(u) { const x = this.users[u]; return x && x.home ? x.home : u === 'root' ? '/root' : '/home/' + u; }
   node(t, f) {
     const type = f.t || 'f';
-    return { type, mode: f.m ?? (type === 'd' ? 0o755 : 0o644), owner: f.o || 'root', group: f.g || f.o || 'root',
-      acl: f.acl ? JSON.parse(JSON.stringify(f.acl)) : null, attr: f.a || '', content: f.c || '',
-      size: type === 'd' ? 4096 : (f.s ?? (f.c || '').length), run: f.run || null, proc: f.proc || null, date: f.date || OLD };
+    const ino = f.ino || (this.ino < 1000 ? 1048576 + this.ino++ * 7 : this.ino++);
+    return { type, ino, mode: type === 'l' ? 0o777 : f.m ?? (type === 'd' ? 0o755 : 0o644), owner: f.o || 'root', group: f.g || f.o || 'root',
+      acl: f.acl ? JSON.parse(JSON.stringify(f.acl)) : null, attr: f.a || '', content: f.c || '', to: f.to || null, dev: f.dev || null, magic: f.magic || null,
+      size: type === 'd' ? 4096 : type === 'l' ? (f.to || '').length : /^[bc]$/.test(type) ? 0 : (f.s ?? (f.c ? f.c.length + 1 : 0)), run: f.run || null, proc: f.proc || null, date: f.date || OLD };
   }
   add(p, f) {
     const parts = p.split('/').filter(Boolean); let cur = '';
     for (let i = 0; i < parts.length - 1; i++) { cur += '/' + parts[i]; if (!this.fs[cur]) this.fs[cur] = this.node(null, { t: 'd', m: 0o755 }); }
-    this.fs['/' + parts.join('/')] = this.node(null, f);
+    this.fs['/' + parts.join('/')] = f.hard ? this.fs[f.hard] : this.node(null, f);
   }
   groupsOf(u) { return (this.users[u] || {}).groups || []; }
   uid(u) { return (this.users[u] || {}).uid ?? 1000; }
   gid(g) { return this.gids[g] ?? 1000; }
   path(p) {
-    if (p == null || p === '') return this.cwd;
+    if (p == null || p === '') return this.deref(this.dirs(this.cwd));
+    if (/(^|\/)\.{0,2}$/.test(p)) return this.deref(this.path0(p));
+    return this.path0(p);
+  }
+  path0(p) {
     if (p === '~' || p.startsWith('~/')) p = this.home(this.user) + p.slice(1);
     if (!p.startsWith('/')) p = (this.cwd === '/' ? '' : this.cwd) + '/' + p;
     const out = [];
     for (const s of p.split('/')) { if (!s || s === '.') continue; if (s === '..') out.pop(); else out.push(s); }
-    return '/' + out.join('/');
+    return this.dirs('/' + out.join('/'));
   }
+  /* follow symbolic links in every component except the last (the shell's view of a path) */
+  dirs(p, depth = 0) {
+    const parts = p.split('/').filter(Boolean); let cur = '';
+    for (let i = 0; i < parts.length - 1; i++) {
+      cur += '/' + parts[i]; const n = this.fs[cur];
+      if (n && n.type === 'l' && depth < 8) { const t = n.to.startsWith('/') ? n.to : (this.parent(cur) === '/' ? '' : this.parent(cur)) + '/' + n.to; return this.dirs(this.norm(t + '/' + parts.slice(i + 1).join('/')), depth + 1); }
+    }
+    return p;
+  }
+  norm(p) { const out = []; for (const s of p.split('/')) { if (!s || s === '.') continue; if (s === '..') out.pop(); else out.push(s); } return '/' + out.join('/'); }
+  /* follow a final symbolic link (as cat, cd and chmod do) */
+  deref(p) { for (let i = 0; i < 8; i++) { const n = this.fs[p]; if (!n || n.type !== 'l') return p; const t = n.to.startsWith('/') ? n.to : (this.parent(p) === '/' ? '' : this.parent(p)) + '/' + n.to; p = this.dirs(this.norm(t)); } return p; }
+  nlink(p, n = this.fs[p]) { if (!n) return 0; if (n.type === 'd') return 2 + this.kids(p).filter(k => this.fs[k].type === 'd').length; let c = 0; for (const v of Object.values(this.fs)) if (v === n) c++; return c; }
+  pathsOf(n) { return Object.keys(this.fs).filter(k => this.fs[k] === n); }
   parent(p) { const i = p.lastIndexOf('/'); return i <= 0 ? '/' : p.slice(0, i); }
   base(p) { return p === '/' ? '/' : p.split('/').pop(); }
   kids(p) { const pre = p === '/' ? '/' : p + '/'; return Object.keys(this.fs).filter(k => k !== p && k.startsWith(pre) && !k.slice(pre.length).includes('/')).sort((a, b) => this.base(a).replace(/^\./, '').localeCompare(this.base(b).replace(/^\./, ''))); }
@@ -329,13 +388,15 @@ class Sys {
     return !!(m & bit);
   }
   reach(p, u = this.user) { let cur = ''; const parts = p.split('/').filter(Boolean); for (let i = 0; i < parts.length - 1; i++) { cur += '/' + parts[i]; if (!this.can(cur, 1, u)) return false; } return true; }
-  lsLine(n, name, w) {
-    return [modeStr(n).padEnd(w.m), String(n.type === 'd' ? 2 : 1).padStart(w.l), n.owner.padEnd(w.o), n.group.padEnd(w.g), String(n.size).padStart(w.s), n.date, name].join(' ');
+  sizeStr(n, h) { if (n.dev) return `${n.dev[0]}, ${String(n.dev[1]).padStart(3)}`; if (!h || n.size < 1024) return String(n.size); const u = ['K', 'M', 'G', 'T']; let v = n.size, i = -1; while (v >= 1024 && i < 3) { v /= 1024; i++; } return (v < 10 ? (Math.ceil(v * 10) / 10).toFixed(1) : Math.ceil(v)) + u[i]; }
+  lsLine(n, name, w, p, o = {}) {
+    const lk = p ? this.nlink(p, n) : (n.type === 'd' ? 2 : 1);
+    return (o.i ? String(n.ino).padStart(w.i) + ' ' : '') + [modeStr(n).padEnd(w.m), String(lk).padStart(w.l), n.owner.padEnd(w.o), n.group.padEnd(w.g), this.sizeStr(n, o.h).padStart(w.s), n.date, n.type === 'l' ? `${name} -> ${n.to}` : name].join(' ');
   }
-  lsBlock(entries) {
-    const w = { m: 10, l: 1, o: 1, g: 1, s: 1 };
-    for (const [n] of entries) { w.m = Math.max(w.m, modeStr(n).length); w.o = Math.max(w.o, n.owner.length); w.g = Math.max(w.g, n.group.length); w.s = Math.max(w.s, String(n.size).length); }
-    return entries.map(([n, name]) => this.lsLine(n, name, w));
+  lsBlock(entries, o = {}) {
+    const w = { m: 10, l: 1, o: 1, g: 1, s: 1, i: 1 };
+    for (const [n, , p] of entries) { w.m = Math.max(w.m, modeStr(n).length); w.o = Math.max(w.o, n.owner.length); w.g = Math.max(w.g, n.group.length); w.s = Math.max(w.s, this.sizeStr(n, o.h).length); w.l = Math.max(w.l, String(p ? this.nlink(p, n) : 2).length); w.i = Math.max(w.i, String(n.ino).length); }
+    return entries.map(([n, name, p]) => this.lsLine(n, name, w, p, o));
   }
   newMode(isDir, parent) {
     let m = (isDir ? 0o777 : 0o666) & ~this.umask;
@@ -385,6 +446,16 @@ function applyMode(spec, n, umask) {
 }
 function parsePerm(s) { if (/^[0-7]$/.test(s)) return +s; if (!/^[rwx-]{0,3}$/.test(s)) return null; return (s.includes('r') ? 4 : 0) | (s.includes('w') ? 2 : 0) | (s.includes('x') ? 1 : 0); }
 
+/* bash pathname expansion: * ? [ ] in the last path component; no match leaves the word unchanged */
+function glob(sys, w) {
+  const i = w.lastIndexOf('/'), dir = i >= 0 ? w.slice(0, i + 1) : '', pat = w.slice(i + 1);
+  if (/[*?[]/.test(dir) || !pat) return [];
+  const re = new RegExp('^' + pat.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]').replace(/\[!/g, '[^') + '$');
+  const dp = sys.deref(sys.path(dir || '.')), dn = sys.fs[dp];
+  if (!dn || dn.type !== 'd' || !sys.can(dp, 4) || !sys.reach(dp)) return [];
+  return sys.kids(dp).map(k => sys.base(k)).filter(b => re.test(b) && (pat.startsWith('.') || !b.startsWith('.'))).sort().map(b => dir + b);
+}
+
 /* run one command line; returns {out:[lines], err:bool, ev} */
 function exec(sys, line) {
   const res = { out: [], errs: [], infos: [], err: false, ev: { line, cmd: '', argv: [], user: sys.user, paths: [] } };
@@ -403,12 +474,15 @@ function exec(sys, line) {
   let t = tokenize(line.replace(/\$(HOME|USER|PWD)\b|\$\{(HOME|USER|PWD)\}/g, (m, a, b) => ({ HOME: sys.home(sys.user), USER: sys.user, PWD: sys.cwd }[a || b])).trim());
   if (t === null) { fail('bash: unexpected EOF while looking for matching quote'); return res; }
   if (!t.length) return res;
-  t = t.map(x => x === '~' || x.startsWith('~/') ? sys.home(sys.user) + x.slice(1) : x);
+  const qd = t.q || []; t = t.map(x => x === '~' || x.startsWith('~/') ? sys.home(sys.user) + x.slice(1) : x);
+  if (sys.glob !== false) { const g = []; t.forEach((x, i) => { if (i > 0 && !qd[i] && /[*?[]/.test(x)) { const m = glob(sys, x); if (m.length) { g.push(...m); return; } } g.push(x); }); t = g; }
+  let quiet = false; { const k = t.findIndex(x => /^2>/.test(x)); if (k >= 0) { const tgt = t[k] === '2>' ? t[k + 1] : t[k].slice(2); if (tgt !== '/dev/null' && tgt !== '&1') { fail('This lab sends error output (2>) only to /dev/null.'); return res; } quiet = tgt === '/dev/null'; t.splice(k, t[k] === '2>' ? 2 : 1); } }
   let redir = null, ri = t.findIndex(x => x === '>' || x === '>>');
   if (ri < 0) { const k = t.findIndex(x => /^>>?\S/.test(x)); if (k >= 0) { const g = t[k].match(/^(>>?)(.*)$/); t.splice(k, 1, g[1], g[2]); ri = k; } }
   if (ri >= 0) { redir = { app: t[ri] === '>>', file: t[ri + 1] }; t = t.slice(0, ri); if (!redir.file) { fail("bash: syntax error near unexpected token `newline'"); return res; } }
   let user = sys.user;
-  if (t[0] === 'sudo') {
+  if (t[0] === 'sudo' && PLUG.sudo) { const r = PLUG.sudo(sys, t.slice(1), { say, fail, res }); if (!r) { finish(sys, res); return res; } t = r.t; user = r.user; }
+  else if (t[0] === 'sudo') {
     if (!sys.groupsOf(sys.user).some(g => g === 'wheel' || g === 'sudo') && sys.user !== 'root') { fail(`${sys.user} is not in the sudoers file.`); return res; }
     t = t.slice(1); user = 'root';
     if (t[0] === '-u') { user = t[1]; t = t.slice(2); if (!sys.users[user]) { fail(`sudo: unknown user ${user}`); return res; } }
@@ -420,11 +494,13 @@ function exec(sys, line) {
   const me = sys.user; sys.user = user;
   sys.bg = bg;
   try { run(sys, cmd, a, say, fail, res); } finally { if (sys.user === user) sys.user = me; sys.bg = false; sys.pipes = []; }
-  if (pipes.length && !res.err) res.out = pipeOut(res.out, pipes);
-  if (redir && !res.err) {
-    const p = sys.path(redir.file), n = sys.fs[p];
-    const body = res.out.join('\n'); res.out = [];
-    if (n && n.type === 'd') fail(`bash: ${redir.file}: Is a directory`);
+  if (quiet && res.errs.length) { const drop = new Set(res.errs); res.out = res.out.filter((_, i) => !drop.has(i)); res.infos = (res.infos || []).map(i => i - res.errs.filter(e => e < i).length); res.errs = []; res.err = false; res.ev.quiet = true; }
+  if (pipes.length && !res.err) res.out = pipeOut(res.out.filter((_, i) => !res.errs.includes(i)), pipes);
+  if (redir) {
+    const p = sys.deref(sys.path(redir.file)), n = sys.fs[p];
+    const errLines = res.errs.map(i => res.out[i]), body = res.out.filter((_, i) => !res.errs.includes(i)).join('\n'); res.out = errLines; res.errs = errLines.map((_, i) => i);
+    if (n && n.type === 'c') { res.ev.paths.push(p); }
+    else if (n && n.type === 'd') fail(`bash: ${redir.file}: Is a directory`);
     else if (n && n.attr.includes('i')) fail(`bash: ${redir.file}: Operation not permitted`);
     else if (n && n.attr.includes('a') && !redir.app) fail(`bash: ${redir.file}: Operation not permitted`);
     else if (n ? !(sys.reach(p) && sys.can(p, 2)) : !(sys.fs[sys.parent(p)] && sys.can(sys.parent(p), 2) && sys.can(sys.parent(p), 1))) fail(`bash: ${redir.file}: ${sys.fs[sys.parent(p)] ? 'Permission denied' : 'No such file or directory'}`);
@@ -461,35 +537,40 @@ function run(sys, cmd, a, say, fail, res) {
     case 'help': if (sys.help) { sys.help.forEach(say); return; } say('Commands in this lab: ls [-l -a -d], cd, pwd, cat, touch, mkdir, rm, echo, chmod, chown, chgrp,');
       say('umask, stat, id, groups, whoami, su, exit, sudo, getfacl, setfacl, lsattr, chattr, ./script, history, clear'); return;
     case 'cd': {
-      const p = P(a[0] || '~'), n = F(p);
+      if (a[0] === '-') { if (!sys.oldpwd) return fail('bash: cd: OLDPWD not set'); a = [sys.oldpwd]; say(sys.oldpwd); }
+      const lp = a[0] === undefined ? sys.home(sys.user) : sys.norm(a[0].startsWith('/') ? a[0] : (sys.cwd === '/' ? '' : sys.cwd) + '/' + a[0]);
+      const p = sys.deref(P(a[0] || '~')), n = F(p);
       if (!n) return fail(`bash: cd: ${a[0]}: No such file or directory`);
       if (n.type !== 'd') return fail(`bash: cd: ${a[0]}: Not a directory`);
       if (!sys.reach(p) || !sys.can(p, 1)) return fail(`bash: cd: ${a[0]}: Permission denied`);
-      sys.cwd = p; note(p); return;
+      sys.oldpwd = sys.cwd; sys.cwd = F(lp) || Object.keys(sys.fs).some(k => k === lp) ? lp : (sys.fs[sys.dirs(lp)] ? lp : p); res.ev.cd = p; note(p); return;
     }
     case 'ls': {
-      const [f, rest] = flags(a); const args = rest.length ? rest : ['.'];
-      const files = [], dirs = [];
-      for (const x of args) { const p = P(x), n = F(p); if (!n || !sys.reach(p)) { missing('ls', x); continue; } note(p); (n.type === 'd' && !f.has('d') ? dirs : files).push([p, x]); }
-      if (files.length) { if (f.has('l')) sys.lsBlock(files.map(([p, x]) => [F(p), x])).forEach(say); else say(files.map(x => x[1]).join('  ')); }
+      const [f, rest] = flags(a); const args = rest.length ? rest : ['.'], lo = { i: f.has('i'), h: f.has('h') };
+      if (f.has('--almost-all')) f.add('A'); if (f.has('A') || f.has('--all')) f.add('a');
+      const files = [], dirs = [], ip = (n) => f.has('i') && !f.has('l') ? n.ino + ' ' : '';
+      for (const x of args) { let p = P(x), n = F(p); if (!n || !sys.reach(p)) { missing('ls', x); continue; } if (n.type === 'l' && !f.has('d') && (!f.has('l') || x.endsWith('/'))) { const q = sys.deref(p); if (F(q) && F(q).type === 'd') { p = q; n = F(q); } } note(p); (n.type === 'd' && !f.has('d') ? dirs : files).push([p, x]); }
+      if (files.length) { if (f.has('l')) sys.lsBlock(files.map(([p, x]) => [F(p), x, p]), lo).forEach(say); else say(files.map(([p, x]) => ip(F(p)) + x).join('  ')); }
+      if (f.has('R')) { const all = []; const walk = (p, x) => { all.push([p, x]); sys.kids(p).filter(k => F(k).type === 'd' && (f.has('a') || !sys.base(k).startsWith('.'))).forEach(k => walk(k, (x === '.' ? '.' : x.replace(/\/$/, '')) + '/' + sys.base(k))); }; dirs.forEach(([p, x]) => walk(p, x)); dirs.length = 0; dirs.push(...all); }
       dirs.forEach(([p, x], i) => {
-        if (args.length > 1) { if (files.length || i) say(''); say(x + ':'); }
+        if (args.length > 1 || f.has('R')) { if (files.length || i) say(''); say(x + ':'); }
         if (!sys.can(p, 4)) return fail(`ls: cannot open directory '${x}': Permission denied`);
         if (f.has('l') && !sys.can(p, 1)) { const ks = sys.kids(p).filter(k => f.has('a') || !sys.base(k).startsWith('.')); ks.forEach(k => fail(`ls: cannot access '${x.replace(/\/$/, '')}/${sys.base(k)}': Permission denied`)); say('total 0'); ks.forEach(k => say(`${F(k).type === 'd' ? 'd' : '-'}????????? ? ? ? ?            ? ${sys.base(k)}`)); return; }
         let ks = sys.kids(p).filter(k => f.has('a') || !sys.base(k).startsWith('.')).map(k => [F(k), sys.base(k)]);
-        if (f.has('a')) ks = [[F(p), '.'], [F(sys.parent(p)), '..'], ...ks];
-        if (f.has('l')) { say('total ' + ks.reduce((s, [n]) => s + (n.type === 'd' ? 4 : n.size ? 4 * Math.ceil(n.size / 4096) : 0), 0)); sys.lsBlock(ks).forEach(say); }
-        else if (ks.length) say(ks.map(k => k[1]).join('  '));
+        ks = ks.map(([n, b]) => [n, b, (p === '/' ? '' : p) + '/' + b]);
+        if (f.has('a') && !f.has('A')) ks = [[F(p), '.', p], [F(sys.parent(p)), '..', sys.parent(p)], ...ks];
+        if (f.has('l')) { const tk = ks.reduce((s, [n]) => s + (n.type === 'd' ? 4 : n.size && /^[f]$/.test(n.type) ? 4 * Math.ceil(n.size / 4096) : 0), 0); say('total ' + (lo.h && tk ? sys.sizeStr({ size: tk * 1024 }, true) : tk)); sys.lsBlock(ks, lo).forEach(say); }
+        else if (ks.length) say(ks.map(k => ip(k[0]) + k[1]).join('  '));
       });
       return;
     }
-    case 'cat': for (const x of a) { const p = P(x), n = F(p); if (!n) { fail(`cat: ${x}: No such file or directory`); continue; } if (n.type === 'd') { fail(`cat: ${x}: Is a directory`); continue; } if (!sys.reach(p) || !sys.can(p, 4)) { fail(`cat: ${x}: Permission denied`); continue; } note(p); if (n.content) n.content.split('\n').forEach(say); } return;
+    case 'cat': for (const x of a) { const p = sys.deref(P(x)), n = F(p); if (!n) { fail(`cat: ${x}: No such file or directory`); continue; } if (n.type === 'd') { fail(`cat: ${x}: Is a directory`); continue; } if (!sys.reach(p) || !sys.can(p, 4)) { fail(`cat: ${x}: Permission denied`); continue; } note(p); if (n.content) n.content.split('\n').forEach(say); } return;
     case 'echo': say(a.join(' ')); return;
     case 'touch': case 'mkdir': {
       const [f, rest] = flags(a); if (!rest.length) return fail(`${cmd}: missing operand`);
       for (const x of rest) {
-        const p = P(x), par = sys.parent(p);
-        if (F(p)) { if (cmd === 'mkdir' && !f.has('p')) fail(`mkdir: cannot create directory '${x}': File exists`); else note(p); continue; }
+        const p = cmd === 'touch' ? sys.deref(P(x)) : P(x), par = sys.parent(p);
+        if (F(p)) { if (cmd === 'mkdir' && !f.has('p')) fail(`mkdir: cannot create directory '${x}': File exists`); else { if (cmd === 'touch' && sys.can(p, 2)) F(p).date = NEW; note(p); } continue; }
         if (!F(par)) { if (cmd === 'mkdir' && f.has('p')) { const parts = p.split('/').filter(Boolean); let c = ''; for (const s of parts) { c += '/' + s; if (!F(c)) { if (!sys.can(sys.parent(c), 2)) return fail(`mkdir: cannot create directory '${x}': Permission denied`); sys.create(c, true); } } note(p); continue; } fail(cmd === 'touch' ? `touch: cannot touch '${x}': No such file or directory` : `mkdir: cannot create directory '${x}': No such file or directory`); continue; }
         if (!sys.reach(p) || !sys.can(par, 2) || !sys.can(par, 1)) { fail(cmd === 'touch' ? `touch: cannot touch '${x}': Permission denied` : `mkdir: cannot create directory '${x}': Permission denied`); continue; }
         sys.create(p, cmd === 'mkdir'); note(p);
@@ -502,11 +583,12 @@ function run(sys, cmd, a, say, fail, res) {
         const p = P(x), n = F(p), par = sys.parent(p), pn = F(par);
         if (!n) { if (!f.has('f')) fail(cmd === 'rm' ? `rm: cannot remove '${x}': No such file or directory` : `rmdir: failed to remove '${x}': No such file or directory`); continue; }
         if (cmd === 'rm' && n.type === 'd' && !f.has('r') && !f.has('R')) { fail(`rm: cannot remove '${x}': Is a directory`); continue; }
+        if (cmd === 'rmdir' && n.type !== 'd') { fail(`rmdir: failed to remove '${x}': Not a directory`); continue; }
         if (cmd === 'rmdir' && sys.kids(p).length) { fail(`rmdir: failed to remove '${x}': Directory not empty`); continue; }
         if (n.attr.includes('i') || n.attr.includes('a')) { fail(`${cmd === 'rm' ? 'rm: cannot remove' : 'rmdir: failed to remove'} '${x}': Operation not permitted`); continue; }
         if (!sys.reach(p) || !sys.can(par, 2) || !sys.can(par, 1)) { fail(`${cmd === 'rm' ? 'rm: cannot remove' : 'rmdir: failed to remove'} '${x}': Permission denied`); continue; }
         if ((pn.mode & 0o1000) && sys.user !== 'root' && n.owner !== sys.user && pn.owner !== sys.user) { fail(`${cmd === 'rm' ? 'rm: cannot remove' : 'rmdir: failed to remove'} '${x}': Operation not permitted`); continue; }
-        for (const k of Object.keys(sys.fs)) if (k === p || k.startsWith(p + '/')) delete sys.fs[k];
+        for (const k of Object.keys(sys.fs)) if (k === p || (n.type === 'd' && k.startsWith(p + '/'))) delete sys.fs[k];
         note(par); res.ev.removed = p;
       }
       return;
@@ -516,7 +598,7 @@ function run(sys, cmd, a, say, fail, res) {
       if (!spec) return fail("chmod: missing operand");
       if (!files.length) return fail(`chmod: missing operand after '${spec}'`);
       for (const x of files) {
-        const p = P(x), n = F(p);
+        const p = sys.deref(P(x)), n = F(p);
         if (!n || !sys.reach(p)) { missing('chmod', x); continue; }
         const targets = f.has('R') ? Object.keys(sys.fs).filter(k => k === p || k.startsWith(p + '/')) : [p];
         for (const q of targets) {
@@ -580,16 +662,20 @@ function run(sys, cmd, a, say, fail, res) {
       const [u, c] = sys.stack.pop(); sys.user = u; sys.cwd = c; res.keepUser = true; return;
     }
     case 'stat': {
-      const fm = a[0] === '-c' ? a[1] : (a[0] || '').startsWith('--format=') ? a[0].slice(9) : null;
-      const files = fm != null ? a.slice(a[0] === '-c' ? 2 : 1) : a;
+      let L = a.includes('-L') || a.includes('--dereference'); const b = a.filter(x => x !== '-L' && x !== '--dereference');
+      const fm = b[0] === '-c' ? b[1] : (b[0] || '').startsWith('--format=') ? b[0].slice(9) : null;
+      const files = fm != null ? b.slice(b[0] === '-c' ? 2 : 1) : b;
       if (!files.length) return fail('stat: missing operand');
       for (const x of files) {
-        const p = P(x), n = F(p); if (!n || !sys.reach(p)) { fail(`stat: cannot statx '${x}': ${n ? 'Permission denied' : 'No such file or directory'}`); continue; }
-        note(p);
-        if (fm != null) { say(fm.replace(/%([aAUGnugF])/g, (_, c) => ({ a: (n.mode & 0o7777).toString(8), A: modeStr({ ...n, acl: null }), U: n.owner, G: n.group, n: x, u: sys.uid(n.owner), g: sys.gid(n.group), F: n.type === 'd' ? 'directory' : n.size ? 'regular file' : 'regular empty file' }[c]))); continue; }
-        say(`  File: ${x}`);
-        say(`  Size: ${String(n.size).padEnd(10)}\tBlocks: ${String(n.type === 'd' ? 8 : n.size ? 8 * Math.ceil(n.size / 4096) : 0).padEnd(10)} IO Block: 4096   ${n.type === 'd' ? 'directory' : n.size ? 'regular file' : 'regular empty file'}`);
+        const p = L ? sys.deref(P(x)) : P(x), n = F(p); if (!n || !sys.reach(p)) { fail(`stat: cannot statx '${x}': ${n || F(P(x)) ? (n ? 'Permission denied' : 'No such file or directory') : 'No such file or directory'}`); continue; }
+        note(p); const ty = typeName(n), lk = sys.nlink(p, n), blocks = n.type === 'd' ? 8 : n.type === 'f' && n.size ? 8 * Math.ceil(n.size / 4096) : 0;
+        if (fm != null) { say(fm.replace(/%([aAUGnugFishb])/g, (_, c) => ({ a: (n.mode & 0o7777).toString(8), A: modeStr({ ...n, acl: null }), U: n.owner, G: n.group, n: x, u: sys.uid(n.owner), g: sys.gid(n.group), F: ty, i: n.ino, s: n.size, h: lk, b: blocks }[c]))); continue; }
+        const ts = n.date === OLD ? '2026-12-18 09:14:07.000000000 -0600' : '2026-12-20 10:02:31.000000000 -0600';
+        say(`  File: ${x}${n.type === 'l' ? ' -> ' + n.to : ''}`);
+        say(`  Size: ${String(n.size).padEnd(10)}\tBlocks: ${String(blocks).padEnd(10)} IO Block: 4096   ${ty}`);
+        say(`Device: ${n.dev ? '0,5' : '253,0'}\tInode: ${String(n.ino).padEnd(11)} Links: ${lk}${n.dev ? `     Device type: ${n.dev[0]},${n.dev[1]}` : ''}`);
         say(`Access: (${oct(n.mode)}/${modeStr({ ...n, acl: null })})  Uid: (${String(sys.uid(n.owner)).padStart(5)}/${n.owner.padStart(8)})   Gid: (${String(sys.gid(n.group)).padStart(5)}/${n.group.padStart(8)})`);
+        say(`Access: ${ts}`); say(`Modify: ${ts}`); say(`Change: ${ts}`); say(` Birth: ${ts}`);
       }
       return;
     }
@@ -668,7 +754,7 @@ function run(sys, cmd, a, say, fail, res) {
   fail(`bash: ${cmd}: command not found`);
 }
 
-return { Sys, exec, modeStr, rwx, oct, tokenize, applyMode, flags, PLUG, OLD, NEW };
+return { Sys, exec, modeStr, rwx, oct, tokenize, applyMode, flags, glob, typeName, PLUG, OLD, NEW };
 })();
 if (typeof module !== 'undefined') module.exports = Shell;
 
@@ -1129,7 +1215,11 @@ function rLearn(m) {
       <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div>
       <div class="nav2">${i > 0 ? `<button class="btn" data-ls="${i - 1}">← ${L.learn[i - 1].short}</button>` : ''}${i < L.learn.length - 1 ? `<button class="btn primary" data-ls="${i + 1}">${L.learn[i + 1].short} →</button>` : `<button class="btn primary" data-sec="try">Go to Try it →</button>`}</div></div>
   </div></div>`;
-  if (sc.mount) sc.mount($('#dia'));
+  if (sc.mount) { /* widgets redraw with innerHTML; relay their live text to one persistent region so screen readers announce it */
+    const d = $('#dia'); sc.mount(d); const live = document.createElement('p'); live.className = 'vh'; live.setAttribute('aria-live', 'polite');
+    const sync = () => { d.querySelectorAll('[aria-live]').forEach(x => { if (x !== live) { x.removeAttribute('aria-live'); x.dataset.live = '1'; } }); };
+    sync(); d.appendChild(live);
+    new MutationObserver(() => { sync(); const src = [...d.querySelectorAll('[data-live]')].pop(), t = src ? src.textContent.trim() : ''; if (t && live.textContent !== t) live.textContent = t; }).observe(d, { childList: true, subtree: true }); }
 }
 
 /* ---------- terminal ---------- */
@@ -1146,9 +1236,9 @@ function mountTerm(lab, onEv, onReset) {
   const to = $('#tout'); if (to) { const m = document.createElement('span'); m.textContent = 'x'.repeat(50); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; to.appendChild(m); const cw = m.getBoundingClientRect().width / 50; m.remove(); const cs = getComputedStyle(to); if (cw) lab.sys.cols = Math.max(60, Math.floor((to.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / cw)); }
   const inp = $('#tcmd');
   const runLine = line => {
-    const ps = prompt(lab.sys), ctl = { '\x03': '^C', '\x1a': '^Z', '\x04': '^D' }[line], wasMode = !!lab.sys.mode;
-    lab.log.push({ c: 'ps', t: ctl === '^D' && ps === 'at>' ? 'at> <EOT>' : ctl ? `${ps}${ps ? ' ' : ''}${inp.value}${ctl}` : `${ps}${ps ? ' ' : ''}${line}` }); if (ctl) inp.value = '';
-    if (line.trim()) { lab.hist.push(line); lab.hi = lab.hist.length; }
+    const ps = prompt(lab.sys), ctl = { '\x03': '^C', '\x1a': '^Z', '\x04': '^D' }[line], wasMode = !!lab.sys.mode, secret = !!(lab.sys.mode && lab.sys.mode.secret);
+    lab.log.push({ c: 'ps', t: ctl === '^D' && ps === 'at>' ? 'at> <EOT>' : ctl ? `${ps}${ps ? ' ' : ''}${secret ? '' : inp.value}${ctl}` : secret ? ps : `${ps}${ps ? ' ' : ''}${line}` }); if (ctl) inp.value = '';
+    if (line.trim() && !secret) { lab.hist.push(line); lab.hi = lab.hist.length; }
     const before = snapshot(lab.sys);
     const r = Shell.exec(lab.sys, line);
     if (r.clear) lab.log = [];
@@ -1157,6 +1247,7 @@ function mountTerm(lab, onEv, onReset) {
     lab.last = r.out.join('\n') || '(no output)';
     lab.prev = before;
     paintLog(lab, full); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys);
+    inp.type = lab.sys.mode && lab.sys.mode.secret ? 'password' : 'text'; inp.setAttribute('aria-label', lab.sys.mode && lab.sys.mode.secret ? 'Password (hidden)' : 'Command');
     if (line.trim() || ctl || wasMode) onEv(r.ev, r);
   };
   $('#tform').onsubmit = e => { e.preventDefault(); const line = inp.value; inp.value = ''; runLine(line); };
@@ -1172,6 +1263,8 @@ function mountTerm(lab, onEv, onReset) {
 }
 function snapshot(sys) { if (L.snap) return L.snap(sys); const p = sys.focus, n = p && sys.fs[p]; return n ? { p, n: JSON.parse(JSON.stringify(n)) } : null; }
 function vizHTML(lab) { return L.viz ? L.viz(lab.sys, lab.prev) : ''; }
+/* one persistent live region outside the re-rendered inspector, so screen readers hear each change */
+function vizSet(lab) { const v = $('#viz'); if (!v) return; v.innerHTML = vizHTML(lab); let live = $('#vizlive'); if (!live) { live = document.createElement('p'); live.id = 'vizlive'; live.className = 'vh'; live.setAttribute('aria-live', 'polite'); document.body.appendChild(live); } const src = v.querySelector('[aria-live]'); if (src) { src.removeAttribute('aria-live'); src.setAttribute('aria-hidden', 'true'); live.textContent = src.textContent; } }
 
 /* ---------- hints ---------- */
 function hintHTML(key, hints) {
@@ -1193,7 +1286,7 @@ function rTry(m) {
   $('.labgrid > div').firstElementChild.style.flex = '1';
   mountTerm(TRY, (ev) => {
     const cur = L.tasks[Math.min(S.ti, L.tasks.length - 1)];
-    $('#viz').innerHTML = vizHTML(TRY);
+    vizSet(TRY);
     const mm = $('#miss'); if (mm) mm.innerHTML = '';
     if (!S.tasks[cur.id] && !cur.check(TRY.sys, ev) && cur.miss) { const msg = cur.miss(TRY.sys, ev); if (msg && mm) mm.innerHTML = `<div class="miss">${msg}</div>`; }
     if (!S.tasks[cur.id] && cur.check(TRY.sys, ev)) {
@@ -1228,7 +1321,7 @@ function rFix(m) {
     <div class="labgrid ${lab.inspect ? '' : 'solo'} ${L.wideTerm ? 'wide' : ''}"><div style="display:flex;min-height:0">${termHTML(lab, `<button class="btn sm" data-act="inspect" aria-pressed="${lab.inspect}">${lab.inspect ? 'Hide inspector' : 'Show inspector'}</button>`)}</div>${lab.inspect ? `<div class="viz" id="viz" role="region" aria-label="Inspector">${vizHTML(lab)}</div>` : ''}</div></div>`;
   $('.labgrid > div').firstElementChild.style.flex = '1';
   mountTerm(lab, (ev) => {
-    if (lab.inspect) $('#viz').innerHTML = vizHTML(lab);
+    if (lab.inspect) vizSet(lab);
     if (f.parts) $('#fparts').innerHTML = partsHTML(f, lab.sys);
     const fm = $('#fmiss'); fm.innerHTML = '';
     if (!S.fix[f.id] && f.miss && !f.check(lab.sys, ev)) { const msg = f.miss(lab.sys, ev); if (msg) fm.innerHTML = `<div class="miss">${msg}</div>`; }
@@ -1332,7 +1425,11 @@ function rResults(m) {
 function rRef(m) {
   const tabs = [['cmd', 'Commands'], ['traps', 'Exam traps'], ['sum', 'Summary'], ['rec', 'Completion record']];
   let body = '';
-  if (S.rtab === 'cmd') body = `<table class="cmdtab">${L.ref.commands.map(([g, rows]) => `<tr class="grp"><td colspan="2">${g}</td></tr>` + rows.map(([c, d]) => `<tr><td>${esc(c)}</td><td>${d}</td></tr>`).join('')).join('')}</table>`;
+  if (S.rtab === 'cmd') { /* balance the groups across two columns so the sheet fits without scrolling */
+    const G = L.ref.commands, tot = G.reduce((n, [, r]) => n + r.length + 1, 0); let acc = 0, cut = G.length;
+    for (let i = 0; i < G.length; i++) { acc += G[i][1].length + 1; if (acc >= tot / 2) { cut = acc - (G[i][1].length + 1) / 2 > tot / 2 ? i : i + 1; break; } }
+    const tab = gs => `<table class="cmdtab">${gs.map(([g, rows]) => `<tr class="grp"><th colspan="2" scope="colgroup">${g}</th></tr>` + rows.map(([c, d]) => `<tr><td>${esc(c)}</td><td>${d}</td></tr>`).join('')).join('')}</table>`;
+    body = `<div class="cmdcols">${tab(G.slice(0, Math.max(1, cut)))}${tab(G.slice(Math.max(1, cut)))}</div>`; }
   if (S.rtab === 'traps') body = `<div class="traps">${L.ref.traps.map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`;
   if (S.rtab === 'sum') body = `<div class="card concept">${L.ref.summary}</div><div class="row" style="margin-top:10px"><button class="btn" data-print="sum">🖨️ Print summary</button></div>`;
   if (S.rtab === 'rec') {
