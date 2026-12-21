@@ -266,6 +266,55 @@ h1:focus:not(:focus-visible){outline:none}.top h1:focus-visible{outline-offset:3
 .cmdcols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}.cmdcols .cmdtab td{padding:5px 8px;font-size:13px;vertical-align:top}.cmdcols .cmdtab td:first-child{width:50%;font-size:12.5px}.cmdcols .cmdtab .grp th{text-align:left;font:800 11px var(--hd);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:10px 8px 4px;border-bottom:1px solid #eaecf0}
 .cmdcols .cmdtab td:first-child{white-space:normal;width:56%;word-break:break-word}
 .pfields span{white-space:normal;word-break:break-all;text-overflow:clip}
+.srules{gap:2px;font-size:12px}.srules li{padding:2px 7px;line-height:1.35}.srules small{float:none;margin-left:6px}.inode h3{margin-bottom:2px}
+.tscr{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;font:14px/20px var(--mono);color:var(--ink);padding-top:6px;outline:none}.tscr:focus-visible{box-shadow:inset 0 0 0 2px var(--safe)}
+.ed{flex:1;min-height:0;display:flex;flex-direction:column}.edbuf{flex:1;min-height:0;overflow:hidden;padding:0 14px}.el{white-space:pre;height:20px;overflow:hidden}.eln{color:#98a2b3}.el.tl{color:#2563eb}
+.edcur{background:#101828;color:#fff}.edcur.ins{background:none;color:inherit;box-shadow:inset 2px 0 0 #101828}.tscr:not(:focus) .edcur{background:#98a2b3}
+.edbot{display:flex;justify-content:space-between;gap:12px;padding:0 14px 6px;height:26px;white-space:pre}.edbot .er{color:#fff;background:var(--warm);padding:0 2px}.edbot .wn{color:var(--warm);font-weight:700}.edbot .md{font-weight:700}.edbot .ok{color:var(--safe-d);font-weight:700}
+.swap{padding:0 14px;overflow:hidden}.swap .el:first-child{color:#fff;background:var(--warm);display:inline-block}
+.ntitle{display:grid;grid-template-columns:1fr auto 1fr;background:#e4e7ec;padding:0 14px;white-space:pre}.ntitle span:last-child{text-align:right}
+.nstat{height:20px;text-align:center;white-space:pre}.nmsg{background:#e4e7ec;padding:0 4px}.npr{display:block;text-align:left;background:#e4e7ec;padding:0 14px}
+.nbar{display:grid;grid-template-columns:repeat(5,1fr);padding:0 14px 6px;font-size:13px;line-height:20px;white-space:pre;overflow:hidden}.nbar b{background:#e4e7ec;padding:0 2px;font-weight:700}
+.tkeys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 14px 10px}.tkeys[hidden],.tscr[hidden],.tout[hidden],.tin[hidden]{display:none}
+.edm{display:flex;align-items:center;gap:10px;border:1.5px solid #d0d5dd;border-radius:12px;padding:6px 10px;background:#f9fafb}.edm b{font:800 15px var(--mono);letter-spacing:.02em}.edmk{font:700 10.5px var(--hd);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.edm.mn{background:#f2f4f7}.edm.mi{background:#ecfdf3;border-color:#12b76a}.edm.mi b{color:#05603a}.edm.mc{background:#eff8ff;border-color:#2e90fa}.edm.mc b{color:#175cd3}.edm.mw{background:#fffaeb;border-color:#f79009}.edm.mw b{color:#93370d}
+.bvd{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin:8px 0 4px}.bx{border:1.5px solid #d0d5dd;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}.bx b{font:600 12.5px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{font-size:12px;color:var(--ink2)}
+.bxh{font:700 10.5px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}.bx.dirty{border-color:#f79009;background:#fffcf5}.bx.dirty small{color:#93370d;font-weight:700}.bx.ro{background:#f9fafb;border-style:dashed}
+.bvd .bar{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 13px var(--mono);color:#98a2b3}.bvd .bar span{font-size:11px}.bvd .bar.on{color:#b54708}
+.dlist{border:1.5px solid #eaecf0;border-radius:10px;padding:4px;margin-top:6px}.dl{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:21px;padding:0 4px;border-radius:6px}.dl code{background:none;font-size:12px;white-space:pre;overflow:hidden;text-overflow:ellipsis}.dn{font:11px var(--mono);color:#98a2b3;text-align:right}.dl.tn{background:#f6fef9}.dl.tc{background:#fffcf5}
+.mwrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mwm{border:1.5px solid #d0d5dd;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column}.mwm b{font:700 13px var(--hd)}.mwm small{font-size:12px;color:var(--ink2)}.mwm.on{border-color:var(--cg,#0284c7);background:#f0f9ff;box-shadow:0 0 0 2px var(--cg,#0284c7) inset}
+.obp{font:13px/1.5 var(--mono);background:#f9fafb;border:1.5px solid #eaecf0;border-radius:10px;padding:6px 10px;margin:6px 0 0;white-space:pre-wrap}.obc{background:#101828;color:#fff}.obn{background:#ecfdf3;font-weight:700}
+.nbl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0}.nbl .btn{justify-content:flex-start;font:11.5px/1.25 var(--mono);padding:4px 5px;white-space:normal;text-align:left;gap:4px}.nbl .btn b{background:#e4e7ec;padding:0 2px;border-radius:3px}.nbl .btn.primary b{background:#fff;color:#101828}
+#tpath{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ch10 packages */
+.pkx .btn.sm.on,.mwrow .btn.sm.on{background:#ecfdf3;border-color:#12b76a;color:#05603a}
+.mwrow .btn.sm code{font-size:11.5px;white-space:normal}
+pre.mini{font:12px/1.45 var(--mono);background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+pre.mini span{color:var(--mut)}
+.srcp{margin:4px 0 8px;padding-left:20px;font-size:13px}.srcp li{margin:3px 0}.srcp span{color:var(--mut);margin-left:6px}
+.rpvl{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:6px 0}
+.rpvk{min-width:30px;font:800 15px var(--mono)!important;padding:4px 0!important}.rpvk.dot{color:var(--mut)}
+.rpvt{font:700 13px var(--mono);white-space:pre}
+.pkh{display:flex;align-items:center;gap:10px;border:1.5px solid #d0d5dd;border-radius:12px;padding:6px 10px;background:#f9fafb;font-size:13px}
+.pkh b{font:800 15px var(--mono)}.pkh.rp{border-color:#f04438;background:#fef3f2}.pkh.db{border-color:#f79009;background:#fffaeb}
+.pkf{margin-left:auto;font:700 11px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.rpos{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.rpo{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto;gap:2px 8px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:12.5px;background:#fff}
+.rpo .rid{font:700 12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rpo .rurl{grid-column:1/-1;color:var(--mut);font-size:11.5px}
+.rpo.off{background:#f9fafb;color:var(--mut)}.rpo.bad{border-color:#f04438;background:#fef3f2}.rpo.bad .rurl{color:#b42318;font-weight:600}
+.rst,.rgp{font:700 10.5px var(--hd);border-radius:999px;padding:1px 6px;border:1px solid #d0d5dd}
+.rpo.on .rst{border-color:#12b76a;color:#067647}.rgp{border-color:#12b76a;color:#067647}.rgp.warn{border-color:#f04438;color:#b42318}
+.ptx{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;background:#f9fafb}
+.ptx span{color:var(--ink2);font-size:12px}.ptx.ok{border-color:#12b76a;background:#ecfdf3}.ptx.bad{border-color:#f04438;background:#fef3f2}.ptx.warn{border-color:#f79009;background:#fffaeb}
+.mwrow.two{grid-template-columns:repeat(2,1fr)}.mwrow.four{grid-template-columns:repeat(4,1fr)}
+.rpvk.on{background:#ecfdf3;border-color:#12b76a}
+.pkm{font-size:12.5px;line-height:1.6;color:#344054}
+#otco .ptab{margin-top:8px}
+.rpos{gap:3px}.rpo{padding:3px 8px}
+.cmdx{white-space:pre-wrap}
+.rpvt{flex-basis:100%;margin-top:2px}
+#srk .mathbox{padding:5px 12px!important;line-height:1.45!important}
 
 </style>
 </head>
@@ -508,6 +557,13 @@ function exec(sys, line) {
   }
   finish(sys, res);
   return res;
+}
+/* one key to a full-screen program (editor) */
+function key(sys, k) {
+  const res = { out: [], errs: [], infos: [], err: false, ev: { line: '', key: k, cmd: '', argv: [], user: sys.user, paths: [] } };
+  const say = s => res.out.push(s), fail = s => { res.errs.push(res.out.length); res.out.push(s); res.err = true; };
+  if (sys.mode && sys.mode.key) sys.mode.key(k, say, fail, res);
+  finish(sys, res); return res;
 }
 function finish(sys, res) { for (const f of PLUG.after) f(sys, res); if (sys.notices.length) { sys.notices.forEach(n => res.out.push(n)); sys.notices = []; } }
 function pipeOut(lines, pipes) {
@@ -754,7 +810,7 @@ function run(sys, cmd, a, say, fail, res) {
   fail(`bash: ${cmd}: command not found`);
 }
 
-return { Sys, exec, modeStr, rwx, oct, tokenize, applyMode, flags, glob, typeName, PLUG, OLD, NEW };
+return { Sys, exec, key, modeStr, rwx, oct, tokenize, applyMode, flags, glob, typeName, PLUG, OLD, NEW };
 })();
 if (typeof module !== 'undefined') module.exports = Shell;
 
@@ -1223,11 +1279,37 @@ function rLearn(m) {
 }
 
 /* ---------- terminal ---------- */
-function prompt(sys) { if (sys.mode) return sys.mode.prompt; const h = sys.home(sys.user), c = sys.cwd === h ? '~' : sys.cwd.startsWith(h + '/') ? '~' + sys.cwd.slice(h.length) : sys.cwd; return `${sys.user}@lab:${c}${sys.user === 'root' ? '#' : '$'}`; }
+function keyName(e) {
+  if (e.metaKey || e.key === 'Tab') return null;
+  if (e.getModifierState && e.getModifierState('AltGraph') && e.key.length === 1) return e.key;
+  if (e.ctrlKey && !e.altKey) { if (e.key === '[') return 'Escape'; if (e.key === '/' || e.key === '_' || e.key === '-') return 'C-_'; if (e.key === '\\') return 'C-\\'; return /^[a-z]$/i.test(e.key) ? 'C-' + e.key.toLowerCase() : null; }
+  if (e.altKey) { const m = (e.code || '').match(/^Key([A-Z])$/); return m ? 'M-' + m[1].toLowerCase() : null; }
+  if (/^(Escape|Enter|Backspace|Delete|Arrow(Up|Down|Left|Right)|Home|End|F\d+)$/.test(e.key)) return e.key;
+  return e.key.length === 1 ? e.key : null;
+}
+function edSay(t) { let l = $('#edlive'); if (!l) { l = document.createElement('p'); l.id = 'edlive'; l.className = 'vh'; l.setAttribute('aria-live', 'polite'); document.body.appendChild(l); } l.textContent = ''; setTimeout(() => { l.textContent = t; }, 20); }
+function edLine(t, col, ins, nu, n) { const e = s => esc(s).replace(/\t/g, '        '); const g = nu ? `<span class="eln">${n ? String(n).padStart(3) + ' ' : '    '}</span>` : '';
+  if (col == null) return `<div class="el">${g}${e(t) || ' '}</div>`; const ch = t[col] || ' ';
+  return `<div class="el">${g}${e(t.slice(0, col))}<span class="edcur${ins ? ' ins' : ''}">${e(ch)}</span>${e(t.slice(col + 1))}</div>`; }
+function edHTML(v) {
+  if (v.kind === 'vim') {
+    if (v.swap) return `<div class="ed vim swap">${v.swap.map((l, i) => `<div class="el">${esc(l) || ' '}${i === v.swap.length - 1 ? '<span class="edcur"> </span>' : ''}</div>`).join('')}</div>`;
+    let rows = v.rows.map((r, i) => r.tilde ? '<div class="el tl">~</div>' : edLine(r.t, !v.cmdline && !v.press && i === v.cur.row ? v.cur.col : null, v.ins, v.nu, r.n));
+    if (v.press) rows = rows.slice(0, Math.max(0, rows.length - v.press.length)).concat(v.press.map(l => `<div class="el">${esc(l)}</div>`));
+    const bot = v.press ? '<span class="ok">Press ENTER or type command to continue</span><span class="edcur"> </span>' : `<span class="${v.err ? 'er' : v.warn ? 'wn' : v.ins ? 'md' : ''}">${esc(v.bottom)}</span>${v.cmdline ? '<span class="edcur"> </span>' : ''}`;
+    return `<div class="ed vim"><div class="edbuf">${rows.join('')}</div><div class="edbot"><span>${bot}</span><span class="ruler">${esc(v.ruler)}${' '.repeat(Math.max(2, 14 - v.ruler.length))}${v.pct}</span></div></div>`;
+  }
+  const rows = v.rows.map((r, i) => edLine(r.t, !v.prompt && i === v.cur.row ? v.cur.col : null, false, v.nu, r.n));
+  return `<div class="ed nano"><div class="ntitle"><span>GNU nano 7.2</span><span>${esc(v.title)}</span><span>${v.mod ? 'Modified' : ''}</span></div><div class="edbuf">${rows.join('')}</div>
+    <div class="nstat">${v.prompt != null ? `<span class="npr">${esc(v.prompt)}<span class="edcur"> </span></span>` : v.msg ? `<span class="nmsg">${esc(v.msg)}</span>` : ''}</div>
+    <div class="nbar">${v.bar.map(([k, l]) => `<span>${k ? `<b>${esc(k)}</b> ${esc(l)}` : ''}</span>`).join('')}</div></div>`;
+}
+function prompt(sys) { if (sys.mode) return sys.mode.prompt; const h = sys.home(sys.user), c = sys.cwd === h ? '~' : sys.cwd.startsWith(h + '/') ? '~' + sys.cwd.slice(h.length) : sys.cwd; return `${sys.venv ? '(' + sys.venv.split('/').pop() + ') ' : ''}${sys.user}@${sys.hostname || 'lab'}:${c}${sys.user === 'root' ? '#' : '$'}`; }
 function newLab(spec) { return { sys: new Shell.Sys(spec()), spec, log: [{ c: 'sys', t: 'Type commands below. Type help to list the commands this lab supports.' }], hist: [], hi: 0, prev: null, last: '' }; }
 function termHTML(lab, extraBtns = '') {
   return `<div class="term"><div class="tbar"><span class="grow" id="tpath">${esc(prompt(lab.sys))}</span><button class="btn sm" data-act="repeat">Repeat last output</button>${extraBtns}<button class="btn sm" data-act="reset">Reset lab</button></div>
     <div class="tout" id="tout" role="log" aria-live="polite" aria-label="Terminal output"></div>
+    <div class="tscr" id="tscr" tabindex="0" role="application" aria-roledescription="text editor" aria-describedby="tscrhelp" hidden></div><p class="vh" id="tscrhelp">Keys go to the editor. The current mode, line and column are announced. Tab leaves the editor.</p><div class="tkeys" id="tkeys" hidden></div>
     <form class="tin" id="tform"><label for="tcmd" id="tps">${esc(prompt(lab.sys))}</label><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tps">${L.keys ? `<span class="keys" role="group" aria-label="Control keys">${['C', 'Z', 'D'].map(k => `<button type="button" class="btn sm key" data-ctl="${k}" title="Send Ctrl+${k}">Ctrl+${k}</button>`).join('')}</span>` : ''}</form></div>`;
 }
 function paintLog(lab, full) { const o = $('#tout'); if (!o) return; let from = o.childElementCount; if (full || from > lab.log.length) { o.innerHTML = ''; from = 0; } lab.log.slice(from).forEach(l => { const d = document.createElement('div'); d.className = l.c || ''; d.textContent = l.t; o.appendChild(d); }); o.scrollTop = o.scrollHeight; }
@@ -1248,6 +1330,7 @@ function mountTerm(lab, onEv, onReset) {
     lab.prev = before;
     paintLog(lab, full); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys);
     inp.type = lab.sys.mode && lab.sys.mode.secret ? 'password' : 'text'; inp.setAttribute('aria-label', lab.sys.mode && lab.sys.mode.secret ? 'Password (hidden)' : 'Command');
+    paintScreen();
     if (line.trim() || ctl || wasMode) onEv(r.ev, r);
   };
   $('#tform').onsubmit = e => { e.preventDefault(); const line = inp.value; inp.value = ''; runLine(line); };
@@ -1258,6 +1341,41 @@ function mountTerm(lab, onEv, onReset) {
     if (e.key === 'ArrowUp' && lab.hist.length) { lab.hi = Math.max(0, lab.hi - 1); inp.value = lab.hist[lab.hi]; e.preventDefault(); }
     if (e.key === 'ArrowDown') { lab.hi = Math.min(lab.hist.length, lab.hi + 1); inp.value = lab.hist[lab.hi] || ''; e.preventDefault(); }
   };
+  /* full-screen editor: keys go straight to the program */
+  const scr = $('#tscr');
+  if (scr) {
+    const send = k => {
+      const r = Shell.key(lab.sys, k), E0 = scr._E;
+      if (!lab.sys.mode) { r.out.forEach(t => lab.log.push({ c: '', t })); lab.last = r.out.join('\n') || '(editor closed)'; paintLog(lab); paintScreen(); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys); inp.focus(); edSay(`${E0 ? E0.kind : 'Editor'} closed. Back at the shell prompt.`); onEv(r.ev, r); return; }
+      paintScreen(true); if ($('#viz')) vizSet(lab); if (r.ev.edit) onEv(r.ev, r);
+    };
+    scr.onkeydown = e => { const k = keyName(e); if (!k) return; e.preventDefault(); send(k); };
+    scr.onclick = () => scr.focus();
+    $('#tkeys').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { send(b.dataset.k); scr.focus(); } };
+    lab.send = send;
+  }
+  function paintScreen(fromKey) {
+    if (!scr) return; const md = lab.sys.mode, on = !!(md && md.screen);
+    const was = !scr.hidden; scr.hidden = !on; $('#tout').hidden = on; $('#tform').hidden = on; $('#tkeys').hidden = !on;
+    if (!on) { scr._E = null; scr._last = null; return; }
+    const E = md.E; scr._E = E;
+    const lh = 20, chrome = E.kind === 'vim' ? 1 : 4; E.rows = Math.max(4, Math.floor((scr.clientHeight - 12) / lh) - chrome);
+    if (E.r >= E.top + E.rows) E.top = E.r - E.rows + 1; if (E.r < E.top) E.top = E.r;
+    const v = Shell.Editor.view(E); scr.innerHTML = edHTML(v); scr.setAttribute('aria-label', `${E.kind} editing ${E.disp || 'a new buffer'}`);
+    $('#tpath').textContent = `${E.kind} · ${E.disp || '[No Name]'}`;
+    $('#tkeys').innerHTML = E.kind === 'vim' ? `<button type="button" class="btn sm key" data-k="Escape">Esc</button><span class="small muted">Esc returns to Normal mode. :wq saves and quits; :q! quits without saving.</span>`
+      : [['C-o', '^O Write Out'], ['C-x', '^X Exit'], ['C-w', '^W Where Is'], ['C-k', '^K Cut'], ['C-u', '^U Paste'], ['C-c', '^C Cancel']].map(([k, t]) => `<button type="button" class="btn sm key" data-k="${k}">${t}</button>`).join('');
+    const st = `${E.mode}|${E.r}|${E.lines[E.r]}|${E.msg}|${E.c}`, prev = scr._last || ''; scr._last = st;
+    if (!was) { scr.focus(); edSay(`${E.kind} opened ${E.disp || 'a new buffer'}. ${E.msg || ''} ${E.kind === 'vim' ? (E.mode === 'swap' ? 'Swap file warning. Press O, E, R, D, Q or A.' : 'Normal mode.') : ''} Line ${E.r + 1}: ${E.lines[E.r] || 'empty'}`); }
+    else if (fromKey) { const [pm, pr, pl, pmsg, pc] = prev.split('|');
+      const bits = []; if (E.mode !== pm) bits.push({ insert: 'Insert mode', normal: 'Normal mode', cmd: 'Command line', search: 'Search' }[E.mode] || '');
+      if (E.prompt) bits.push(`${E.prompt.label} ${E.prompt.val}`); else if (E.mode === 'cmd' || E.mode === 'search') bits.push((E.mode === 'cmd' ? ':' : '/') + E.cl);
+      if (E.msg && E.msg !== pmsg) bits.push(E.msg);
+      if (String(E.r) !== pr || (E.mode !== 'insert' && E.lines[E.r] !== pl)) bits.push(`Line ${E.r + 1}: ${E.lines[E.r] || 'empty'}`);
+      else if (String(E.c) !== pc && E.mode !== 'insert' && !E.prompt) { const Lc = E.lines[E.r] || '', w = (Lc.slice(0, E.c + 1).match(/\S*$/)[0] + Lc.slice(E.c + 1).match(/^\S*/)[0]); bits.push(`Column ${E.c + 1}${Lc[E.c] ? `, character ${Lc[E.c] === ' ' ? 'space' : Lc[E.c]}` : ''}${w ? `, word ${w}` : ''}`); }
+      if (bits.filter(Boolean).length) edSay(bits.filter(Boolean).join('. ')); }
+  }
+  paintScreen();
   $('[data-act=repeat]').onclick = () => say(lab.last || 'No output yet.');
   $('[data-act=reset]').onclick = () => { if (onReset) onReset(); };
 }
