@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CompTIA Linux+ Interactive Labs</title>
-<meta name="description" content="Thirteen hands-on Linux+ labs, from text editors and permissions to scripting, networking, virtualization and troubleshooting.">
+<meta name="description" content="Fourteen hands-on Linux+ labs, from text editors and permissions to scripting, networking, virtualization and troubleshooting.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -186,8 +186,10 @@ const CH = [
    p:['The directory hierarchy','Moving around the file system','Creating, copying and moving files','Removing files and directories safely'], cmd:['ls -l /etc','mkdir reports','mv draft.txt reports/']},
   {n:'6', f:'chapter_6.html', s:'s1', emo:'🔐', g:'#db2777', t:'Permissions', d:'Control who can read, write and run every file.',
    p:['The three permission tiers','SUID, SGID and the sticky bit','Ownership and attributes','Setting defaults with umask'], cmd:['chmod 750 backup.sh','chown alex:dev report.txt','umask 027']},
-  {n:'7–8', f:'chapter_7_8.html', s:'s2', emo:'💽', g:'#ea580c', t:'Storage', d:'Partition, format, mount and protect disks.',
-   p:['MBR and GPT partition tables','The six fields of /etc/fstab','Inodes and the "no space" puzzle','Disk quotas and LUKS encryption'], cmd:['lsblk','sudo mkfs.ext4 /dev/sdb1','df -h']},
+  {n:'7', f:'chapter_7.html', s:'s2', emo:'💽', g:'#ea580c', t:'Disks and filesystems', d:'Partition, format and mount disks, and keep them healthy.',
+   p:['MBR and GPT partition tables','XFS, ext4 and repairing them','The six fields of /etc/fstab','Inodes and the "no space" puzzle'], cmd:['lsblk -f','sudo mkfs.xfs -L data /dev/sdb1','sudo findmnt --verify']},
+  {n:'8', f:'chapter_8.html', s:'s2', emo:'🗄️', g:'#4f46e5', t:'LVM, RAID and troubleshooting', d:'Pool disks, survive disk failures and fix full or broken storage.',
+   p:['PVs, volume groups and logical volumes','Growing a filesystem online','Software RAID with mdadm','Disk quotas and storage troubleshooting'], cmd:['sudo vgs','sudo lvextend -r -L +4G /dev/appvg/data','cat /proc/mdstat']},
   {n:'9', f:'chapter_9.html', s:'s2', emo:'⚙️', g:'#475569', t:'Processes', d:'Watch, prioritize, schedule and stop running programs.',
    p:['Viewing processes with ps and top','Changing priority with nice and renice','Background jobs and signals','Scheduling with cron and at'], cmd:['ps aux','renice 10 -p 2345','kill -15 2345']},
   {n:'10', f:'chapter_10.html', s:'s2', emo:'📦', g:'#16a34a', t:'Applications', d:'Install, verify and remove software the way enterprises do.',

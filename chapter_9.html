@@ -315,6 +315,68 @@ pre.mini span{color:var(--mut)}
 .cmdx{white-space:pre-wrap}
 .rpvt{flex-basis:100%;margin-top:2px}
 #srk .mathbox{padding:5px 12px!important;line-height:1.45!important}
+/* storage inspector (ch7, ch8) */
+.sttree{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.str{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;border:1px solid var(--line);border-radius:8px;padding:1px 8px;font-size:12px;background:#fff;min-height:23px}
+.str.disk{background:#f9fafb;border-color:#d0d5dd}.str.disk.fail{border-color:#f04438;background:#fef3f2}.str.d1{margin-left:16px}
+.str.vg{background:#f0f9ff;border-color:#7cd4fd}.str.md{background:#f5f3ff;border-color:#c4b5fd}.str.md.warn{border-color:#f79009;background:#fffaeb}.str.net{background:#f6fef9}
+.stn{font:700 12px var(--mono)}.stz{font:12px var(--mono);color:var(--mut)}.stl{font-size:11.5px;color:#475467}
+.stf{font:700 10.5px var(--hd);border-radius:999px;padding:1px 7px;border:1px solid #d0d5dd;background:#fff}
+.stf.xfs{border-color:#2e90fa;color:#175cd3}.stf.ext4{border-color:#12b76a;color:#067647}.stf.btrfs{border-color:#9e77ed;color:#6941c6}.stf.vfat{border-color:#98a2b3;color:#475467}
+.stf.swap{border-color:#98a2b3;color:#475467}.stf.lvm{border-color:#0ba5ec;color:#026aa2}.stf.linuxraidmember{border-color:#9e77ed;color:#6941c6}.stf.none{color:#98a2b3;border-style:dashed}
+.stf.net,.stf.tmpfs{border-color:#f79009;color:#b54708}.stf.dirty{border-color:#f04438;color:#b42318;background:#fef3f2}
+.stm{font:700 12px var(--mono);margin-left:auto}.stro,.sto{font:700 10px var(--hd);border-radius:5px;padding:0 4px;background:#fef0c7;color:#93370d}.sto{background:#eef4ff;color:#3538cd}
+.stbar{display:inline-block;width:44px;height:7px;border-radius:4px;background:#eaecf0;overflow:hidden}.stbar i{display:block;height:100%;background:#12b76a}
+.stbar.warn i{background:#f79009}.stbar.bad i{background:#f04438}.stp{font:11px var(--mono);color:#475467;min-width:28px}
+.stmem{font:11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:0 5px}.stmem.faulty{border-color:#f04438;color:#b42318}.stmem.rebuilding{border-color:#f79009;color:#b54708}.stmem.spare{color:var(--mut)}
+.str.mem{border:0;background:none;min-height:0;padding:0 8px}
+.stfs{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12.5px}.stfs span{font-size:12px;color:#475467}
+.stfs.ok{border-color:#12b76a;background:#ecfdf3}.stfs.bad{border-color:#f04438;background:#fef3f2}.stfs.warn{border-color:#f79009;background:#fffaeb}
+.cw .btn.sm{padding:3px 9px;font-size:12.5px;min-height:28px}.cw .ptab td,.cw .ptab th{padding-top:4px;padding-bottom:4px}
+.ibx{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#f9fafb;padding:8px 12px;font-size:13px}.ibx p{margin:6px 0 0}
+.ibr{display:flex;align-items:center;gap:8px;margin-top:3px}.ibr>span:first-child{width:56px;font-weight:700}
+.str{flex-wrap:nowrap}.str .stf{white-space:nowrap}.str .stl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.str.disk1{background:#fff;border-color:#d0d5dd}
+.sttree~.ptx,.sttree~.stfs{margin-top:5px;padding:4px 10px}.str{min-height:22px}
+.lvl3{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.lvk{width:36px;font:700 11px var(--hd);color:var(--mut)}
+.lvpv{font:12px var(--mono);border:1.5px dashed #d0d5dd;border-radius:8px;padding:2px 8px;color:var(--mut)}.lvpv.on{border-style:solid;border-color:#0ba5ec;color:#026aa2;background:#f0f9ff}
+.lvvg{position:relative;flex:1;min-width:200px;height:24px;border:1.5px solid #7cd4fd;border-radius:8px;background:#f0f9ff;overflow:hidden}.lvvg i{position:absolute;inset:0 auto 0 0;background:#b9e6fe}.lvvg b{position:relative;font:700 12px var(--mono);padding:0 8px;line-height:21px}
+.lvlv{font:700 12px var(--mono);border:1.5px solid #0891b2;border-radius:8px;padding:2px 8px;background:#ecfdff}
+.rdk.bad{border-color:#f04438;color:#b42318;background:#fef3f2}.rdbad{color:#b42318}
+/* anatomy learn screens: parts list (left) linked to a stepped figure (right) */
+.lgrid.anatg{grid-template-columns:minmax(0,370px) minmax(0,1fr)}
+.aph{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 4px}
+.aparts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.apart{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:4px 7px;cursor:pointer}
+.apart b{flex:none;width:20px;height:20px;border-radius:50%;background:#d0d5dd;color:#fff;font:800 11px/20px var(--hd);text-align:center;margin-top:1px;transition:background .2s}
+.apart.seen b{background:#101828}.apart.lit{background:color-mix(in srgb,var(--cg) 8%,#fff);border-color:color-mix(in srgb,var(--cg) 30%,#fff)}
+.apart.hot{border-color:var(--cg);background:color-mix(in srgb,var(--cg) 12%,#fff)}
+.apart strong{display:block;font-size:14px;line-height:1.3}.apart small{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.afhd{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);padding-bottom:5px}
+.afhd b{color:var(--ink)}
+.afig svg{display:block;width:100%;height:auto;max-height:300px}
+.afig text{font-family:Inter,system-ui,sans-serif}.afig .mono{font-family:var(--mono)}
+.afig [data-p],.afig g,.afig rect,.afig path{transition:opacity .25s,fill .35s,transform .45s}
+.afig.hov [data-p]:not(.hot):not(:has(.hot)):not(.hot [data-p]){opacity:.22}
+.afig [data-pick]{cursor:pointer}
+.acap{border-left:4px solid var(--cg);background:var(--bg);border-radius:0 12px 12px 0;padding:6px 12px;margin-top:6px}
+.acap .arow{display:flex;gap:8px;align-items:baseline}.acap .astep{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;flex:none}
+.acap b{font-size:14.5px}.acap pre.mini{margin:3px 0;font:12.5px/1.5 var(--mono);white-space:pre-wrap;background:none;padding:0}
+.acap p{margin:0;font-size:13.5px;color:#344054;line-height:1.45}
+.actl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.adots{display:flex;gap:4px}.adot{width:10px;height:10px;border-radius:50%;border:0;background:#d0d5dd;padding:0;cursor:pointer}
+.adot.past{background:color-mix(in srgb,var(--cg) 45%,#fff)}.adot.on{background:var(--cg);transform:scale(1.25)}
+.actl .seg{display:flex;gap:3px;align-items:center}.actl .seg>span{font-size:12px;color:var(--mut);margin-right:2px}
+.acon{padding:12px 14px}.acon .aph{margin:0}.acon .concept p,.acon p{font-size:14px;margin:0 0 4px}
+.acon .apart{padding:3px 6px}.acon .apart small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anatg .card .mc button,.anatg .card .opt{padding-top:6px;padding-bottom:6px}
+.afig svg{max-height:360px}
+.anatg .opt{min-height:32px;padding:4px 10px}.anatg .opts{gap:4px}
+.acon .apart small{display:none}.acon .apart.lit small,.acon .apart.hot small{display:block}.acon .apart b{margin-top:0}
+.anatg .lcol{gap:10px}.anatg .card{padding:12px 16px}.anatg .card h3{margin-bottom:2px}
+.acon p{font-size:13.5px;line-height:1.45}.acon .apart{padding:2px 6px}.aparts{gap:1px}.anatg .card .opts{margin-top:4px}
+.afig [data-pick]:focus-visible{outline:none}.afig [data-pick]:focus-visible>g>.bf{stroke:#b45309;stroke-width:3.5}
+.acap{min-height:100px}
 
 </style>
 </head>
@@ -518,6 +580,7 @@ function exec(sys, line) {
   if (/&\s*$/.test(bare) && !/&&\s*$/.test(bare)) { bg = true; line = line.replace(/&\s*$/, ''); }
   if (/\|/.test(bare) && !/\|\|/.test(bare) && PLUG.cmd.length) { const segs = line.split('|'); line = segs[0]; pipes = segs.slice(1).map(x => x.trim()); }
   if (/[;&|]/.test(line.replace(/'[^']*'|"[^"]*"/g, ''))) { fail('This lab runs one command per line. Run each command on its own line.'); return res; }
+  let tee = null; if (pipes.length) { const tt = tokenize(pipes[pipes.length - 1]) || [], su = tt[0] === 'sudo', r = su ? tt.slice(1) : tt; if (r[0] === 'tee') { const ap = r.includes('-a') || r.includes('--append'), fl = r.slice(1).filter(x => !x.startsWith('-')); if (fl.length !== 1) { fail('This lab can tee into one file: tee [-a] FILE.'); return res; } if (su && !sys.groupsOf(sys.user).some(g => g === 'wheel' || g === 'sudo') && sys.user !== 'root') { fail(`${sys.user} is not in the sudoers file.`); return res; } tee = { app: ap, file: fl[0], user: su ? 'root' : sys.user }; pipes = pipes.slice(0, -1); } }
   for (const pc of pipes) { const pt = tokenize(pc) || []; if (!/^(grep|head|tail|wc|sort|less|more)$/.test(pt[0] || '')) { fail(`This lab can pipe output into grep, head, tail, sort, wc or less, not ${pt[0] || 'nothing'}.`); return res; } }
   res.ev.bg = bg; res.ev.pipes = pipes; sys.pipes = pipes;
   let t = tokenize(line.replace(/\$(HOME|USER|PWD)\b|\$\{(HOME|USER|PWD)\}/g, (m, a, b) => ({ HOME: sys.home(sys.user), USER: sys.user, PWD: sys.cwd }[a || b])).trim());
@@ -545,6 +608,11 @@ function exec(sys, line) {
   try { run(sys, cmd, a, say, fail, res); } finally { if (sys.user === user) sys.user = me; sys.bg = false; sys.pipes = []; }
   if (quiet && res.errs.length) { const drop = new Set(res.errs); res.out = res.out.filter((_, i) => !drop.has(i)); res.infos = (res.infos || []).map(i => i - res.errs.filter(e => e < i).length); res.errs = []; res.err = false; res.ev.quiet = true; }
   if (pipes.length && !res.err) res.out = pipeOut(res.out.filter((_, i) => !res.errs.includes(i)), pipes);
+  if (tee && !res.err) { const body = res.out.filter((_, i) => !res.errs.includes(i)); const p = sys.deref(sys.path(tee.file)), n = sys.fs[p], me2 = sys.user; sys.user = tee.user;
+    const ok = n ? n.type !== 'd' && sys.reach(p) && sys.can(p, 2) : !!sys.fs[sys.parent(p)] && sys.can(sys.parent(p), 2) && sys.can(sys.parent(p), 1); sys.user = me2;
+    if (sys.roPath && sys.roPath(p)) fail(`tee: ${tee.file}: Read-only file system`);
+    else if (!ok) fail(`tee: ${tee.file}: ${n && n.type === 'd' ? 'Is a directory' : sys.fs[sys.parent(p)] ? 'Permission denied' : 'No such file or directory'}`);
+    else { if (!n) sys.create(p, false); const f = sys.fs[p]; if (!n) f.owner = tee.user; const bt = body.join('\n'); f.content = tee.app ? (f.content ? f.content + '\n' : '') + bt : bt; f.size = f.content.length + 1; f.date = NEW; sys.focus = p; res.ev.paths.push(p); res.ev.tee = p; } }
   if (redir) {
     const p = sys.deref(sys.path(redir.file)), n = sys.fs[p];
     const errLines = res.errs.map(i => res.out[i]), body = res.out.filter((_, i) => !res.errs.includes(i)).join('\n'); res.out = errLines; res.errs = errLines.map((_, i) => i);
@@ -552,6 +620,7 @@ function exec(sys, line) {
     else if (n && n.type === 'd') fail(`bash: ${redir.file}: Is a directory`);
     else if (n && n.attr.includes('i')) fail(`bash: ${redir.file}: Operation not permitted`);
     else if (n && n.attr.includes('a') && !redir.app) fail(`bash: ${redir.file}: Operation not permitted`);
+    else if (sys.roPath && sys.roPath(p)) fail(`bash: ${redir.file}: Read-only file system`);
     else if (n ? !(sys.reach(p) && sys.can(p, 2)) : !(sys.fs[sys.parent(p)] && sys.can(sys.parent(p), 2) && sys.can(sys.parent(p), 1))) fail(`bash: ${redir.file}: ${sys.fs[sys.parent(p)] ? 'Permission denied' : 'No such file or directory'}`);
     else { if (!n) sys.create(p, false); const f = sys.fs[p]; f.content = redir.app ? (f.content ? f.content + '\n' : '') + body : body; f.size = f.content.length + 1; f.date = NEW; sys.focus = p; res.ev.paths.push(p); }
   }
@@ -707,7 +776,8 @@ function run(sys, cmd, a, say, fail, res) {
       say(`uid=${sys.uid(u)}(${u}) gid=${sys.gid(gs[0])}(${gs[0]}) groups=${gs.map(g => `${sys.gid(g)}(${g})`).join(',')}`); return;
     }
     case 'su': {
-      const u = a.filter(x => x !== '-' && x !== '-l')[0] || 'root';
+      const ci = a.findIndex(x => x === '-c' || x === '--command'), u = a.filter((x, i) => x !== '-' && x !== '-l' && (ci < 0 || (i !== ci && i !== ci + 1)))[0] || 'root';
+      if (ci >= 0) { if (!sys.users[u]) return fail(`su: user ${u} does not exist or the user entry does not contain all the required fields`); if (sys.user !== 'root') say('Password: (this lab skips passwords)'); const me0 = sys.user, cw0 = sys.cwd; sys.user = u; if (a.includes('-') || a.includes('-l')) sys.cwd = sys.home(u); const r = exec(sys, a[ci + 1] || ''); sys.user = me0; sys.cwd = cw0; r.out.forEach((l, i) => (r.errs.includes(i) ? fail : say)(l)); res.ev.paths.push(...(r.ev.paths || [])); res.ev.inner = r.ev; return; }
       if (!sys.users[u]) return fail(`su: user ${u} does not exist or the user entry does not contain all the required fields`);
       if (sys.user !== 'root') say('Password: (this lab skips passwords)');
       sys.stack.push([sys.user, sys.cwd]); sys.user = u; if (a.includes('-') || a.includes('-l')) sys.cwd = sys.home(u);
@@ -1927,11 +1997,13 @@ function rMission(m) {
 function rLearn(m) {
   const i = Math.min(S.ls, L.learn.length - 1), sc = L.learn[i];
   m.innerHTML = header(`Learn: ${sc.title}`) + `<div class="stage" style="padding-bottom:0;flex:none"><ul class="steps" aria-label="Learn screens">${L.learn.map((x, k) => `<li><button class="step ${learnOk(x) ? 'ok' : ''}" data-ls="${k}" ${k === i ? 'aria-current="step"' : ''}><b aria-hidden="true">${learnOk(x) ? '✓' : k + 1}</b>${x.short}${learnOk(x) ? '<span class="vh"> (done)</span>' : ''}</button></li>`).join('')}</ul></div>` +
-  `<div class="stage"><div class="lgrid" style="--cg:${L.color}">
-    <div class="lcol"><div class="card concept">${objTag(sc.obj)}<div style="margin-top:8px">${sc.body}</div></div>
+  `<div class="stage"><div class="lgrid ${sc.anat ? 'anatg' : ''}" style="--cg:${L.color}">
+    ${sc.anat ? `<div class="lcol"><div class="card concept acon"><div class="row" style="gap:8px;align-items:center">${objTag(sc.obj)}<h3 class="aph">The parts</h3></div><div style="margin-top:4px">${sc.body}</div><ol class="aparts" id="aparts"></ol></div>
+      <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div></div>
+    <div class="lcol"><div class="card" id="dia">${sc.diagram || ''}</div>` : `<div class="lcol"><div class="card concept">${objTag(sc.obj)}<div style="margin-top:8px">${sc.body}</div></div>
       <div class="worked"><h3>Worked example</h3>${sc.worked}</div></div>
     <div class="lcol"><div class="card" id="dia">${sc.diagram || ''}</div>
-      <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div>
+      <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div>`}
       <div class="nav2">${i > 0 ? `<button class="btn" data-ls="${i - 1}">← ${L.learn[i - 1].short}</button>` : ''}${i < L.learn.length - 1 ? `<button class="btn primary" data-ls="${i + 1}">${L.learn[i + 1].short} →</button>` : `<button class="btn primary" data-sec="try">Go to Try it →</button>`}</div></div>
   </div></div>`;
   if (sc.mount) { /* widgets redraw with innerHTML; relay their live text to one persistent region so screen readers announce it */
