@@ -377,6 +377,22 @@ pre.mini span{color:var(--mut)}
 .acon p{font-size:13.5px;line-height:1.45}.acon .apart{padding:2px 6px}.aparts{gap:1px}.anatg .card .opts{margin-top:4px}
 .afig [data-pick]:focus-visible{outline:none}.afig [data-pick]:focus-visible>g>.bf{stroke:#b45309;stroke-width:3.5}
 .acap{min-height:100px}
+/* Ch 11: GRUB screen, kernel argument tokens, boot inspector */
+.grub{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 14px;white-space:pre}.ghd{text-align:center;font-weight:700;color:#344054;margin-bottom:6px}
+.gbox{border:1.5px solid #344054;border-radius:4px;padding:4px 0;flex:1;min-height:0;overflow:hidden}.gr{padding:0 10px;height:20px;overflow:hidden}.gr.on{background:#101828;color:#fff}
+.ged .gl{padding:0 10px;white-space:pre-wrap;word-break:break-all}.gft{font-size:13px;color:#344054;padding-top:6px;line-height:18px}
+.cmdl{display:flex;flex-wrap:wrap;gap:4px;font:12.5px var(--mono)}.tok{font:600 12.5px var(--mono);border:1.5px solid #d0d5dd;background:#f9fafb;border-radius:6px;padding:3px 7px;cursor:pointer;color:var(--ink)}
+.tok.on{border-color:#d97706;background:#fffbeb;color:#92400e}.tok.add{border-style:dashed;border-color:#be185d;background:#fdf2f8;color:#9d174d}.tok:focus-visible{outline:2px solid #b45309;outline-offset:1px}
+.bchain{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.bchain i{font-style:normal;color:#98a2b3;font-weight:700}
+.bst{display:flex;flex-direction:column;border:1.5px solid #d0d5dd;border-radius:10px;padding:3px 8px;background:#f9fafb;line-height:1.2}.bst small{font:700 9.5px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}.bst b{font:700 12.5px var(--mono)}
+.bst.ok{border-color:#12b76a;background:#ecfdf3}.bst.warn{border-color:#f79009;background:#fffaeb}.bst.off{opacity:.6}
+.bkern{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}.bkern li{display:flex;align-items:center;gap:6px;border:1px solid #eaecf0;border-radius:8px;padding:3px 8px}.bkern li.bad{border-color:#fda29b;background:#fef3f2;color:#b42318}
+.bkern .tag{font:700 10px var(--hd);text-transform:uppercase;letter-spacing:.04em;background:#f2f4f7;border-radius:5px;padding:1px 5px}.bkern .tag.on{background:#dcfae6;color:#067647}
+.bunits{margin-top:8px}.bunits td{padding:3px 8px;font-size:12.5px}.bunits tr.chg td{background:#fffbeb}.bunits .bad{color:#b42318}
+.bdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d0d5dd;margin-right:6px}.bdot.active{background:#12b76a}.bdot.failed{background:#d92d20}
+.bnote{font-size:12.5px;margin:6px 0 0;padding:4px 8px;border-radius:8px;background:#f2f4f7;line-height:1.4}.bnote.warn{background:#fffaeb;color:#93370d}.bnote.bad{background:#fef3f2;color:#b42318}.bnote.ok{background:#ecfdf3;color:#05603a}
+.stx td:first-child{white-space:nowrap}
+.wx{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f9fafb;border:1px solid #eaecf0;font-size:13.5px;line-height:1.45;min-height:3.2em}
 
 </style>
 </head>
@@ -574,7 +590,10 @@ function exec(sys, line) {
   const CTL = { '\x03': 'C', '\x1a': 'Z', '\x04': 'D' }[line];
   if (CTL) res.ev.ctl = CTL;
   if (sys.mode) { sys.mode.input(line, say, fail, res); finish(sys, res); return res; }
-  if (CTL) { if (CTL === 'D') say('logout (this lab keeps the terminal open)'); finish(sys, res); return res; }
+  if (CTL === 'D' && sys.boot && sys.boot.maint) line = 'exit';
+  else if (CTL) { if (CTL === 'D') say('logout (this lab keeps the terminal open)'); finish(sys, res); return res; }
+  if (/\$\(|`/.test(line.replace(/'[^']*'/g, ''))) { const kr = sys.boot && sys.boot.running; if (kr) line = line.replace(/\$\(\s*uname\s+-r\s*\)|`\s*uname\s+-r\s*`/g, kr);
+    if (/\$\(|`/.test(line.replace(/'[^']*'/g, ''))) { res.infos.push(res.out.length); say('(Lab: command substitution, $( ) or backticks, is not part of this lab. Type the value itself instead.)'); finish(sys, res); return res; } }
   const bare = line.replace(/'[^']*'|"[^"]*"/g, '');
   let bg = false, pipes = [];
   if (/&\s*$/.test(bare) && !/&&\s*$/.test(bare)) { bg = true; line = line.replace(/&\s*$/, ''); }
@@ -1658,7 +1677,7 @@ function sudoedit(sys, a, ctx, already) {
   res.ev.sudoedit = true; log(sys, 'sudoedit'); return true;
 }
 
-SH.Editor = { view, vre, lc };
+SH.Editor = { view, vre, lc, open: openEd };
 })();
 
 /* Editor inspector: which mode you are in, what keys do there, and the buffer (memory) versus the file on disk */
@@ -2231,7 +2250,10 @@ function rLearn(m) {
   `<div class="stage"><div class="lgrid ${sc.anat ? 'anatg' : ''}" style="--cg:${L.color}">
     ${sc.anat ? `<div class="lcol"><div class="card concept acon"><div class="row" style="gap:8px;align-items:center">${objTag(sc.obj)}<h3 class="aph">The parts</h3></div><div style="margin-top:4px">${sc.body}</div><ol class="aparts" id="aparts"></ol></div>
       <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div></div>
-    <div class="lcol"><div class="card" id="dia">${sc.diagram || ''}</div>` : `<div class="lcol"><div class="card concept">${objTag(sc.obj)}<div style="margin-top:8px">${sc.body}</div></div>
+    <div class="lcol"><div class="card" id="dia">${sc.diagram || ''}</div>` : sc.flip ? `<div class="lcol"><div class="card concept">${objTag(sc.obj)}<div style="margin-top:8px">${sc.body}</div></div>
+      <div class="card" id="dia">${sc.diagram || ''}</div></div>
+    <div class="lcol"><div class="worked"><h3>Worked example</h3>${sc.worked}</div>
+      <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div>` : `<div class="lcol"><div class="card concept">${objTag(sc.obj)}<div style="margin-top:8px">${sc.body}</div></div>
       <div class="worked"><h3>Worked example</h3>${sc.worked}</div></div>
     <div class="lcol"><div class="card" id="dia">${sc.diagram || ''}</div>
       <div class="card"><h3>Quick check</h3><p style="margin:0 0 8px;font-weight:600">${sc.check.q}</p>${mcHTML('l' + sc.id, sc.check, S.lq[sc.id] || [])}</div>`}
@@ -2271,7 +2293,7 @@ function edHTML(v) {
     <div class="nbar">${v.bar.map(([k, l]) => `<span>${k ? `<b>${esc(k)}</b> ${esc(l)}` : ''}</span>`).join('')}</div></div>`;
 }
 function prompt(sys) { if (sys.mode) return sys.mode.prompt; const h = sys.home(sys.user), c = sys.cwd === h ? '~' : sys.cwd.startsWith(h + '/') ? '~' + sys.cwd.slice(h.length) : sys.cwd; return `${sys.venv ? '(' + sys.venv.split('/').pop() + ') ' : ''}${sys.user}@${sys.hostname || 'lab'}:${c}${sys.user === 'root' ? '#' : '$'}`; }
-function newLab(spec) { return { sys: new Shell.Sys(spec()), spec, log: [{ c: 'sys', t: 'Type commands below. Type help to list the commands this lab supports.' }], hist: [], hi: 0, prev: null, last: '' }; }
+function newLab(spec) { const sys = new Shell.Sys(spec()); return { sys, spec, log: [{ c: 'sys', t: 'Type commands below. Type help to list the commands this lab supports.' }, ...(sys.initLog || [])], hist: [], hi: 0, prev: null, last: '' }; }
 function termHTML(lab, extraBtns = '') {
   return `<div class="term"><div class="tbar"><span class="grow" id="tpath">${esc(prompt(lab.sys))}</span><button class="btn sm" data-act="repeat">Repeat last output</button>${extraBtns}<button class="btn sm" data-act="reset">Reset lab</button></div>
     <div class="tout" id="tout" role="log" aria-live="polite" aria-label="Terminal output"></div>
@@ -2311,8 +2333,8 @@ function mountTerm(lab, onEv, onReset) {
   const scr = $('#tscr');
   if (scr) {
     const send = k => {
-      const r = Shell.key(lab.sys, k), E0 = scr._E;
-      if (!lab.sys.mode) { r.out.forEach(t => lab.log.push({ c: '', t })); lab.last = r.out.join('\n') || '(editor closed)'; paintLog(lab); paintScreen(); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys); inp.focus(); edSay(`${E0 ? E0.kind : 'Editor'} closed. Back at the shell prompt.`); onEv(r.ev, r); return; }
+      const r = Shell.key(lab.sys, k), E0 = scr._E, nm = scr._name;
+      if (!lab.sys.mode || !lab.sys.mode.screen) { if (r.clear) lab.log = []; r.out.forEach((t, i) => lab.log.push({ c: r.errs.includes(i) ? 'er' : (r.infos || []).includes(i) ? 'sys' : '', t })); lab.last = r.out.join('\n') || '(editor closed)'; paintLog(lab, !!r.clear); paintScreen(); $('#tpath').textContent = $('#tps').textContent = prompt(lab.sys); inp.type = lab.sys.mode && lab.sys.mode.secret ? 'password' : 'text'; inp.focus(); edSay(nm ? `${nm} closed. ${lab.last.split('\n').slice(-2).join(' ')}` : `${E0 ? E0.kind : 'Editor'} closed. Back at the shell prompt.`); onEv(r.ev, r); return; }
       paintScreen(true); if ($('#viz')) vizSet(lab); if (r.ev.edit) onEv(r.ev, r);
     };
     scr.onkeydown = e => { const k = keyName(e); if (!k) return; e.preventDefault(); send(k); };
@@ -2323,7 +2345,9 @@ function mountTerm(lab, onEv, onReset) {
   function paintScreen(fromKey) {
     if (!scr) return; const md = lab.sys.mode, on = !!(md && md.screen);
     const was = !scr.hidden; scr.hidden = !on; $('#tout').hidden = on; $('#tform').hidden = on; $('#tkeys').hidden = !on;
-    if (!on) { scr._E = null; scr._last = null; return; }
+    if (!on) { scr._E = null; scr._last = null; scr._name = null; return; }
+    if (md.custom) { const v = md.custom(Math.max(6, Math.floor((scr.clientHeight - 12) / 20))); scr._E = null; scr._name = v.name; scr.innerHTML = v.html; scr.setAttribute('aria-label', v.label); scr.setAttribute('aria-roledescription', v.role || 'full-screen program');
+      $('#tpath').textContent = v.path; $('#tkeys').innerHTML = v.keys || ''; if (!was) scr.focus(); if (v.say && (!was || v.say !== scr._last)) edSay(v.say); scr._last = v.say; if ($('#viz')) vizSet(lab); return; }
     const E = md.E; scr._E = E;
     const lh = 20, chrome = E.kind === 'vim' ? 1 : 4; E.rows = Math.max(4, Math.floor((scr.clientHeight - 12) / lh) - chrome);
     if (E.r >= E.top + E.rows) E.top = E.r - E.rows + 1; if (E.r < E.top) E.top = E.r;
