@@ -196,16 +196,16 @@ const CH = [
    p:['RPM, DNF, YUM and Zypper','dpkg and APT on Debian and Ubuntu','Snap, Flatpak and AppImage','Building from source and fixing shared libraries'], cmd:['sudo dnf install httpd','sudo apt install nginx','rpm -V openssh-server']},
   {n:'11', f:'chapter_11.html', s:'s2', emo:'🚀', g:'#f59e0b', t:'Boot and systemd', d:'Follow a server from power-on to login, manage its services, and fix it when it stalls.',
    p:['BIOS, UEFI, PXE and GRUB2','Kernel arguments, initramfs and sysctl','systemd units, targets and drop-ins','Logs, rescue and emergency mode'], cmd:['systemctl get-default','journalctl -b -p err','sudo grubby --update-kernel=ALL --remove-args=quiet']},
-  {n:'12', f:'chapter_12.html', s:'s2', emo:'🔌', g:'#0891b2', t:'Hardware', d:'Discover devices and manage the drivers that run them.',
-   p:['Reading the kernel ring buffer','USB and PCI devices','Loading and removing kernel modules','sysfs, /proc and udev rules'], cmd:['lsusb','lspci -k','sudo modprobe -r usb_storage']},
-  {n:'13', f:'chapter_13.html', s:'s3', emo:'📜', g:'#7c3aed', t:'Shell scripts', d:'Automate everyday work with bash scripts.',
-   p:['Writing and running your first script','Branching and tests','while, until and for loops','Transforming text with sed and awk'], cmd:['chmod +x myscript.bash','./myscript.bash',"awk -F: '{print $1}' /etc/passwd"]},
-  {n:'14', f:'chapter_14.html', s:'s3', emo:'🌐', g:'#0284c7', t:'Network settings', d:'Configure addresses, routes and name lookup, then diagnose problems.',
-   p:['Binary, subnet masks and CIDR','IPv6 addressing','Interfaces, routes and resolvers','A step-by-step diagnostic method'], cmd:['ip addr show','nmcli con show','dig example.com']},
-  {n:'18', f:'chapter_18.html', s:'s4', emo:'☁️', g:'#16a34a', t:'Virtualization and cloud', d:'Run virtual machines and containers, and know the cloud basics.',
-   p:['Hypervisors and virtual networking','Managing VMs with virsh','Cloud storage classes','Containers with Docker and Podman'], cmd:['virsh list --all','podman ps','docker images']},
-  {n:'19', f:'chapter_19.html', s:'s4', emo:'🩺', g:'#db2777', t:'Troubleshooting', d:'Use a standard method to find and fix problems across the system.',
-   p:['A standard troubleshooting workflow','Storage and hardware checks','CPU and memory performance','Network and routing diagnostics'], cmd:['vmstat 1 5','iostat -x','ss -tulpn']}
+  {n:'12', f:'chapter_12.html', s:'s2', emo:'🔌', g:'#0891b2', t:'Hardware and kernel modules', d:'Inventory a server, manage the drivers that run its devices, and fix hardware that goes missing.',
+   p:['lspci, lsusb, lshw and dmidecode','Loading, blocking and configuring modules','dmesg, sysfs and udev rules','Sensors, the BMC and missing drivers'], cmd:['lspci -k','lsusb -t','sudo modprobe br_netfilter']},
+  {n:'13', f:'chapter_13.html', s:'s3', emo:'📜', g:'#7c3aed', t:'Shell scripts', d:'Automate everyday work with bash scripts, and debug them when they fail.',
+   p:['Running scripts and the shebang','Variables, quoting and expansion','Tests, if and case','Loops, functions and exit codes'], cmd:['chmod +x backup.sh','bash -x backup.sh','echo $?']},
+  {n:'14', f:'chapter_14.html', s:'s3', emo:'🌐', g:'#0284c7', t:'Network settings', d:'Configure addresses, routes and name lookup, then test the path step by step.',
+   p:['Addresses, links and routes','Saved settings with NetworkManager','Name lookup: hosts, DNS and nsswitch','A step-by-step diagnostic ladder'], cmd:['ip addr show','nmcli con show','getent hosts app01']},
+  {n:'18', f:'chapter_18.html', s:'s4', emo:'🖥️', g:'#e11d48', t:'Virtual machines and containers', d:'Run and resize virtual machines, then build, run and fix containers.',
+   p:['Managing VMs with virsh','Disk images and virtual networks','Building and running images with Podman','Fixing ports, volumes and SELinux labels'], cmd:['sudo virsh list --all','podman ps -a','podman build -t app:1.0 .']},
+  {n:'19', f:'chapter_19.html', s:'s4', emo:'🩺', g:'#c026d3', t:'Troubleshooting and performance', d:'Monitor a server, find what is short of CPU, memory or disk, and fix it.',
+   p:['SLIs, SLOs, alerts and health checks','CPU load, memory and swapping','Full disks, inodes and slow I/O','Stuck processes and failed services'], cmd:['vmstat 1 5','df -i','sudo lsof +L1']}
 ];
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
 let ST = Object.assign({cur:'2', seen:{}}, load());

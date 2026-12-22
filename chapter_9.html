@@ -393,6 +393,73 @@ pre.mini span{color:var(--mut)}
 .bnote{font-size:12.5px;margin:6px 0 0;padding:4px 8px;border-radius:8px;background:#f2f4f7;line-height:1.4}.bnote.warn{background:#fffaeb;color:#93370d}.bnote.bad{background:#fef3f2;color:#b42318}.bnote.ok{background:#ecfdf3;color:#05603a}
 .stx td:first-child{white-space:nowrap}
 .wx{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f9fafb;border:1px solid #eaecf0;font-size:13.5px;line-height:1.45;min-height:3.2em}
+/* Ch 12 hardware */
+.qpick{display:flex;flex-wrap:wrap;gap:5px}.qp{font:600 12.5px var(--hd);border:1.5px solid #d0d5dd;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;color:#344054}.qp:hover{border-color:#98a2b3}.qp.on{border-color:var(--accent,#0891b2);background:#ecfeff;color:#155e75}.qp.mono{font:600 12px var(--mono);border-radius:8px}
+.mstack{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}.mstack i{font-style:normal;font-size:11px;color:#98a2b3}
+.mchip{font:700 11.5px var(--mono);border:1.5px dashed #d0d5dd;border-radius:8px;padding:2px 7px;color:#98a2b3;background:#fff}.mchip.on{border-style:solid;border-color:#12b76a;background:#ecfdf3;color:#067647}.mchip.chg{box-shadow:0 0 0 2px #fde68a}
+.wx.good{background:#ecfdf3;border-color:#abefc6;color:#05603a}
+.ptab td.ok b{color:#067647}.ptab td.bad b{color:#b42318}
+.hwt td{vertical-align:top;font-size:12.5px}.hwt small{font-size:11px}.hok{color:#067647;font-weight:700;font-size:12px}.hbad{color:#b42318;font-weight:700;font-size:12px}.hwt tr.chg td{background:#fffbeb}
+/* Ch 13: shell scripts */
+.wx.bad{background:#fef3f2;border-color:#fecdca;color:#912018}
+.lpair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}.lpair pre.mini{margin:0}.lpair pre.out{background:#f8fafc}.lpair small{display:block;margin-bottom:1px;line-height:1.3}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.pipe i{font-style:normal;color:#98a2b3;font:700 13px var(--mono)}
+.shx{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 10px;padding:8px 12px;border-radius:10px;border:1px solid #abefc6;background:#ecfdf3;color:#05603a}.shx b{font:800 22px var(--mono)}.shx small{font-size:12.5px}.shx.bad{border-color:#fecdca;background:#fef3f2;color:#912018}.shx.chg{box-shadow:0 0 0 2px #fde68a}
+.viz h4{font:700 11.5px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:2px 0 -4px}
+.tag{font:700 10.5px var(--hd);background:#f4f3ff;color:#5925dc;border-radius:999px;padding:1px 6px;margin-left:4px}
+.npath{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}.npath i{color:#98a2b3;font-style:normal;font-size:12px}
+.np{display:inline-flex;flex-direction:column;border:1.5px solid #d0d5dd;border-radius:8px;padding:2px 8px;background:#fff;font-size:12px;line-height:1.25}.np small{font:600 10.5px var(--mono);color:#667085}
+.np.ok{border-color:#12b76a;background:#ecfdf3}.np.no{border-color:#f04438;background:#fef3f2}.nbad{color:#b42318}.tag.warn{background:#fffaeb;color:#b54708;border-color:#fedf89}
+.bits{display:flex;gap:6px;margin:8px 0 2px;font:700 12px var(--mono)}.bits .oct{display:flex;border:1px solid #d0d5dd;border-radius:6px;overflow:hidden}.bits i{font-style:normal;padding:2px 3px}.bits i.n,.bk.n{background:#e0f2fe;color:#075985}.bits i.h,.bk.h{background:#f2f4f7;color:#667085}.bk{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;border:1px solid #d0d5dd}
+.rtab tr.on td{background:#f0f9ff;font-weight:700}
+.ladder{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.ladder li{display:grid;grid-template-columns:66px 170px 1fr;gap:8px;align-items:center;font-size:12.5px;border:1px solid #eaecf0;border-radius:7px;padding:2px 8px;white-space:nowrap}.ladder li span{overflow:hidden;text-overflow:ellipsis}.ladder li code{font-size:11.5px}.ladder li span{font:12px var(--mono)}.ladder li.ok{border-color:#abefc6;background:#f6fef9}.ladder li.ok span{color:#067647}.ladder li.no{border-color:#fda29b;background:#fef3f2}.ladder li.no span{color:#b42318}.ladder li.wait{color:#98a2b3}.ladder li.wait span{font-family:inherit}
+.nkv{display:grid;gap:3px;margin:6px 0;font-size:12.5px}.nkv>div{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:baseline;padding:1px 4px;border-radius:5px}.nkv>div>span:first-child{color:#667085;font-weight:600}.nkv>div.chg{background:#fffbeb}
+.bits{align-items:center;flex-wrap:wrap}.bits>.small{font:500 11.5px var(--sans,inherit);color:#475467}
+.ladder li{padding:1px 8px;font-size:12px}
+#viz .nkv{margin:4px 0}#viz h4{margin:10px 0 4px}#viz .hwt td{padding-top:3px;padding-bottom:3px}
+#viz .hwt{margin:2px 0}#viz .npath{margin:4px 0}#viz h4{margin:8px 0 2px}#viz .nkv{gap:1px}
+#viz .nbody h4{margin:12px 0 4px}#viz .nbody .npath{margin:6px 0 4px}#viz .nbody p{margin:0}#viz .nbody .nkv>div{grid-template-columns:72px 1fr}
+.ladder{gap:3px;margin:6px 0}.ladder li{line-height:1.35;padding:1px 8px}.wx.sm{padding:6px 10px;font-size:12.5px}
+.ladder{gap:2px}
+.bits{gap:4px;font-size:11.5px}.bits i{padding:1px 1.5px}
+.bits i{padding:1px 2px}.bits>.small{font:500 11.5px/1.3 Inter,system-ui,sans-serif}
+.ladder li{grid-template-columns:62px 205px 1fr}
+.ladder li{grid-template-columns:62px minmax(0,1fr) 16px;row-gap:0}.ladder li code{overflow:hidden;text-overflow:ellipsis}.ladder li.long span{grid-column:2 / 4}.ladder li.wait span{display:none}
+.ladder li.no.long span{font:12px/1.35 Inter,system-ui,sans-serif;white-space:normal;padding-bottom:2px}
+.ladder li{line-height:1.25;padding:1px 8px}.ladder li code{padding-top:0;padding-bottom:0}
+/* ch18: stack, VM states, VM card */
+.stk{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.stk li{padding:5px 10px;border-radius:6px;font-size:13px;font-weight:600;text-align:center;border:1px solid #d0d5dd;background:#fff}
+.stk .l-a{background:#ecfdf3;border-color:#abefc6}.stk .l-i{background:#f0f9ff;border-color:#b9e6fe}.stk .l-k{background:#fff1f3;border-color:#fecdd6}
+.stk .l-q{background:#f4f3ff;border-color:#d9d6fe}.stk .l-k2{background:#fef6ee;border-color:#f9dbaf}.stk .l-h{background:#f2f4f7;color:#475467}
+.vstates{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.vs{padding:3px 10px;border-radius:999px;border:1px solid #d0d5dd;font-size:12px;color:#667085;background:#fff}
+.vs.on{border-color:#e11d48;color:#9f1239;background:#fff1f3;font-weight:700}.vs.auto{margin-left:auto}.vs.auto.on{border-color:#067647;color:#067647;background:#ecfdf3}
+.qp.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+#viz .vtab td{padding:2px 6px;white-space:nowrap}#viz .vtab td:last-child{white-space:normal}
+#viz .vnets{margin-top:4px}#viz .vimgs{margin:3px 0 0}
+.warnc{color:#b54708}
+#viz .tag.ok{background:#ecfdf3;color:#067647;border-color:#abefc6}#viz .tag.warn{background:#fffaeb;color:#b54708;border-color:#fedf89}
+.stk{gap:2px;margin:6px 0}.stk li{padding:2px 8px;font-size:12.5px}
+.vreach{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.vreach span{border:1px solid #d0d5dd;border-radius:6px;padding:3px 8px;font-size:12.5px;background:#fff}
+#viz .vtab td{padding:1px 5px;line-height:1.3}#viz .vlast{margin:6px 0 0}
+.lpair.ixo{display:flex;gap:16px;flex-wrap:wrap}
+.stk li{padding:1px 8px;font-size:12px;line-height:18px}
+/* ch19: monitoring dashboard card */
+.pbar{display:flex;height:10px;border-radius:5px;background:#f2f4f7;overflow:hidden;margin:3px 0 4px;border:1px solid #e4e7ec}
+.pbar.big{height:14px;margin:6px 0}
+.pbar i{display:block;height:100%}.pbar i+i{border-left:2px solid #fff}
+.pbar .us,.pcard .plegend .us{background:#7c3aed}.pbar .ni,.pcard .plegend .ni{background:#c4b5fd}.pbar .sy,.pcard .plegend .sy{background:#f59e0b}.pbar .wa,.pcard .plegend .wa{background:#ef4444}
+.pbar .used{background:#c026d3}.pbar .cache{background:#f5d0fe}.pbar .ok{background:#12b76a}.pbar .warn{background:#f79009}.pbar .crit{background:#d92d20}
+.pcard .plegend{display:flex;flex-wrap:wrap;gap:2px 10px;color:#475467}.pcard .plegend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.prow{display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap;margin:2px 0}.prow>span:first-child{color:#475467;min-width:118px}
+.ptag{font:700 11px var(--hd);border-radius:999px;padding:1px 7px;border:1px solid}.ptag.ok{color:#067647;background:#ecfdf3;border-color:#abefc6}.ptag.warn{color:#b54708;background:#fffaeb;border-color:#fedf89}.ptag.crit{color:#b42318;background:#fef3f2;border-color:#fecdca}
+#viz .pfs td,#viz .pproc td{padding:1px 5px;white-space:nowrap}#viz .pfs td:nth-child(2){width:38%}#viz .pfs .pbar{margin:0}
+#viz .pdel{margin:3px 0 0;color:#b42318}#viz .phc{padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}#viz .pmute{margin:0}
+#viz .prow{margin:0}#viz .prow.pm>span:first-child{min-width:0}#viz .phc>span:first-child{min-width:0}
+#viz h4+.pbar,#viz h4+.prow{margin-top:0}#viz .pcard .plegend{font-size:11.5px}#viz .pfs td,#viz .pproc td{padding:0 5px;line-height:1.45}
+#viz .pcard h4 .muted{text-transform:none;letter-spacing:0;font-weight:500}#viz .phc{padding-bottom:3px}#viz .pbar{margin:2px 0 3px}
+#viz .pcard h4{margin:5px 0 1px}
 
 </style>
 </head>
@@ -415,7 +482,7 @@ pre.mini span{color:var(--mut)}
 /* Linux+ Labs shell simulator: a small virtual system that follows real Linux permission rules.
    Output follows GNU coreutils / bash wording. Commands it does not model say so instead of faking output. */
 const Shell = (() => {
-const PLUG = { init: [], cmd: [], after: [], sudo: null };
+const PLUG = { init: [], cmd: [], after: [], pre: [], sudo: null };
 const OLD = 'Dec 18 09:14', NEW = 'Dec 20 10:02';
 const KNOWN = 'vi vim nano less more head tail grep find awk sed sort uniq wc cut tr ln cp mv file which man tar ps top kill systemctl journalctl ip ss ping dnf yum apt rpm dpkg mount umount lsblk df du free passwd useradd usermod userdel groupadd chcon restorecon ls -Z'.split(' ');
 
@@ -592,15 +659,16 @@ function exec(sys, line) {
   if (sys.mode) { sys.mode.input(line, say, fail, res); finish(sys, res); return res; }
   if (CTL === 'D' && sys.boot && sys.boot.maint) line = 'exit';
   else if (CTL) { if (CTL === 'D') say('logout (this lab keeps the terminal open)'); finish(sys, res); return res; }
+  if (!sys.inBash && sys.bash) for (const f of PLUG.pre) if (f(sys, line, res)) { finish(sys, res); return res; }
   if (/\$\(|`/.test(line.replace(/'[^']*'/g, ''))) { const kr = sys.boot && sys.boot.running; if (kr) line = line.replace(/\$\(\s*uname\s+-r\s*\)|`\s*uname\s+-r\s*`/g, kr);
     if (/\$\(|`/.test(line.replace(/'[^']*'/g, ''))) { res.infos.push(res.out.length); say('(Lab: command substitution, $( ) or backticks, is not part of this lab. Type the value itself instead.)'); finish(sys, res); return res; } }
   const bare = line.replace(/'[^']*'|"[^"]*"/g, '');
   let bg = false, pipes = [];
   if (/&\s*$/.test(bare) && !/&&\s*$/.test(bare)) { bg = true; line = line.replace(/&\s*$/, ''); }
-  if (/\|/.test(bare) && !/\|\|/.test(bare) && PLUG.cmd.length) { const segs = line.split('|'); line = segs[0]; pipes = segs.slice(1).map(x => x.trim()); }
+  if (/\|/.test(bare) && !/\|\|/.test(bare) && PLUG.cmd.length) { const segs = []; let cur = '', q = null; for (const ch of line) { if (q) { if (ch === q) q = null; cur += ch; } else if (ch === "'" || ch === '"') { q = ch; cur += ch; } else if (ch === '|') { segs.push(cur); cur = ''; } else cur += ch; } segs.push(cur); line = segs[0]; pipes = segs.slice(1).map(x => x.trim()); }
   if (/[;&|]/.test(line.replace(/'[^']*'|"[^"]*"/g, ''))) { fail('This lab runs one command per line. Run each command on its own line.'); return res; }
   let tee = null; if (pipes.length) { const tt = tokenize(pipes[pipes.length - 1]) || [], su = tt[0] === 'sudo', r = su ? tt.slice(1) : tt; if (r[0] === 'tee') { const ap = r.includes('-a') || r.includes('--append'), fl = r.slice(1).filter(x => !x.startsWith('-')); if (fl.length !== 1) { fail('This lab can tee into one file: tee [-a] FILE.'); return res; } if (su && !sys.groupsOf(sys.user).some(g => g === 'wheel' || g === 'sudo') && sys.user !== 'root') { fail(`${sys.user} is not in the sudoers file.`); return res; } tee = { app: ap, file: fl[0], user: su ? 'root' : sys.user }; pipes = pipes.slice(0, -1); } }
-  for (const pc of pipes) { const pt = tokenize(pc) || []; if (!/^(grep|head|tail|wc|sort|less|more)$/.test(pt[0] || '')) { fail(`This lab can pipe output into grep, head, tail, sort, wc or less, not ${pt[0] || 'nothing'}.`); return res; } }
+  for (const pc of pipes) { const pt = tokenize(pc) || []; if (!/^(grep|head|tail|wc|sort|less|more)$/.test(pt[0] || '')) { fail(`This lab can pipe output into grep, head, tail, sort, wc or less, ${pt[0] ? 'not ' + pt[0] : 'and needs a command after |'}.`); return res; } }
   res.ev.bg = bg; res.ev.pipes = pipes; sys.pipes = pipes;
   let t = tokenize(line.replace(/\$(HOME|USER|PWD)\b|\$\{(HOME|USER|PWD)\}/g, (m, a, b) => ({ HOME: sys.home(sys.user), USER: sys.user, PWD: sys.cwd }[a || b])).trim());
   if (t === null) { fail('bash: unexpected EOF while looking for matching quote'); return res; }
@@ -926,6 +994,7 @@ S.PLUG.init.push((sys, spec) => {
 });
 
 const P = (sys, pid) => sys.procs.find(p => p.pid === +pid);
+const pgidOf = (sys, p) => { let q = p, n = 0; while (q && !q.leader && q.ppid > 1 && n++ < 20) { const up = P(sys, q.ppid); if (!up) break; q = up; } return q ? q.pid : p.pid; };
 const kids = (sys, pid) => sys.procs.filter(p => p.ppid === pid);
 const isRoot = sys => sys.user === 'root';
 function stat(sys, p) {
@@ -1202,9 +1271,9 @@ function handle(sys, cmd, a, ctx) {
       const tree = (p, d) => (d ? ' '.repeat(d * 4 - 2) + '\\_ ' : '') + cmdline(p);
       if (fmt) {
         const cols = fmt.split(',').map(c => c.split('=')[0]);
-        const H = { pid: ['PID', 7, 1], ppid: ['PPID', 7, 1], user: ['USER', 8], uid: ['UID', 5, 1], ni: ['NI', 3, 1], nice: ['NI', 3, 1], pri: ['PRI', 3, 1], stat: ['STAT', 4], s: ['S', 1], state: ['S', 1], '%cpu': ['%CPU', 4, 1], pcpu: ['%CPU', 4, 1], '%mem': ['%MEM', 4, 1], pmem: ['%MEM', 4, 1], cmd: ['CMD', 0], args: ['COMMAND', 0], command: ['COMMAND', 0], comm: ['COMMAND', 15], tty: ['TT', 8], time: ['TIME', 8, 1], etime: ['ELAPSED', 11, 1], nlwp: ['NLWP', 4, 1], rss: ['RSS', 6, 1], euser: ['EUSER', 8], ruser: ['RUSER', 8] };
+        const H = { pid: ['PID', 7, 1], ppid: ['PPID', 7, 1], pgid: ['PGID', 7, 1], pgrp: ['PGRP', 7, 1], user: ['USER', 8], uid: ['UID', 5, 1], ni: ['NI', 3, 1], nice: ['NI', 3, 1], pri: ['PRI', 3, 1], stat: ['STAT', 4], s: ['S', 1], state: ['S', 1], '%cpu': ['%CPU', 4, 1], pcpu: ['%CPU', 4, 1], '%mem': ['%MEM', 4, 1], pmem: ['%MEM', 4, 1], cmd: ['CMD', 0], args: ['COMMAND', 0], command: ['COMMAND', 0], comm: ['COMMAND', 15], tty: ['TT', 8], time: ['TIME', 8, 1], etime: ['ELAPSED', 11, 1], nlwp: ['NLWP', 4, 1], rss: ['RSS', 6, 1], euser: ['EUSER', 8], ruser: ['RUSER', 8] };
         const bad = cols.find(c => !H[c.toLowerCase()]); if (bad) return fail(`error: unknown user-defined format specifier "${bad}"`);
-        const val = (p, c, d) => ({ pid: p.pid, ppid: p.ppid, user: p.user, euser: p.user, ruser: p.user, uid: sys.uid(p.user) || (p.user === 'root' ? 0 : 990), ni: p.ni, nice: p.ni, pri: 19 - p.ni, stat: stat(sys, p), s: p.st, state: p.st, '%cpu': p.cpu.toFixed(1), pcpu: p.cpu.toFixed(1), '%mem': p.mem.toFixed(1), pmem: p.mem.toFixed(1), cmd: tree(p, d), args: tree(p, d), command: tree(p, d), comm: p.comm, tty: p.tty, time: tm(p.time, true), etime: '   02:14:08', nlwp: p.thr, rss: p.rss })[c.toLowerCase()];
+        const val = (p, c, d) => ({ pid: p.pid, ppid: p.ppid, pgid: pgidOf(sys, p), pgrp: pgidOf(sys, p), user: p.user, euser: p.user, ruser: p.user, uid: sys.uid(p.user) || (p.user === 'root' ? 0 : 990), ni: p.ni, nice: p.ni, pri: 19 - p.ni, stat: stat(sys, p), s: p.st, state: p.st, '%cpu': p.cpu.toFixed(1), pcpu: p.cpu.toFixed(1), '%mem': p.mem.toFixed(1), pmem: p.mem.toFixed(1), cmd: tree(p, d), args: tree(p, d), command: tree(p, d), comm: p.comm, tty: p.tty, time: tm(p.time, true), etime: '   02:14:08', nlwp: p.thr, rss: p.rss })[c.toLowerCase()];
         const row = (vals) => cols.map((c, i) => { const [, w, r] = H[c.toLowerCase()]; const v = String(vals[i]); return i === cols.length - 1 && !w ? v : r ? lpad(v, w) : pad(v, w); }).join(' ');
         say(row(cols.map(c => H[c.toLowerCase()][0])).replace(/\s+$/, ''));
         list.forEach(([p, d]) => say(row(cols.map(c => val(p, c, d))).replace(/\s+$/, '')));
@@ -1353,6 +1422,9 @@ function handle(sys, cmd, a, ctx) {
       };
       for (const [m, x] of ids) {
         if (m === 'u') { const ps = psRows(sys, p => p.user === x && p.st !== 'Z'); if (!sys.users[x]) { fail(`renice: unknown user ${x}`); continue; } if (!isRoot(sys) && x !== sys.user) { fail(`renice: failed to set priority for ${sys.uid(x)} (user ID): Permission denied`); continue; } if (!isRoot(sys) && ps.some(p => ni < p.ni)) { fail(`renice: failed to set priority for ${sys.uid(x)} (user ID): Permission denied`); continue; } const old = ps.length ? Math.min(...ps.map(p => p.ni)) : 0; ps.forEach(p => { p.ni = ni; res.ev.targets.push(p.pid); }); say(`${sys.uid(x)} (user ID) old priority ${old}, new priority ${ni}`); continue; }
+        if (m === 'g') { const G = sys.procs.filter(p => p.st !== 'Z' && pgidOf(sys, p) === +x); if (!G.length) { fail(`renice: failed to get priority for ${x} (process group ID): No such process`); continue; }
+          if (!isRoot(sys) && G.some(p => p.user !== sys.user || ni < p.ni)) { fail(`renice: failed to set priority for ${x} (process group ID): Permission denied`); continue; }
+          say(`${x} (process group ID) old priority ${G[0].ni}, new priority ${ni}`); G.forEach(p => { p.ni = ni; res.ev.targets.push(p.pid); }); continue; }
         const p = P(sys, x); if (!p) { fail(`renice: failed to get priority for ${x} (process ID): No such process`); continue; }
         set(p, x);
       }
@@ -1938,6 +2010,7 @@ const done = {
   check: () => (S.best ?? 0) >= 80,
   ref: () => false
 };
+const QN = () => L.objectives.length * 2 + Math.min(2, L.review.length), QW = { 8: 'Eight', 10: 'Ten', 12: 'Twelve', 14: 'Fourteen' };
 const complete = () => done.try() && done.fix() && done.check();
 function save() {
   try {
@@ -1961,7 +2034,7 @@ function drawNav() {
     learn: `${L.learn.filter(learnOk).length} of ${L.learn.length} checks`,
     try: `${L.tasks.filter(t => S.tasks[t.id]).length} of ${L.tasks.length} tasks`,
     fix: `${L.fixes.filter(f => S.fix[f.id]).length} of ${L.fixes.length} tickets`,
-    check: S.best != null ? `Best score ${S.best}%` : '10 questions',
+    check: S.best != null ? `Best score ${S.best}%` : `${QN()} questions`,
     ref: 'Commands and record'
   };
   $('#mods').innerHTML = SECS.map(s => `<li><button class="mod ${S.sec === s.k ? 'cur' : ''}" data-sec="${s.k}" ${S.sec === s.k ? 'aria-current="page"' : ''}>
@@ -2224,7 +2297,7 @@ function draw() {
 function rCheck(m) {
   if (Q.view === 'start') {
     m.innerHTML = header('Check') + `<div class="stage"><div class="qwrap"><div class="card qcard" style="align-items:flex-start;padding:24px 28px;align-self:start">
-      <span class="tile big" style="--g:#6a4ce2" aria-hidden="true"><span class="emo">📝</span></span><h2 style="font-size:22px">Ten questions, one at a time</h2>
+      <span class="tile big" style="--g:#6a4ce2" aria-hidden="true"><span class="emo">📝</span></span><h2 style="font-size:22px">${QW[QN()] || QN()} questions, one at a time</h2>
       <ul style="margin:0;padding-left:18px;color:#344054;line-height:1.8"><li>Two questions per objective, plus two review questions from earlier chapters.</li><li>Some ask you to pick one answer, some to pick several, and some to type a command.</li><li><b>80% is mastery.</b> Retake as often as you like; each retake draws new questions.</li><li>Your best score is saved. Nothing is timed.</li></ul>
       <button class="btn primary" id="qstart">${S.best != null ? 'Take it again' : 'Start the check'} →</button></div>
       <div class="qside" style="align-self:start"><div class="card">${S.best != null ? `<h3>Best score</h3><div class="score">${S.best}%</div><p class="small muted" style="margin:6px 0 0">${S.best >= 80 ? 'Mastery reached.' : 'Mastery is 80%.'}</p>` : '<h3>Objectives</h3>' + L.objectives.map(o => `<p class="small" style="margin:6px 0">${objTag(o.id)} ${o.short}</p>`).join('')}</div></div></div></div>`;

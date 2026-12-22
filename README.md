@@ -22,11 +22,11 @@ Chapter-by-chapter labs covering editors, users, files, permissions, storage, pr
 - [Ch. 9 · Processes](https://jjirik77.github.io/linux/chapter_9.html)
 - [Ch. 10 · Applications](https://jjirik77.github.io/linux/chapter_10.html)
 - [Ch. 11 · Boot and systemd](https://jjirik77.github.io/linux/chapter_11.html)
-- [Ch. 12 · Hardware](https://jjirik77.github.io/linux/chapter_12.html)
+- [Ch. 12 · Hardware and kernel modules](https://jjirik77.github.io/linux/chapter_12.html)
 - [Ch. 13 · Shell scripts](https://jjirik77.github.io/linux/chapter_13.html)
 - [Ch. 14 · Network settings](https://jjirik77.github.io/linux/chapter_14.html)
-- [Ch. 18 · Virtualization and cloud](https://jjirik77.github.io/linux/chapter_18.html)
-- [Ch. 19 · Troubleshooting and diagnostics](https://jjirik77.github.io/linux/chapter_19.html)
+- [Ch. 18 · Virtual machines and containers](https://jjirik77.github.io/linux/chapter_18.html)
+- [Ch. 19 · Troubleshooting and performance](https://jjirik77.github.io/linux/chapter_19.html)
 
 ## How to use
 
