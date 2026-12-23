@@ -8,7 +8,7 @@ Chapter-by-chapter labs covering editors, users, files, permissions, storage, pr
 |---|---|
 | Audience | Students |
 | Format | Labs |
-| Pages | 13 |
+| Pages | 14 |
 | Last updated | November 2026 |
 
 ## Pages
