@@ -2,7 +2,7 @@
 
 Chapter-by-chapter labs covering editors, users, files, permissions, storage, processes, scripting, networking and troubleshooting.
 
-**Open the site:** https://jjirik77.github.io/linux/
+**Open the labs:** https://jjirik77.github.io/#disc/d-cyber (Teaching Library, Cybersecurity & IT). The old address, `index.html`, now opens that page.
 
 | | |
 |---|---|
@@ -30,7 +30,7 @@ Chapter-by-chapter labs covering editors, users, files, permissions, storage, pr
 
 ## How to use
 
-The site runs in any modern browser. It needs no accounts, installs, or server. To reuse it, download the repository and open `index.html`, or fork it and publish the fork with GitHub Pages.
+The site runs in any modern browser. It needs no accounts, installs, or server. To reuse it, download the repository and open a chapter's HTML file, or fork it and publish the fork with GitHub Pages.
 
 Part of the [Teaching Library](https://jjirik77.github.io/), a collection of open course sites for faculty and students in cybersecurity and AI.
 
